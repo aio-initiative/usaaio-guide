@@ -1,0 +1,24 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{xcolor}
+\usetikzlibrary{arrows.meta,shapes.geometric}
+\definecolor{ink}{HTML}{2E2E2E}
+\definecolor{clay}{HTML}{B84E30}
+\definecolor{teal}{HTML}{257A78}
+\definecolor{gold}{HTML}{D97706}
+\definecolor{paper}{HTML}{F7F2EA}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,line cap=round,line join=round]
+  \fill[paper,rounded corners=5pt] (0,0) rectangle (5,3.25);
+  % A toy train carries colorful data blocks
+  \draw[ink,fill=white,line width=.85pt,rounded corners=2pt] (.66,1.08) rectangle (1.8,1.92);
+  \draw[clay!85!ink,fill=clay!16,line width=.85pt] (1.8,1.34) rectangle (2.66,1.92);
+  \draw[teal!85!ink,fill=teal!15,line width=.85pt] (2.66,1.34) rectangle (3.52,1.92);
+  \draw[gold!85!ink,fill=gold!15,line width=.85pt] (3.52,1.34) rectangle (4.38,1.92);
+  \draw[ink,line width=.85pt] (.9,1.92) -- (.9,2.3) -- (1.45,2.3) -- (1.8,1.92);
+  \foreach \x/\c in {1.05/teal,1.42/gold,2.1/teal,2.42/clay,2.95/gold,3.25/clay,3.8/teal,4.1/clay} {\fill[\c] (\x,1.62) circle (.075);}
+  \foreach \x in {1.05,1.6,2.12,2.98,3.6,4.12} {\draw[ink,line width=.7pt] (\x,1.03) circle (.2); \fill[white] (\x,1.03) circle (.06);}
+  \draw[ink!70,line width=1pt] (.58,.82) -- (4.52,.82);
+  \draw[gold!85!ink,line width=.75pt] (1.3,.55) -- (1.3,.82); \draw[gold!85!ink,line width=.75pt] (3.4,.55) -- (3.4,.82);
+  \fill[clay] (.85,2.62) circle (.07); \fill[teal] (1.22,2.73) circle (.055); \fill[gold] (1.57,2.6) circle (.06);
+\end{tikzpicture}
+\end{document}

@@ -20,7 +20,7 @@ import template as T  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "slides"
-SITE = "aioinitiative.com"
+SITE = "usaaio.guide"
 
 BODY_W = T.W - 2 * T.X_MARGIN          # usable text width
 BASE = 2.6                              # glyph-top correction, measured against the reference

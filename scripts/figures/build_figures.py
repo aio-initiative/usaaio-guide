@@ -2,10 +2,10 @@
 
 Each entry in FIGURES is (module_file, anchor, slug, alt, draw_fn).
 
-The image is produced by *executing the snippet that gets published*, not by
-calling draw_fn directly, so the picture in the module is by construction the
-output of the code shown beneath it. `--verify` re-runs every published snippet
-in a fresh namespace and compares the bytes against the committed PNG.
+Each image is produced by executing draw_fn's body as a standalone script (with
+the guide's matplotlib preamble). Modules show only the image, not its code.
+`--verify` re-runs every snippet in a fresh namespace and compares the bytes
+against the committed PNG.
 
 Re-running is safe: an existing figure block for a slug is replaced in place.
 """
@@ -91,14 +91,9 @@ def render(code, path):
 
 
 def block_for(slug, alt, fn):
-    code = snippet(fn)
     return (
         f"{MARK.format(slug=slug)}\n"
-        f"![{alt}](assets/module-media/{slug}.png)\n\n"
-        f"<details>\n"
-        f"<summary>the code that draws this</summary>\n\n"
-        f"```python\n{code}\n```\n\n"
-        f"</details>\n"
+        f"![{alt}](assets/module-media/{slug}.png)\n"
     )
 
 
@@ -117,7 +112,7 @@ def insert(path, anchor, slug, alt, fn):
     # The anchor is authoritative, so an existing block is removed and
     # re-inserted rather than patched where it happens to sit.
     pattern = re.compile(
-        r"\n*" + re.escape(MARK.format(slug=slug)) + r".*?</details>\n", re.S
+        r"\n*" + re.escape(MARK.format(slug=slug)) + r"\n!\[[^\n]*\n", re.S
     )
     text = pattern.sub("\n", text)
 
@@ -228,22 +223,13 @@ def verify():
                 bad.append(f"{slug}: no committed image")
                 continue
 
-            # Take the code from the module Markdown, not from figures.py, so
-            # this checks what a reader actually sees.
-            text = find_module(module_file).read_text()
-            m = re.search(
-                re.escape(MARK.format(slug=slug))
-                + r".*?```python\n(.*?)```",
-                text,
-                re.S,
-            )
-            if not m:
-                bad.append(f"{slug}: no published code block")
+            if MARK.format(slug=slug) not in find_module(module_file).read_text():
+                bad.append(f"{slug}: not placed in its module")
                 continue
 
             out = Path(tmp) / f"{slug}.png"
             try:
-                render(m.group(1), out)
+                render(snippet(fn), out)
             except Exception as exc:  # noqa: BLE001
                 bad.append(f"{slug}: published code failed to run -- {exc}")
                 continue

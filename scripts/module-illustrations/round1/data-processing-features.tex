@@ -1,0 +1,21 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{xcolor}
+\usetikzlibrary{arrows.meta,calc,positioning,shapes.geometric}
+\definecolor{ink}{HTML}{2E2E2E}
+\definecolor{clay}{HTML}{B84E30}
+\definecolor{teal}{HTML}{257A78}
+\definecolor{gold}{HTML}{D97706}
+\definecolor{paper}{HTML}{F7F2EA}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,line cap=round,line join=round]
+  \fill[paper,rounded corners=5pt] (0,0) rectangle (5,3.25);
+
+  % A small tool case sorts colorful feature cards
+  \draw[ink,fill=white,line width=.9pt,rounded corners=2pt] (.8,.82) rectangle (4.38,2.38);
+  \draw[clay!85!ink,fill=clay!18,line width=.85pt] (1.2,2.38) -- (1.52,2.74) -- (3.72,2.74) -- (4.05,2.38);
+  \foreach \x/\y/\c in {1.22/1.94/teal,1.78/1.94/gold,2.34/1.94/clay,2.9/1.94/teal,3.46/1.94/gold,1.22/1.42/clay,1.78/1.42/teal,2.34/1.42/gold,2.9/1.42/clay,3.46/1.42/teal} {
+    \draw[ink!55,line width=.55pt,fill=white] (\x,\y) rectangle ++(.3,.25); \fill[\c] (\x+.15,\y+.125) circle (.05);
+  }
+  \draw[gold!85!ink,line width=.9pt] (1.05,1.05) -- (4.12,1.05);
+\end{tikzpicture}
+\end{document}

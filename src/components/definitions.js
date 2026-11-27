@@ -14,7 +14,7 @@
   const dialog = document.createElement('dialog');
   dialog.className = 'definition-dialog';
   dialog.setAttribute('aria-labelledby', 'definition-title');
-  dialog.innerHTML = '<div class="definition-toolbar"><button type="button" data-definition-bank>All Definitions</button><button type="button" data-definition-close aria-label="Close definition">Close <span aria-hidden="true">×</span></button></div><div class="definition-content"></div>';
+  dialog.innerHTML = '<div class="definition-toolbar"><button type="button" data-definition-bank>All definitions</button><button type="button" data-definition-close aria-label="Close definition">Close <span aria-hidden="true">×</span></button></div><div class="definition-content"></div>';
   document.body.append(tip, dialog);
   const content = dialog.querySelector('.definition-content');
   let lastTrigger = null;
@@ -37,14 +37,11 @@
     tip.hidden = false;
     tipTrigger = button;
     button.setAttribute('aria-describedby', tip.id);
-    // Measured in screen pixels; the desktop page zoom scales style values
-    // again, so positions are divided by it.
-    const zoom = parseFloat(getComputedStyle(document.documentElement).zoom) || 1;
     const rect = button.getBoundingClientRect();
     const width = tip.getBoundingClientRect().width;
-    tip.style.left = `${Math.max(8, Math.min(rect.left, innerWidth - width - 8)) / zoom}px`;
+    tip.style.left = `${Math.max(8, Math.min(rect.left, innerWidth - width - 8))}px`;
     const height = tip.getBoundingClientRect().height;
-    tip.style.top = `${Math.max(8, rect.bottom + height + 12 < innerHeight ? rect.bottom + 8 : rect.top - height - 8) / zoom}px`;
+    tip.style.top = `${Math.max(8, rect.bottom + height + 12 < innerHeight ? rect.bottom + 8 : rect.top - height - 8)}px`;
   }
   function typeset() {
     if (!window.katex) return;
@@ -75,7 +72,7 @@
     content.querySelector('h2').focus();
   }
   function showBank(trigger) {
-    content.innerHTML = '<h2 id="definition-title">Definition bank</h2><label class="definition-search-label" for="definition-search">Find a Term</label><input id="definition-search" type="search" placeholder="Try Jensen, gradient, or KL…" autocomplete="off"><p class="definition-count" aria-live="polite"></p><ul class="definition-results"></ul>';
+    content.innerHTML = '<h2 id="definition-title">Definition bank</h2><label class="definition-search-label" for="definition-search">Find a term</label><input id="definition-search" type="search" placeholder="Try Jensen, gradient, or KL…" autocomplete="off"><p class="definition-count" aria-live="polite"></p><ul class="definition-results"></ul>';
     const input = content.querySelector('input');
     const list = content.querySelector('ul');
     const count = content.querySelector('.definition-count');
@@ -165,5 +162,5 @@
   document.addEventListener('keydown', (event) => { if (event.key === 'Escape') hideTip(); });
   window.addEventListener('scroll', hideTip, true);
   window.addEventListener('resize', hideTip);
-  window.AIO_DEFINITION_LINKS = { annotate };
+  window.AIO_GLOSSARY = { annotate };
 })();

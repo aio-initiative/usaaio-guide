@@ -1,8 +1,6 @@
 /**
  * Builds content/catalog.js, content/ordering.js and content/lessons.js from the
- * Markdown module set under content/{1_Round_1,2_Round_2,3_Camp,4_Advanced}, and
- * content/problems.js and content/theory.js from the per-module files under
- * content/problems/.
+ * Markdown module set under content/{1_Round_1,2_Round_2,3_Camp,4_Advanced}.
  *
  * The Markdown files are the source of truth. Every module follows the same
  * ten-section shape (see content/README.md), so the parser can be strict: it
@@ -14,7 +12,6 @@ import fs from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
 import { fileURLToPath } from "node:url";
-import { assembleProblems, assembleTheory, writeContentFiles } from "./lib/assemble-problems.mjs";
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -28,7 +25,7 @@ const STAGES = [
     "route": "round1/",
     "level": "Core",
     "seoTitle": "Round 1 for USA AI Olympiad",
-    "description": "Python, mathematics, probability, machine learning, and computer vision."
+    "description": "The introductory treatment of each syllabus area: Markdown in Colab, the mathematics, Python and its data libraries, supervised learning, PyTorch, deep-learning foundations and the basics of convolutional networks."
   },
   {
     "id": "round2",
@@ -37,7 +34,7 @@ const STAGES = [
     "route": "round2/",
     "level": "Core",
     "seoTitle": "Round 2 for AIO",
-    "description": "Backpropagation, model evaluation, computer vision, and transformers."
+    "description": "Deeper linear algebra and optimization, support vector machines, k-means and PCA, then the three areas the full syllabus adds: transformers, natural language processing, and computer vision with generative AI."
   },
   {
     "id": "camp",
@@ -46,7 +43,7 @@ const STAGES = [
     "route": "camp/",
     "level": "Advanced",
     "seoTitle": "AIO Camp Preparation",
-    "description": "Information theory, vision, NLP, generative models, and representation learning."
+    "description": "Statistical inference, information theory, kernel methods and unsupervised learning at depth, plus representation learning, transfer learning, sequence models and generative sampling."
   },
   {
     "id": "advanced",
@@ -55,58 +52,299 @@ const STAGES = [
     "route": "advanced/",
     "level": "Advanced",
     "seoTitle": "Advanced AIO Topics",
-    "description": "Long-context attention, multimodal models, reinforcement learning, and graph networks."
+    "description": "Research-level material the syllabus never names - efficient and long-context attention, retrieval, multimodal models, reinforcement learning, and graph networks."
   }
 ];
 
 // Chapters group the modules of a stage by topic rather than by file number, so
 // a stage page reads as "Math Foundations, Classical Machine Learning, ..."
-// instead of a flat list. The structure lives in content/chapters.json, which
-// scripts/import-b/chapters-from-map.mjs generates from MERGE-MAP.json; that
-// keeps the whole final structure in one committed file so a module branch that
-// lands a lesson file never has to edit it. Every on-disk module must appear in
-// exactly one chapter of its own stage (checked below); a module listed before
-// its lesson file exists is skipped with a note instead of failing the build.
-const CHAPTERS = loadChapters();
-
-// How often each module's topic has come up on past papers, 0 to 4, in
-// usaco.guide's sense ("Has Not Appeared" up to "Very Frequent"). The levels
-// are set by hand from the past papers in content/frequency.json, keyed by
-// module id. A module missing from the file carries no label.
-const FREQUENCY = loadFrequency();
-
-function loadFrequency() {
-  const file = path.join(repoRoot, "content/frequency.json");
-  if (!fs.existsSync(file)) return {};
-  const levels = JSON.parse(fs.readFileSync(file, "utf8"));
-  const bad = Object.entries(levels).filter(([, level]) => !Number.isInteger(level) || level < 0 || level > 4);
-  if (bad.length) throw new Error(`content/frequency.json: levels must be 0 to 4 (${bad.map(([id]) => id).join(", ")})`);
-  return levels;
-}
-
-function loadChapters() {
-  const file = path.join(repoRoot, "content/chapters.json");
-  if (!fs.existsSync(file)) {
-    throw new Error(
-      "content/chapters.json is missing; generate it with scripts/import-b/chapters-from-map.mjs",
-    );
-  }
-  const chapters = JSON.parse(fs.readFileSync(file, "utf8"));
-  const problems = [];
-  STAGES.forEach((stage) => {
-    const list = chapters[stage.id];
-    if (!Array.isArray(list)) {
-      problems.push(`stage "${stage.id}" has no chapter list`);
-      return;
+// instead of a flat list. Every module id must appear in exactly one chapter of
+// its own stage (checked below).
+const CHAPTERS = {
+  "round1": [
+    {
+      "name": "Python",
+      "description": "Python modules in this stage of the guide.",
+      "items": [
+        "python-basics",
+        "programming-essentials",
+        "pandas-data-cleaning-storing",
+        "plotting-matplotlib-seaborn",
+        "colab-markdown-notebooks",
+        "scikit-learn-api-ml-pipelines",
+        "pytorch-essentials"
+      ]
+    },
+    {
+      "name": "Math",
+      "description": "Math modules in this stage of the guide.",
+      "items": [
+        "linear-algebra-i-vectors-matrices-systems-transformations",
+        "linear-algebra-ii-eigenvalues-eigenvectors-spectral-theory",
+        "calculus-gradients"
+      ]
+    },
+    {
+      "name": "Probability and Statistics",
+      "description": "Probability and Statistics modules in this stage of the guide.",
+      "items": [
+        "probability-foundations",
+        "expectations-multivariate-distributions",
+        "generalization-bounds"
+      ]
+    },
+    {
+      "name": "Classical ML",
+      "description": "Classical ML modules in this stage of the guide.",
+      "items": [
+        "data-processing-features",
+        "linear-regression",
+        "logistic-regression",
+        "k-nearest-neighbours",
+        "bias-variance-model-selection",
+        "model-evaluation",
+        "decision-trees",
+        "ensembles-bagging-boosting"
+      ]
+    },
+    {
+      "name": "Deep Learning",
+      "description": "Deep Learning modules in this stage of the guide.",
+      "items": [
+        "neural-networks-perceptrons-mlps-activations",
+        "neural-network-regularization",
+        "normalization",
+        "model-training",
+        "optimization-adam-sgd"
+      ]
+    },
+    {
+      "name": "Computer Vision",
+      "description": "Computer Vision modules in this stage of the guide.",
+      "items": [
+        "convolutional-neural-networks"
+      ]
     }
-    list.forEach((chapter) => {
-      if (typeof chapter.name !== "string") problems.push(`a chapter in ${stage.id} has no name`);
-      if (!Array.isArray(chapter.items)) problems.push(`chapter ${chapter.name} in ${stage.id} has no items list`);
-    });
+  ],
+  "round2": [
+    {
+      "name": "Math",
+      "description": "Math modules in this stage of the guide.",
+      "items": [
+        "backpropagation-mechanics",
+        "singular-value-decomposition",
+        "matrix-norms-conditioning",
+        "convex-optimization"
+      ]
+    },
+    {
+      "name": "Classical ML",
+      "description": "Classical ML modules in this stage of the guide.",
+      "items": [
+        "support-vector-machines",
+        "k-means-clustering",
+        "principal-component-analysis",
+        "semi-supervised-learning"
+      ]
+    },
+    {
+      "name": "Computer Vision",
+      "description": "Computer Vision modules in this stage of the guide.",
+      "items": [
+        "computer-vision-classification-augmentation",
+        "residual-networks",
+        "semantic-segmentation-unet-masks",
+        "object-detection-fpn-yolo"
+      ]
+    },
+    {
+      "name": "Transformers and Attention",
+      "description": "Transformers and Attention modules in this stage of the guide.",
+      "items": [
+        "transformer-fundamentals",
+        "transformer-block",
+        "transformer-architectures-bert-mlm",
+        "pretraining-objectives",
+        "transformer-architectures-gpt-autoregressive",
+        "transformer-architectures-t5-encoder-decoder",
+        "positional-encoding-rope",
+        "vision-transformers-vit-attention",
+        "kv-caching",
+        "gqa-mla-attention-complexity"
+      ]
+    },
+    {
+      "name": "Natural Language Processing",
+      "description": "Natural Language Processing modules in this stage of the guide.",
+      "items": [
+        "tokenization",
+        "word-embeddings",
+        "recurrent-neural-networks"
+      ]
+    },
+    {
+      "name": "Generative Models",
+      "description": "Generative Models modules in this stage of the guide.",
+      "items": [
+        "representation-learning-autoencoders-vaes-latent-spaces",
+        "generative-model-families",
+        "vae-encoder-decoder-generation",
+        "generative-adversarial-networks",
+        "diffusion-models"
+      ]
+    },
+    {
+      "name": "Extra Topics",
+      "description": "Extra Topics modules in this stage of the guide.",
+      "items": [
+        "physics-informed-neural-networks"
+      ]
+    }
+  ],
+  "camp": [
+    {
+      "name": "Probability and Statistics",
+      "description": "Probability and Statistics modules in this stage of the guide.",
+      "items": [
+        "statistics-hypothesis-testing",
+        "entropy-kl-divergence"
+      ]
+    },
+    {
+      "name": "Kernel Methods",
+      "description": "Kernel Methods modules in this stage of the guide.",
+      "items": [
+        "kernel-methods-svms"
+      ]
+    },
+    {
+      "name": "Unsupervised Learning",
+      "description": "Unsupervised Learning modules in this stage of the guide.",
+      "items": [
+        "hierarchical-clustering",
+        "gaussian-mixture-models",
+        "density-based-clustering",
+        "kernel-pca",
+        "manifold-learning-tsne"
+      ]
+    },
+    {
+      "name": "Deep Learning",
+      "description": "Deep Learning modules in this stage of the guide.",
+      "items": [
+        "stochastic-nonconvex-optimization"
+      ]
+    },
+    {
+      "name": "Computer Vision",
+      "description": "Computer Vision modules in this stage of the guide.",
+      "items": [
+        "transfer-learning"
+      ]
+    },
+    {
+      "name": "Transformers and Attention",
+      "description": "Transformers and Attention modules in this stage of the guide.",
+      "items": [
+        "linear-attention"
+      ]
+    },
+    {
+      "name": "Natural Language Processing",
+      "description": "Natural Language Processing modules in this stage of the guide.",
+      "items": [
+        "lstm-gru",
+        "fine-tuning-adaptation"
+      ]
+    },
+    {
+      "name": "Generative Models",
+      "description": "Generative Models modules in this stage of the guide.",
+      "items": [
+        "diffusion-sampling-guidance"
+      ]
+    },
+    {
+      "name": "Representation Learning",
+      "description": "Representation Learning modules in this stage of the guide.",
+      "items": [
+        "contrastive-learning",
+        "non-contrastive-methods",
+        "self-supervised-learning",
+        "self-supervised-vision"
+      ]
+    },
+    {
+      "name": "Multimodal",
+      "description": "Multimodal modules in this stage of the guide.",
+      "items": [
+        "cross-attention-multimodal-attention"
+      ]
+    }
+  ],
+  "advanced": [
+    {
+      "name": "Probability and Statistics",
+      "description": "Probability and Statistics modules in this stage of the guide.",
+      "items": [
+        "mutual-information"
+      ]
+    },
+    {
+      "name": "Transformers and Attention",
+      "description": "Transformers and Attention modules in this stage of the guide.",
+      "items": [
+        "flash-attention",
+        "sparse-long-context-attention",
+        "low-rank-hashing-attention",
+        "state-space-models",
+        "rag-retrieval-embeddings"
+      ]
+    },
+    {
+      "name": "Multimodal",
+      "description": "Multimodal modules in this stage of the guide.",
+      "items": [
+        "vision-language-models"
+      ]
+    },
+    {
+      "name": "Reinforcement Learning",
+      "description": "Reinforcement Learning modules in this stage of the guide.",
+      "items": [
+        "markov-decision-processes",
+        "temporal-difference-learning",
+        "deep-q-networks",
+        "policy-gradient-methods",
+        "rlhf-preference-optimization"
+      ]
+    },
+    {
+      "name": "Extra Topics",
+      "description": "Extra Topics modules in this stage of the guide.",
+      "items": [
+        "neural-operators",
+        "graph-neural-networks",
+        "spectral-graph-networks"
+      ]
+    },
+    {
+      "name": "Computer Vision",
+      "description": "Computer Vision modules in this stage of the guide.",
+      "items": [
+        "hierarchical-vision-architectures"
+      ]
+    }
+  ]
+};
+
+// Chapter names already say what the grouping is. Repeating “modules in this
+// stage of the guide” under every heading adds no information to the page.
+Object.values(CHAPTERS).forEach((chapters) => {
+  chapters.forEach((chapter) => {
+    chapter.description = "";
   });
-  if (problems.length) throw new Error(`Malformed content/chapters.json: ${problems.join("; ")}`);
-  return chapters;
-}
+});
 
 // Filenames encode "<number>-<subject code>-<slug>". The slug is the module id
 // except where a longer name reads better in the sidebar.
@@ -142,18 +380,6 @@ function slugify(text) {
     .replace(/^-+|-+$/g, "");
 }
 
-// The slug the lesson reader gives a heading id (slugify in
-// src/components/renderers.js), kept in step so built anchors match the page.
-function readerSlug(value) {
-  return (
-    String(value ?? "")
-      .toLowerCase()
-      .replace(/&/g, " and ")
-      .replace(/[^a-z0-9]+/g, "-")
-      .replace(/^-+|-+$/g, "") || "section"
-  );
-}
-
 /* --------------------------------- parsing -------------------------------- */
 
 function splitByHeading(lines, level) {
@@ -163,16 +389,8 @@ function splitByHeading(lines, level) {
   let current = null;
   let fenced = false;
 
-  // An <Optional> box is part of the section it sits in, so a "## " line
-  // inside one would cut the box in two. Say so rather than fail later.
-  let optional = 0;
   lines.forEach((line) => {
     if (line.startsWith("```")) fenced = !fenced;
-    if (!fenced && /^<Optional(?=[\s>]|$)/.test(line.trim())) optional += 1;
-    if (!fenced && line.trim().startsWith("</Optional>")) optional = Math.max(0, optional - 1);
-    if (!fenced && optional && line.startsWith(marker)) {
-      throw new Error(`"${line.trim()}" is inside an <Optional>; use ### for headings inside it`);
-    }
     if (!fenced && line.startsWith(marker)) {
       current = { heading: line.slice(marker.length).trim(), lines: [] };
       groups.push(current);
@@ -219,301 +437,10 @@ function splitTableRow(line) {
   return cells.map((cell) => cell.trim());
 }
 
-/* --------------------------- lesson components ---------------------------- */
-
-// The lessons use a few component tags, each on its own lines with a blank
-// line around it:
-//   <Figure src="..." alt="...">caption</Figure>
-//   <Optional title="...">markdown</Optional>
-//   <Warning title="...">markdown</Warning>
-//   <Info title="...">markdown</Info>
-//   <EmbeddedPyEditor packages="numpy,matplotlib">python code</EmbeddedPyEditor>
-//   <ProblemCard id="..." />
-//   <NotebookCard id="..." />
-//   <Resources><Resource source="..." title="..." url="..." starred /></Resources>
-// Each becomes one block of its own type in lessons.js. A tag that does not
-// parse throws, like the rest of this file, rather than leaking into the page.
-const COMPONENT_TAG = /^<(Figure|Optional|Warning|Info|EmbeddedPyEditor|ProblemCard|NotebookCard|Resources)(?=[\s/>]|$)/;
-
-// Reads one opening tag starting at lines[index], which may run over several
-// lines. Quote-aware, so a ">" inside alt text does not end the tag.
-function readTag(lines, index, where) {
-  let text = "";
-  let cursor = index;
-  while (cursor < lines.length) {
-    text += (text ? " " : "") + lines[cursor].trim();
-    let quoted = false;
-    for (let i = 0; i < text.length; i += 1) {
-      if (text[i] === '"') quoted = !quoted;
-      if (text[i] === ">" && !quoted) {
-        const inner = text.slice(1, i);
-        const selfClosing = inner.endsWith("/");
-        const name = inner.match(/^[A-Za-z]+/)[0];
-        return {
-          name,
-          attrs: parseAttributes(inner.slice(name.length, selfClosing ? -1 : undefined), where),
-          selfClosing,
-          rest: text.slice(i + 1).trim(),
-          next: cursor + 1,
-        };
-      }
-    }
-    cursor += 1;
-  }
-  throw new Error(`${where}: a component tag is never closed with ">"`);
-}
-
-function parseAttributes(source, where) {
-  if (/=\s*'/.test(source)) throw new Error(`${where}: write attribute values in double quotes`);
-  const attrs = {};
-  const pattern = /\s*([A-Za-z][\w-]*)(?:\s*=\s*"([^"]*)")?/y;
-  let cursor = 0;
-  const body = source.trim();
-  while (cursor < body.length) {
-    pattern.lastIndex = cursor;
-    const match = pattern.exec(body);
-    if (!match || !match[0].trim()) throw new Error(`${where}: cannot read the attributes in "${body}"`);
-    attrs[match[1]] = match[2] === undefined ? true : match[2];
-    cursor = pattern.lastIndex;
-  }
-  return attrs;
-}
-
-// The body of a block component up to its closing tag, fence-aware so a tag
-// written inside a code example does not close it. Returns the inner lines and
-// the index after the closing line. Text before the closing tag on its line is
-// kept; text after it is an error.
-function readUntilClosing(lines, start, name, firstRest, where) {
-  const closing = `</${name}>`;
-  const opening = new RegExp(`^<${name}(?=[\\s>]|$)`);
-  const body = [];
-  if (firstRest) {
-    if (firstRest.includes(closing)) {
-      const [before, after] = firstRest.split(closing);
-      if (after.trim()) throw new Error(`${where}: text after ${closing}`);
-      return { body: before.trim() ? [before] : [], next: start };
-    }
-    body.push(firstRest);
-  }
-  let depth = 0;
-  let fenced = false;
-  for (let cursor = start; cursor < lines.length; cursor += 1) {
-    const line = lines[cursor];
-    const trimmed = line.trim();
-    if (trimmed.startsWith("```")) fenced = !fenced;
-    // A line indented by four spaces is a code block in Markdown, so a tag
-    // written there is an example, not a nested opening or a closer.
-    const code = line.startsWith("    ");
-    if (!fenced && !code && opening.test(trimmed) && !trimmed.endsWith("/>")) depth += 1;
-    if (!fenced && !code && trimmed.includes(closing)) {
-      if (depth === 0) {
-        const [before, after] = lines[cursor].split(closing);
-        if (after.trim()) throw new Error(`${where}: text after ${closing}`);
-        if (before.trim()) body.push(before);
-        return { body, next: cursor + 1 };
-      }
-      depth -= 1;
-    }
-    body.push(lines[cursor]);
-  }
-  throw new Error(`${where}: <${name}> has no ${closing}`);
-}
-
-// Display size of a figure in CSS pixels, so the page reserves its space
-// before it loads and never scales a figure up past the size it was drawn
-// at. SVGs carry it in width/height (or the viewBox); PNGs are drawn at 2x.
-function figureSize(src) {
-  const file = path.join(repoRoot, src.replace(/^\//, ""));
-  if (!fs.existsSync(file)) return null;
-  if (/\.svg$/i.test(file)) {
-    const head = fs.readFileSync(file, "utf8").slice(0, 4000);
-    const tag = (head.match(/<svg\b[^>]*>/i) || [""])[0];
-    const number = (name) => {
-      const match = tag.match(new RegExp(`\\s${name}="([\\d.]+)(px)?"`));
-      return match ? Number(match[1]) : null;
-    };
-    let width = number("width");
-    let height = number("height");
-    const viewBox = tag.match(/viewBox="([^"]+)"/);
-    if ((!width || !height) && viewBox) {
-      const [, , vw, vh] = viewBox[1].trim().split(/[\s,]+/).map(Number);
-      if (!width && !height) [width, height] = [vw, vh];
-      else if (!height) height = (width * vh) / vw;
-      else width = (height * vw) / vh;
-    }
-    return width && height ? { width: Math.round(width), height: Math.round(height) } : null;
-  }
-  if (/\.png$/i.test(file)) {
-    const header = fs.readFileSync(file).subarray(0, 24);
-    if (header.toString("latin1", 12, 16) !== "IHDR") return null;
-    return { width: Math.round(header.readUInt32BE(16) / 2), height: Math.round(header.readUInt32BE(20) / 2) };
-  }
-  return null;
-}
-
-// The facts a <NotebookCard> shows, read from the notebook's own metadata so
-// the card and the editor never disagree. Parts are the guided notebook's
-// "## Part N" headings before the solution.
-function notebookFacts(id, where) {
-  const file = path.join(repoRoot, "notebooks", `${id}.ipynb`);
-  if (!fs.existsSync(file)) throw new Error(`${where}: notebooks/${id}.ipynb does not exist`);
-  let notebook;
-  try {
-    notebook = JSON.parse(fs.readFileSync(file, "utf8"));
-  } catch (error) {
-    throw new Error(`notebooks/${id}.ipynb is not valid JSON: ${error.message}`);
-  }
-  const meta = (notebook.metadata && notebook.metadata.usaaio) || {};
-  let parts = 0;
-  for (const cell of notebook.cells || []) {
-    const source = Array.isArray(cell.source) ? cell.source.join("") : String(cell.source || "");
-    if (cell.metadata && cell.metadata.usaaio_solution) break;
-    if (cell.cell_type === "markdown" && /^##\s+Solution\b/.test(source.trim())) break;
-    if (cell.cell_type === "markdown") parts += (source.match(/^##\s+Part\s+\d+/gm) || []).length;
-  }
-  const facts = { id, title: meta.title || id };
-  if (meta.description) facts.description = meta.description;
-  if (parts) facts.parts = parts;
-  if (meta.minutes) facts.minutes = meta.minutes;
-  if (meta.difficulty) facts.difficulty = meta.difficulty;
-  return facts;
-}
-
-// A multiple-choice problem is asked inside the lesson, so its one part (the
-// question and its options) is copied into the block. content/theory.js is
-// 300 KB and loads only on the theory page; the module page needs one part.
-function problemCardFacts(id, context, where) {
-  const problem = context.problems.get(id);
-  if (!problem) throw new Error(`${where}: <ProblemCard id="${id}"> is not in content/problems.js`);
-  const theory = context.theory.get(id);
-  const card = { id };
-  if (
-    problem &&
-    theory &&
-    (problem.tags || []).includes("Multiple choice") &&
-    Array.isArray(theory.parts) &&
-    theory.parts.length === 1 &&
-    theory.parts[0].kind === "mcq"
-  ) {
-    card.mcq = { prompt: theory.parts[0].prompt };
-  }
-  return card;
-}
-
-function parseComponent(lines, index, context) {
-  const where = `${context.filename || "lesson"} line ~${index + 1}`;
-  const tag = readTag(lines, index, where);
-  const { name, attrs } = tag;
-
-  if (name === "ProblemCard" || name === "NotebookCard") {
-    if (!tag.selfClosing || tag.rest) throw new Error(`${where}: <${name} id="..." /> must close itself on its own line`);
-    if (typeof attrs.id !== "string" || !attrs.id) throw new Error(`${where}: <${name}> needs an id`);
-    const block = name === "ProblemCard"
-      ? { problemCard: problemCardFacts(attrs.id, context, where) }
-      : { notebookCard: notebookFacts(attrs.id, where) };
-    return { block, next: tag.next };
-  }
-
-  if (name === "Figure") {
-    if (typeof attrs.src !== "string" || !attrs.src) throw new Error(`${where}: <Figure> needs a src`);
-    let caption = "";
-    let next = tag.next;
-    if (!tag.selfClosing) {
-      const body = readUntilClosing(lines, tag.next, "Figure", tag.rest, where);
-      caption = body.body.map((line) => line.trim()).filter(Boolean).join(" ");
-      next = body.next;
-    }
-    const figure = { src: attrs.src, alt: typeof attrs.alt === "string" ? attrs.alt.trim() : "" };
-    if (caption) figure.caption = rewriteLinks(caption, context);
-    const size = figureSize(attrs.src);
-    if (size) Object.assign(figure, size);
-    return { block: { figure }, next };
-  }
-
-  if (name === "Optional") {
-    if (tag.selfClosing) throw new Error(`${where}: <Optional> needs a body`);
-    const body = readUntilClosing(lines, tag.next, "Optional", tag.rest, where);
-    const blocks = parseBlocks(body.body, context);
-    if (!blocks.length) throw new Error(`${where}: <Optional> is empty`);
-    return {
-      block: { optional: { title: typeof attrs.title === "string" ? attrs.title.trim() : "", blocks } },
-      next: body.next,
-    };
-  }
-
-  // <Warning> and <Info>: a short callout with a bold label and a markdown body.
-  // Warning's title is optional (the label is then just "Warning"); Info's is
-  // required, as in B's lessons.
-  if (name === "Warning" || name === "Info") {
-    if (tag.selfClosing) throw new Error(`${where}: <${name}> needs a body`);
-    const title = typeof attrs.title === "string" ? attrs.title.trim() : "";
-    if (name === "Info" && !title) throw new Error(`${where}: <Info> needs a title`);
-    const body = readUntilClosing(lines, tag.next, name, tag.rest, where);
-    const blocks = parseBlocks(body.body, context);
-    if (!blocks.length) throw new Error(`${where}: <${name}> is empty`);
-    const label = name === "Warning" ? (title ? `Warning: ${title}` : "Warning") : title;
-    return {
-      block: { callout: { variant: name === "Warning" ? "warning" : "info", label, blocks } },
-      next: body.next,
-    };
-  }
-
-  // <EmbeddedPyEditor>: a Python cell the reader can edit and run, using the
-  // same worker as the notebook editor. The code is the tag body, verbatim;
-  // B's initialCode template literal becomes plain lines. `packages` is a
-  // comma-separated list; B's `check` assertion has no equivalent here and is
-  // reported rather than silently dropped.
-  if (name === "EmbeddedPyEditor") {
-    if (tag.selfClosing) throw new Error(`${where}: <EmbeddedPyEditor> needs a code body`);
-    const known = new Set(["packages"]);
-    Object.keys(attrs).forEach((attr) => {
-      if (!known.has(attr)) {
-        console.log(`Note: ${where}: <EmbeddedPyEditor> attribute "${attr}" is not supported and was dropped.`);
-      }
-    });
-    const body = readUntilClosing(lines, tag.next, "EmbeddedPyEditor", tag.rest, where);
-    const code = body.body.join("\n").trimEnd();
-    if (!code.trim()) throw new Error(`${where}: <EmbeddedPyEditor> has no code`);
-    const packages = typeof attrs.packages === "string"
-      ? attrs.packages.split(",").map((part) => part.trim()).filter(Boolean)
-      : [];
-    const block = { pyEditor: { code } };
-    if (packages.length) block.pyEditor.packages = packages;
-    return { block, next: body.next };
-  }
-
-
-  if (tag.selfClosing) throw new Error(`${where}: <Resources> needs <Resource /> entries`);
-  const body = readUntilClosing(lines, tag.next, "Resources", tag.rest, where);
-  const resources = [];
-  const inner = body.body.map((line) => line.trim()).filter(Boolean);
-  let cursor = 0;
-  while (cursor < inner.length) {
-    if (!/^<Resource(?=[\s/>]|$)/.test(inner[cursor])) {
-      throw new Error(`${where}: only <Resource /> may sit inside <Resources>, found "${inner[cursor].slice(0, 60)}"`);
-    }
-    const entry = readTag(inner, cursor, where);
-    if (!entry.selfClosing || entry.rest) throw new Error(`${where}: write each resource as <Resource ... />`);
-    const { source, title, url, starred } = entry.attrs;
-    if (typeof url !== "string" || !/^(https?:\/\/|\/|#)/.test(url)) {
-      throw new Error(`${where}: <Resource> "${title || "?"}" has no valid url`);
-    }
-    if (typeof title !== "string" || !title.trim()) throw new Error(`${where}: <Resource> ${url} has no title`);
-    const resource = { title: title.trim(), url };
-    if (typeof source === "string" && source.trim()) resource.source = source.trim();
-    if (starred) resource.starred = true;
-    resources.push(resource);
-    cursor = entry.next;
-  }
-  if (!resources.length) throw new Error(`${where}: <Resources> is empty`);
-  return { block: { resources }, next: body.next };
-}
-
 /**
  * Turns the body of one "## " section into an ordered block list. Blocks are
  * the units the reader renders: paragraph, display math, list, table, code,
- * printed output, sub-heading, quote, a collapsible answer, or one of the
- * lesson components above.
+ * sub-heading, quote, or a collapsible answer.
  */
 function parseBlocks(rawLines, context) {
   const lines = rawLines.map((line) => line.replace(/\s+$/, ""));
@@ -537,23 +464,6 @@ function parseBlocks(rawLines, context) {
       paragraph = [];
       index += 1;
       continue;
-    }
-
-    // Lesson components.
-    if (COMPONENT_TAG.test(trimmed)) {
-      flushParagraph(paragraph);
-      paragraph = [];
-      const parsed = parseComponent(lines, index, context);
-      blocks.push(parsed.block);
-      index = parsed.next;
-      continue;
-    }
-
-    // A capitalised tag on its own line is meant to be a component. Anything
-    // else there is a typo or an unconverted import, and would otherwise leak
-    // into the page as text.
-    if (/^<[A-Z][A-Za-z]*($|\s|>|\/)/.test(trimmed)) {
-      throw new Error(`${context.filename || "lesson"} line ~${index + 1}: unknown component tag "${trimmed.split(">")[0]}>"`);
     }
 
     // HTML comments are authoring markers (the figure pipeline writes one
@@ -610,11 +520,7 @@ function parseBlocks(rawLines, context) {
       }
       index += 1; // closing fence
       while (body.length && !body[body.length - 1].trim()) body.pop();
-      // A fence marked "output" is what the code block above it prints.
-      if (language === "output") {
-        if (body.length) blocks.push({ output: { lines: body } });
-      }
-      else blocks.push({ code: { language, lines: body } });
+      blocks.push({ code: { language, lines: body } });
       continue;
     }
 
@@ -733,25 +639,22 @@ function parseBlocks(rawLines, context) {
 function rewriteLinks(text, context) {
   return text.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (match, label, href) => {
     if (/^(https?:|mailto:|#|\/)/.test(href)) return match;
-    const [file, hash] = href.split("#");
-    const moduleId = context.idByFilename.get(path.basename(file));
+    const moduleId = context.idByFilename.get(path.basename(href.split("#")[0]));
     if (!moduleId) return label;
-    // "#lesson-..." names a section of that module; the reader scrolls to it.
-    return `[${label}](/module/?id=${moduleId}${hash ? `#${hash}` : ""})`;
+    return `[${label}](/module/?id=${moduleId})`;
   });
 }
 
 /* --------------------------------- module --------------------------------- */
 
-function parseModule(stage, filename, sharedContext) {
-  const context = { ...sharedContext, filename };
+function parseModule(stage, filename, context) {
   const source = fs.readFileSync(path.join(repoRoot, stage.dir, filename), "utf8");
   const lines = source.split("\n");
 
   const titleLine = lines.find((line) => line.startsWith("# "));
   if (!titleLine) throw new Error(`${filename}: no H1 title`);
-  const titleMatch = titleLine.slice(2).match(/^([\d.]+)\s+·\s+([A-Z]{2}\d{1,2})\s+(?:·|\u2014)\s+(.*)$/);
-  if (!titleMatch) throw new Error(`${filename}: H1 is not "<n> · <CODE> · <title>"`);
+  const titleMatch = titleLine.slice(2).match(/^([\d.]+)\s+·\s+([A-Z]{2}\d{1,2})\s+—\s+(.*)$/);
+  if (!titleMatch) throw new Error(`${filename}: H1 is not "<n> · <CODE> — <title>"`);
   const [, number, code, title] = titleMatch;
 
   const goalLine = lines.find((line) => line.startsWith("> **Goal:**"));
@@ -800,31 +703,14 @@ function parseModule(stage, filename, sharedContext) {
     sections.push({ id, title: isLead ? "" : group.heading, blocks });
   });
 
-  // Prerequisites is optional (a lesson that declares none has no such section), but a module
-  // needs at least one real topic besides it.
-  if (!sections.some((section) => section.id !== PREREQ_ID)) throw new Error(`${filename}: no lesson topics`);
+  if (!sections.some((section) => section.id === PREREQ_ID)) {
+    throw new Error(`${filename}: missing "## ${PREREQ_HEADING}" section`);
+  }
+  // Prerequisites is metadata, so a module needs at least one real topic too.
+  if (sections.length < 2) throw new Error(`${filename}: no lesson topics after Prerequisites`);
 
   const words = source.split(/\s+/).length;
   const time = words > 6500 ? "2 weeks" : words > 4500 ? "1-2 weeks" : "1 week";
-
-  // Where each problem card sits in the lesson, as [anchor, title]: the
-  // subheading above the card, or its section when none comes first. A problem
-  // page links here to the part of the lesson that teaches it, without loading
-  // lessons.js.
-  const problemSections = {};
-  sections.forEach((section) => {
-    let place = [`lesson-${readerSlug(section.id)}`, section.title || "Overview"];
-    section.blocks.forEach((block, index) => {
-      if (block.heading) place = [`lesson-${readerSlug(section.id)}-${index}-${readerSlug(block.heading)}`, block.heading];
-      if (block.problemCard && !problemSections[block.problemCard.id]) problemSections[block.problemCard.id] = place;
-      // A card folded inside an Optional box points at the heading above the box.
-      else if (!block.problemCard) {
-        for (const id of JSON.stringify(block).matchAll(/"problemCard":\{"id":"([^"]+)"/g)) {
-          if (!problemSections[id[1]]) problemSections[id[1]] = place;
-        }
-      }
-    });
-  });
 
   return {
     module: {
@@ -835,16 +721,12 @@ function parseModule(stage, filename, sharedContext) {
       time,
       summary,
       prerequisites,
-      author: "USAAIO Guide Team",
+      author: "AIO Initiative Team",
       file: `${stage.dir}/${filename}`,
       code,
       number,
-      ...(Number.isInteger(FREQUENCY[context.idByFilename.get(filename)])
-        ? { frequency: FREQUENCY[context.idByFilename.get(filename)] }
-        : {}),
     },
     lesson: { anchors: sections.map((section) => section.id), sections },
-    problemSections,
   };
 }
 
@@ -862,9 +744,9 @@ function banner(body) {
 
 /* --------------------------------- sitemap -------------------------------- */
 
-// The canonical origin. The apex redirects here, so every URL emitted anywhere
-// -- sitemap, robots, canonical tags -- must carry the www.
-const ORIGIN = "https://www.aioinitiative.com";
+// The canonical origin. usaaio.guide answers with and without the www, so every
+// URL emitted anywhere -- sitemap, robots, canonical tags -- uses the bare domain.
+const ORIGIN = "https://usaaio.guide";
 
 // Routes worth indexing, most important first. Utility routes (dashboard,
 // planner, editor, search, mock, login) are deliberately absent: they carry a
@@ -879,13 +761,13 @@ const SITEMAP_ROUTES = [
   ["/advanced/", "0.8"],
   ["/problems/", "0.8"],
   ["/resources/", "0.6"],
-  ["/glossary/", "0.6"],
   ["/official/", "0.6"],
+  ["/glossary/", "0.5"],
   ["/about/", "0.5"],
-  ["/contact/", "0.4"],
+  ["/contact/", "0.4"]
 ];
 
-function writeSitemap(modules, theory) {
+function writeSitemap(modules) {
   const lastmod = new Date().toISOString().slice(0, 10);
   const entries = SITEMAP_ROUTES.map(([route, priority]) => ({
     loc: `${ORIGIN}${route}`,
@@ -896,9 +778,12 @@ function writeSitemap(modules, theory) {
     entries.push({ loc: `${ORIGIN}/module/?id=${encodeURIComponent(module.id)}`, priority: "0.7" });
   });
 
-  // Theory problems live in the assembled bank, so take the ids from it rather
-  // than duplicating the list here.
-  theory.forEach((problem) => {
+  // Theory problems live in a hand-maintained file, so read the ids from it
+  // rather than duplicating the list here.
+  const theorySource = fs.readFileSync(path.join(repoRoot, "content/theory.js"), "utf8");
+  const sandbox = { window: {} };
+  vm.runInNewContext(theorySource, sandbox, { filename: "content/theory.js" });
+  (sandbox.window.AIO_THEORY?.problems || []).forEach((problem) => {
     entries.push({ loc: `${ORIGIN}/theory/?id=${encodeURIComponent(problem.id)}`, priority: "0.5" });
   });
 
@@ -928,7 +813,7 @@ function writeSitemap(modules, theory) {
       "# list the bare URL.",
       "",
       `Sitemap: ${ORIGIN}/sitemap.xml`,
-      "",
+      ""
     ].join("\n"),
   );
 
@@ -951,30 +836,15 @@ function build() {
     files.forEach((file) => idByFilename.set(file, moduleIdFor(file)));
   });
 
-  // Problem cards look their problem up in the two banks, which are assembled
-  // from the per-module files under content/problems/ (the source of truth; the
-  // two .js files are generated output the site ships as-is). The arrays are
-  // kept: the sitemap reads the theory ids from the bank, and the banks are
-  // written back out below from the same module files.
-  const problemsDir = path.join(repoRoot, "content", "problems");
-  const assembledProblems = assembleProblems(problemsDir);
-  const assembledTheory = assembleTheory(problemsDir);
-  const problems = new Map(assembledProblems.problems.map((p) => [p.id, p]));
-  const theory = new Map(assembledTheory.problems.map((p) => [p.id, p]));
-
-  const context = { idByFilename, problems, theory };
+  const context = { idByFilename };
   const modules = [];
   const lessons = {};
-  const problemSections = {};
 
   STAGES.forEach((stage) => {
     filesByStage.get(stage.id).forEach((file) => {
       const parsed = parseModule(stage, file, context);
       modules.push(parsed.module);
       lessons[parsed.module.id] = parsed.lesson;
-      Object.entries(parsed.problemSections).forEach(([id, place]) => {
-        (problemSections[id] = problemSections[id] || []).push([parsed.module.id, ...place]);
-      });
     });
   });
 
@@ -985,9 +855,7 @@ function build() {
     module.prerequisiteTitles = module.prerequisites.map((id) => titleById.get(id) || id);
   });
 
-  // Every on-disk module must be placed in exactly one chapter. The chapters
-  // file also lists modules whose lesson files have not landed yet; those are
-  // skipped with a note so the whole final structure can be committed once.
+  // Every module must be placed in exactly one chapter.
   const placed = new Set();
   STAGES.forEach((stage) => {
     CHAPTERS[stage.id].forEach((chapter) => {
@@ -1004,16 +872,9 @@ function build() {
       throw new Error(`Module ${module.id} is filed under the wrong stage's chapters`);
     }
   });
-  const onDiskIds = new Set(modules.map((module) => module.id));
-  const placedById = new Map();
-  STAGES.forEach((stage) => {
-    CHAPTERS[stage.id].forEach((chapter) => {
-      chapter.items.forEach((id) => placedById.set(id, `${stage.id}/${chapter.name}`));
-    });
-  });
   placed.forEach((id) => {
-    if (!onDiskIds.has(id)) {
-      console.log(`Note: ${id} is listed in content/chapters.json under ${placedById.get(id)} but has no lesson file yet; skipped.`);
+    if (!modules.some((module) => module.id === id)) {
+      throw new Error(`Chapter references a module that does not exist: ${id}`);
     }
   });
 
@@ -1025,13 +886,7 @@ function build() {
       description: stage.description,
       path: stage.dir,
       route: stage.route,
-      // Chapters whose modules have not landed yet still appear, empty, so the
-      // structure is visible while the files catch up.
-      chapters: CHAPTERS[stage.id].map((chapter) => ({
-        name: chapter.name,
-        description: "",
-        items: chapter.items.filter((id) => onDiskIds.has(id)),
-      })),
+      chapters: CHAPTERS[stage.id],
     };
   });
 
@@ -1061,13 +916,9 @@ function build() {
   );
 
   // Order the catalog the way the stage pages read it: chapter by chapter.
-  // Modules listed ahead of their files are left out; the note above reports
-  // them, and the catalog must never carry a null.
   const moduleById = new Map(modules.map((module) => [module.id, module]));
   const orderedModules = STAGES.flatMap((stage) =>
-    CHAPTERS[stage.id].flatMap((chapter) =>
-      chapter.items.filter((id) => onDiskIds.has(id)).map((id) => moduleById.get(id)),
-    ),
+    CHAPTERS[stage.id].flatMap((chapter) => chapter.items.map((id) => moduleById.get(id))),
   );
 
   fs.writeFileSync(
@@ -1077,9 +928,34 @@ function build() {
   window.AIO_CONTENT = { modules };`),
   );
 
+  // The resources table at the top of each module, the way usaco.guide opens
+  // a module. content/resources.json is hand-maintained, keyed by module id.
+  const resources = JSON.parse(fs.readFileSync(path.join(repoRoot, "content/resources.json"), "utf8"));
+  Object.entries(resources).forEach(([moduleId, list]) => {
+    if (!moduleById.has(moduleId)) throw new Error(`content/resources.json: no module named ${moduleId}`);
+    list.forEach((resource, index) => {
+      const where = `content/resources.json: ${moduleId}[${index}]`;
+      if (!resource.title || !resource.url) throw new Error(`${where} needs a title and a url`);
+      if (!/^(https?:\/\/|\/)/.test(resource.url)) throw new Error(`${where} has an invalid url ${resource.url}`);
+    });
+  });
+
+  // A reader's status is stored per resource. Most URLs are unique, so the URL
+  // is the key; one shared by several entries (a book linked once per chapter)
+  // gets its title appended so ticking chapter 3 does not tick chapter 8.
+  const urlCount = new Map();
+  Object.values(resources).flat().forEach((resource) => {
+    urlCount.set(resource.url, (urlCount.get(resource.url) || 0) + 1);
+  });
+  const keyed = (list) =>
+    list.map((resource) => ({
+      ...resource,
+      key: urlCount.get(resource.url) > 1 ? `${resource.url}#${resource.title}` : resource.url,
+    }));
+
   const orderedLessons = {};
   orderedModules.forEach((module) => {
-    orderedLessons[module.id] = lessons[module.id];
+    orderedLessons[module.id] = { ...lessons[module.id], resources: keyed(resources[module.id] || []) };
   });
 
   fs.writeFileSync(
@@ -1089,40 +965,7 @@ function build() {
   window.AIO_LESSONS = { lessons };`),
   );
 
-  // Problem id -> every [module id, anchor, heading] of a lesson part that
-  // asks it (a card can sit in another module's lesson too). Only the
-  // theory page loads this, so the catalog every page reads stays small.
-  fs.writeFileSync(
-    path.join(repoRoot, "content/problem-sections.js"),
-    banner(`  window.AIO_PROBLEM_SECTIONS = ${JSON.stringify(problemSections)};`),
-  );
-
-  // The two banks are generated from the per-module files, like lessons.js, and
-  // committed because the site deploys straight from the repo with no build
-  // step. A lane that edits content/problems/<module id>.json rebuilds, so the
-  // shipped file can never fall behind its module files.
-  const writtenBanks = writeContentFiles(problemsDir, repoRoot);
-  console.log(
-    `Wrote ${path.relative(repoRoot, writtenBanks.problemsFile)} (${assembledProblems.problems.length} problems, ` +
-      `${assembledProblems.contests.length} contests) and ${path.relative(repoRoot, writtenBanks.theoryFile)} ` +
-      `(${assembledTheory.problems.length} problems).`,
-  );
-
-  writeSitemap(modules, assembledTheory.problems);
-
-  // Retired module ids point at their replacements; the module page reads this
-  // to keep old links working. See scripts/import-b/redirects-from-map.mjs.
-  const redirectsPath = path.join(repoRoot, "content/redirects.json");
-  if (!fs.existsSync(redirectsPath)) {
-    throw new Error("content/redirects.json is missing; run scripts/import-b/redirects-from-map.mjs");
-  }
-  const redirects = JSON.parse(fs.readFileSync(redirectsPath, "utf8"));
-  fs.writeFileSync(
-    path.join(repoRoot, "content/redirects.js"),
-    banner(`  const redirects = ${JSON.stringify(redirects, null, 2).replace(/^/gm, "  ").trim()};
-
-  window.AIO_REDIRECTS = redirects;`),
-  );
+  writeSitemap(modules);
 
   const blockCount = Object.values(lessons).reduce(
     (sum, lesson) => sum + lesson.sections.reduce((inner, section) => inner + section.blocks.length, 0),

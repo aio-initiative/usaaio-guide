@@ -12,7 +12,7 @@ import build_slides as B  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "slides"
-SITE = "https://www.aioinitiative.com"
+SITE = "https://usaaio.guide"
 
 STAGE = {"round1": "Round 1", "round2": "Round 2", "camp": "Camp", "advanced": "Advanced"}
 

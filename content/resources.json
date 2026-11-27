@@ -1,0 +1,2177 @@
+{
+  "python-basics": [
+    {
+      "source": "Python",
+      "title": "The Python Tutorial",
+      "url": "https://docs.python.org/3/tutorial/",
+      "note": "official",
+      "starred": true
+    },
+    {
+      "source": "Kaggle Learn",
+      "title": "Python",
+      "url": "https://www.kaggle.com/learn/python",
+      "note": "free micro-course"
+    },
+    {
+      "source": "Corey Schafer",
+      "title": "Python Programming Beginner Tutorials",
+      "url": "https://www.youtube.com/playlist?list=PL-osiE80TeTskrapNbzXhwoFUiLCjGgY7"
+    },
+    {
+      "source": "Corey Schafer",
+      "title": "Python OOP Tutorials: Working with Classes",
+      "url": "https://www.youtube.com/playlist?list=PL-osiE80TeTsqhIuOqKhwlXsIBIdSeYtc"
+    }
+  ],
+  "programming-essentials": [
+    {
+      "source": "NumPy",
+      "title": "NumPy: the absolute basics for beginners",
+      "url": "https://numpy.org/doc/stable/user/absolute_beginners.html",
+      "starred": true
+    },
+    {
+      "source": "NumPy",
+      "title": "Broadcasting",
+      "url": "https://numpy.org/doc/stable/user/basics.broadcasting.html"
+    },
+    {
+      "source": "CS231n",
+      "title": "Python NumPy Tutorial",
+      "url": "https://cs231n.github.io/python-numpy-tutorial/"
+    },
+    {
+      "source": "Nicolas Rougier",
+      "title": "From Python to NumPy",
+      "url": "https://github.com/rougier/from-python-to-numpy"
+    }
+  ],
+  "pandas-data-cleaning-storing": [
+    {
+      "source": "pandas",
+      "title": "10 minutes to pandas",
+      "url": "https://pandas.pydata.org/docs/user_guide/10min.html",
+      "starred": true
+    },
+    {
+      "source": "Kaggle Learn",
+      "title": "Pandas",
+      "url": "https://www.kaggle.com/learn/pandas",
+      "note": "free micro-course"
+    },
+    {
+      "source": "Kaggle Learn",
+      "title": "Data Cleaning",
+      "url": "https://www.kaggle.com/learn/data-cleaning",
+      "note": "free micro-course"
+    },
+    {
+      "source": "pandas",
+      "title": "User Guide: reshaping and pivot tables",
+      "url": "https://pandas.pydata.org/docs/user_guide/reshaping.html"
+    }
+  ],
+  "plotting-matplotlib-seaborn": [
+    {
+      "source": "Matplotlib",
+      "title": "Quick start guide",
+      "url": "https://matplotlib.org/stable/users/explain/quick_start.html",
+      "starred": true
+    },
+    {
+      "source": "seaborn",
+      "title": "An introduction to seaborn",
+      "url": "https://seaborn.pydata.org/tutorial/introduction.html"
+    },
+    {
+      "source": "Matplotlib",
+      "title": "Choosing colormaps",
+      "url": "https://matplotlib.org/stable/users/explain/colors/colormaps.html"
+    },
+    {
+      "source": "Claus Wilke",
+      "title": "Fundamentals of Data Visualization",
+      "url": "https://clauswilke.com/dataviz/",
+      "note": "free book"
+    }
+  ],
+  "colab-markdown-notebooks": [
+    {
+      "source": "Google Colab",
+      "title": "Overview of Colaboratory Features",
+      "url": "https://colab.research.google.com/notebooks/basic_features_overview.ipynb",
+      "starred": true
+    },
+    {
+      "source": "Google Colab",
+      "title": "Markdown Guide",
+      "url": "https://colab.research.google.com/notebooks/markdown_guide.ipynb"
+    },
+    {
+      "source": "Google Colab",
+      "title": "External data: local files, Drive, Sheets and Cloud Storage",
+      "url": "https://colab.research.google.com/notebooks/io.ipynb"
+    },
+    {
+      "source": "KaTeX",
+      "title": "Supported Functions",
+      "url": "https://katex.org/docs/supported.html"
+    }
+  ],
+  "scikit-learn-api-ml-pipelines": [
+    {
+      "source": "scikit-learn",
+      "title": "Getting started",
+      "url": "https://scikit-learn.org/stable/getting_started.html",
+      "starred": true
+    },
+    {
+      "source": "scikit-learn",
+      "title": "Common pitfalls and recommended practices",
+      "url": "https://scikit-learn.org/stable/common_pitfalls.html"
+    },
+    {
+      "source": "scikit-learn",
+      "title": "Column Transformer with Mixed Types",
+      "url": "https://scikit-learn.org/stable/auto_examples/compose/plot_column_transformer_mixed_types.html"
+    },
+    {
+      "source": "Kaggle Learn",
+      "title": "Intermediate Machine Learning",
+      "url": "https://www.kaggle.com/learn/intermediate-machine-learning",
+      "note": "free micro-course"
+    }
+  ],
+  "pytorch-essentials": [
+    {
+      "source": "PyTorch",
+      "title": "A Gentle Introduction to torch.autograd",
+      "url": "https://pytorch.org/tutorials/beginner/blitz/autograd_tutorial.html",
+      "starred": true
+    },
+    {
+      "source": "learnpytorch.io",
+      "title": "00: PyTorch Fundamentals",
+      "url": "https://www.learnpytorch.io/00_pytorch_fundamentals/",
+      "starred": true
+    },
+    {
+      "source": "learnpytorch.io",
+      "title": "01: PyTorch Workflow Fundamentals",
+      "url": "https://www.learnpytorch.io/01_pytorch_workflow/",
+      "starred": true
+    },
+    {
+      "source": "PyTorch",
+      "title": "Datasets & DataLoaders",
+      "url": "https://pytorch.org/tutorials/beginner/basics/data_tutorial.html",
+      "note": "Learn the Basics",
+      "starred": true
+    },
+    {
+      "source": "PyTorch",
+      "title": "Optimizing Model Parameters",
+      "url": "https://pytorch.org/tutorials/beginner/basics/optimization_tutorial.html",
+      "note": "Learn the Basics",
+      "starred": true
+    },
+    {
+      "source": "Karpathy",
+      "title": "micrograd: a tiny autograd engine",
+      "url": "https://github.com/karpathy/micrograd",
+      "starred": true
+    }
+  ],
+  "linear-algebra-i-vectors-matrices-systems-transformations": [
+    {
+      "source": "3Blue1Brown",
+      "title": "Essence of Linear Algebra",
+      "url": "https://www.3blue1brown.com/topics/linear-algebra",
+      "note": "video series",
+      "starred": true
+    },
+    {
+      "source": "D2L",
+      "title": "Dive into Deep Learning: Linear Algebra",
+      "url": "https://d2l.ai/chapter_preliminaries/linear-algebra.html"
+    },
+    {
+      "source": "MIT OCW",
+      "title": "Gilbert Strang: Linear Algebra",
+      "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/",
+      "note": "18.06"
+    },
+    {
+      "source": "CS229",
+      "title": "Linear Algebra and Calculus refresher",
+      "url": "https://stanford.edu/~shervine/teaching/cs-229/refresher-algebra-calculus/",
+      "note": "Amidi cheatsheet"
+    }
+  ],
+  "linear-algebra-ii-eigenvalues-eigenvectors-spectral-theory": [
+    {
+      "source": "3Blue1Brown",
+      "title": "Eigenvectors and eigenvalues",
+      "url": "https://www.3blue1brown.com/lessons/eigenvalues",
+      "note": "Essence of Linear Algebra, chapter 14",
+      "starred": true
+    },
+    {
+      "source": "3Blue1Brown",
+      "title": "A quick trick for computing eigenvalues",
+      "url": "https://www.3blue1brown.com/lessons/quick-eigen"
+    },
+    {
+      "source": "Steve Brunton",
+      "title": "Singular Value Decomposition",
+      "url": "https://www.youtube.com/playlist?list=PLMrJAkhIeNNSVjnsviglFoY2nXildDCcv",
+      "note": "video series"
+    },
+    {
+      "source": "MIT OCW",
+      "title": "Gilbert Strang: Linear Algebra (18.06), lectures 21 to 29",
+      "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/"
+    }
+  ],
+  "calculus-gradients": [
+    {
+      "source": "3Blue1Brown",
+      "title": "Essence of Calculus",
+      "url": "https://www.3blue1brown.com/topics/calculus",
+      "note": "video series",
+      "starred": true
+    },
+    {
+      "source": "Khan Academy",
+      "title": "Multivariable calculus",
+      "url": "https://www.khanacademy.org/math/multivariable-calculus",
+      "note": "taught by Grant Sanderson",
+      "starred": true
+    },
+    {
+      "source": "D2L",
+      "title": "Dive into Deep Learning: Calculus",
+      "url": "https://d2l.ai/chapter_preliminaries/calculus.html"
+    },
+    {
+      "source": "arXiv",
+      "title": "The Matrix Calculus You Need For Deep Learning",
+      "url": "https://arxiv.org/abs/1802.01528",
+      "note": "Parr and Howard"
+    }
+  ],
+  "probability-foundations": [
+    {
+      "source": "3Blue1Brown",
+      "title": "Bayes theorem, the geometry of changing beliefs",
+      "url": "https://www.youtube.com/watch?v=HZGCoVF3YvM",
+      "starred": true
+    },
+    {
+      "source": "3Blue1Brown",
+      "title": "The medical test paradox, and redesigning Bayes' rule",
+      "url": "https://www.youtube.com/watch?v=lG4VkPoG3ko"
+    },
+    {
+      "source": "Brown University",
+      "title": "Seeing Theory: Compound Probability",
+      "url": "https://seeing-theory.brown.edu/compound-probability/index.html"
+    },
+    {
+      "source": "Harvard",
+      "title": "Joe Blitzstein: Statistics 110",
+      "url": "https://projects.iq.harvard.edu/stat110/home",
+      "note": "Probability"
+    }
+  ],
+  "expectations-multivariate-distributions": [
+    {
+      "source": "Brown University",
+      "title": "Seeing Theory: Probability Distributions",
+      "url": "https://seeing-theory.brown.edu/probability-distributions/index.html",
+      "starred": true
+    },
+    {
+      "source": "3Blue1Brown",
+      "title": "But what is the Central Limit Theorem?",
+      "url": "https://www.youtube.com/watch?v=zeJD6dqJ5lo"
+    },
+    {
+      "source": "D2L",
+      "title": "Dive into Deep Learning: Random Variables",
+      "url": "https://d2l.ai/chapter_appendix-mathematics-for-deep-learning/random-variables.html"
+    },
+    {
+      "source": "Harvard",
+      "title": "Joe Blitzstein: Statistics 110",
+      "url": "https://www.youtube.com/playlist?list=PL2SOU6wwxB0uwwH80KTQ6ht66KWxbzTIo",
+      "note": "Probability"
+    }
+  ],
+  "generalization-bounds": [
+    {
+      "source": "UML",
+      "title": "Understanding Machine Learning: From Theory to Algorithms",
+      "url": "https://www.cs.huji.ac.il/~shais/UnderstandingMachineLearning/",
+      "note": "free PDF; chapters 2 to 6",
+      "starred": true
+    },
+    {
+      "source": "FML",
+      "title": "Foundations of Machine Learning",
+      "url": "https://cs.nyu.edu/~mohri/mlbook/",
+      "note": "free PDF"
+    },
+    {
+      "source": "arXiv",
+      "title": "Understanding deep learning requires rethinking generalization",
+      "url": "https://arxiv.org/abs/1611.03530",
+      "note": "Zhang et al., 2016"
+    }
+  ],
+  "data-processing-features": [
+    {
+      "source": "Google",
+      "title": "Machine Learning Crash Course: Working with numerical data",
+      "url": "https://developers.google.com/machine-learning/crash-course/numerical-data",
+      "starred": true
+    },
+    {
+      "source": "scikit-learn",
+      "title": "Common pitfalls and recommended practices",
+      "url": "https://scikit-learn.org/stable/common_pitfalls.html",
+      "starred": true
+    },
+    {
+      "source": "Google",
+      "title": "Machine Learning Crash Course: Working with categorical data",
+      "url": "https://developers.google.com/machine-learning/crash-course/categorical-data"
+    },
+    {
+      "source": "scikit-learn",
+      "title": "User Guide: Preprocessing data",
+      "url": "https://scikit-learn.org/stable/modules/preprocessing.html"
+    },
+    {
+      "source": "Kaggle Learn",
+      "title": "Feature Engineering",
+      "url": "https://www.kaggle.com/learn/feature-engineering"
+    },
+    {
+      "source": "Kuhn & Johnson",
+      "title": "Feature Engineering and Selection",
+      "url": "https://feat.engineering/",
+      "note": "free online book"
+    }
+  ],
+  "linear-regression": [
+    {
+      "source": "ISL",
+      "title": "An Introduction to Statistical Learning, chapter 3",
+      "url": "https://www.statlearning.com/",
+      "starred": true
+    },
+    {
+      "source": "Google",
+      "title": "Machine Learning Crash Course: Linear regression",
+      "url": "https://developers.google.com/machine-learning/crash-course/linear-regression",
+      "starred": true
+    },
+    {
+      "source": "Google",
+      "title": "Machine Learning Crash Course: Loss",
+      "url": "https://developers.google.com/machine-learning/crash-course/linear-regression/loss",
+      "starred": true
+    }
+  ],
+  "logistic-regression": [
+    {
+      "source": "D2L",
+      "title": "Softmax Regression: cross-entropy and its gradient",
+      "url": "https://d2l.ai/chapter_linear-classification/softmax-regression.html",
+      "starred": true
+    },
+    {
+      "source": "ISL",
+      "title": "An Introduction to Statistical Learning, chapter 4",
+      "url": "https://www.statlearning.com/",
+      "starred": true
+    },
+    {
+      "source": "StatQuest",
+      "title": "Logistic Regression",
+      "url": "https://www.youtube.com/playlist?list=PLblh5JKOoLUKxzEP5HA2d-Li7IJkHfXSe",
+      "note": "video playlist"
+    },
+    {
+      "source": "scikit-learn",
+      "title": "Logistic Regression: User Guide",
+      "url": "https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression"
+    },
+    {
+      "source": "CS231n",
+      "title": "Linear classification: softmax and cross-entropy",
+      "url": "https://cs231n.github.io/linear-classify/#softmax"
+    }
+  ],
+  "k-nearest-neighbours": [
+    {
+      "source": "ISL",
+      "title": "An Introduction to Statistical Learning, section 2.2.3",
+      "url": "https://www.statlearning.com/",
+      "starred": true
+    },
+    {
+      "source": "scikit-learn",
+      "title": "User Guide: Nearest Neighbors",
+      "url": "https://scikit-learn.org/stable/modules/neighbors.html"
+    }
+  ],
+  "bias-variance-model-selection": [
+    {
+      "source": "ISL",
+      "title": "An Introduction to Statistical Learning, chapters 2 and 5",
+      "url": "https://www.statlearning.com/",
+      "starred": true
+    },
+    {
+      "source": "Google",
+      "title": "Machine Learning Crash Course: Overfitting",
+      "url": "https://developers.google.com/machine-learning/crash-course/overfitting",
+      "starred": true
+    },
+    {
+      "source": "scikit-learn",
+      "title": "Cross-validation: evaluating estimator performance",
+      "url": "https://scikit-learn.org/stable/modules/cross_validation.html"
+    }
+  ],
+  "model-evaluation": [
+    {
+      "source": "Google",
+      "title": "Machine Learning Crash Course: Classification",
+      "url": "https://developers.google.com/machine-learning/crash-course/classification",
+      "starred": true
+    },
+    {
+      "source": "StatQuest",
+      "title": "The Confusion Matrix, Clearly Explained",
+      "url": "https://www.youtube.com/watch?v=Kdsp6soqA7o",
+      "note": "video",
+      "starred": true
+    },
+    {
+      "source": "StatQuest",
+      "title": "ROC and AUC, Clearly Explained",
+      "url": "https://www.youtube.com/watch?v=4jRBRDbJemM",
+      "note": "video"
+    },
+    {
+      "source": "scikit-learn",
+      "title": "User Guide: Metrics and scoring",
+      "url": "https://scikit-learn.org/stable/modules/model_evaluation.html"
+    }
+  ],
+  "decision-trees": [
+    {
+      "source": "ISL",
+      "title": "An Introduction to Statistical Learning, chapter 8",
+      "url": "https://www.statlearning.com/",
+      "starred": true
+    },
+    {
+      "source": "Google",
+      "title": "Decision Forests course: decision trees",
+      "url": "https://developers.google.com/machine-learning/decision-forests/decision-trees",
+      "starred": true
+    },
+    {
+      "source": "scikit-learn",
+      "title": "User Guide: Decision Trees",
+      "url": "https://scikit-learn.org/stable/modules/tree.html"
+    },
+    {
+      "source": "StatQuest",
+      "title": "Decision and Classification Trees, Clearly Explained",
+      "url": "https://www.youtube.com/watch?v=_L39rN6gz7Y",
+      "note": "video"
+    }
+  ],
+  "ensembles-bagging-boosting": [
+    {
+      "source": "ISL",
+      "title": "An Introduction to Statistical Learning, chapter 8",
+      "url": "https://www.statlearning.com/",
+      "starred": true
+    },
+    {
+      "source": "Google",
+      "title": "Decision Forests course: random forests and gradient boosted trees",
+      "url": "https://developers.google.com/machine-learning/decision-forests",
+      "starred": true
+    },
+    {
+      "source": "ESL",
+      "title": "The Elements of Statistical Learning, chapters 10 and 15",
+      "url": "https://hastie.su.domains/ElemStatLearn/"
+    },
+    {
+      "source": "scikit-learn",
+      "title": "Ensemble methods: user guide",
+      "url": "https://scikit-learn.org/stable/modules/ensemble.html"
+    },
+    {
+      "source": "StatQuest",
+      "title": "Gradient Boost, part 1: regression main ideas",
+      "url": "https://www.youtube.com/watch?v=3CC4N4z3GJc",
+      "note": "video"
+    }
+  ],
+  "neural-networks-perceptrons-mlps-activations": [
+    {
+      "source": "3Blue1Brown",
+      "title": "But what is a neural network?",
+      "url": "https://www.3blue1brown.com/lessons/neural-networks",
+      "note": "video",
+      "starred": true
+    },
+    {
+      "source": "3Blue1Brown",
+      "title": "Gradient descent, how neural networks learn",
+      "url": "https://www.3blue1brown.com/lessons/gradient-descent",
+      "note": "video",
+      "starred": true
+    },
+    {
+      "source": "D2L",
+      "title": "Dive into Deep Learning: Multilayer Perceptrons",
+      "url": "https://d2l.ai/chapter_multilayer-perceptrons/mlp.html",
+      "starred": true
+    },
+    {
+      "source": "CS231n",
+      "title": "Neural Networks notes",
+      "url": "https://cs231n.github.io/neural-networks-1/",
+      "note": "architecture & forward pass",
+      "starred": true
+    },
+    {
+      "source": "Michael Nielsen",
+      "title": "Neural Networks and Deep Learning, chapter 1",
+      "url": "http://neuralnetworksanddeeplearning.com/chap1.html"
+    },
+    {
+      "source": "TensorFlow",
+      "title": "Neural Network Playground",
+      "url": "https://playground.tensorflow.org"
+    }
+  ],
+  "neural-network-regularization": [
+    {
+      "source": "JMLR",
+      "title": "Dropout: A Simple Way to Prevent Neural Networks from Overfitting",
+      "url": "https://jmlr.org/papers/v15/srivastava14a.html",
+      "note": "Srivastava et al., 2014",
+      "starred": true
+    },
+    {
+      "source": "CS231n",
+      "title": "Neural Nets II: Batch Normalization and Dropout",
+      "url": "https://cs231n.github.io/neural-networks-2/"
+    }
+  ],
+  "normalization": [
+    {
+      "source": "arXiv",
+      "title": "Batch Normalization",
+      "url": "https://arxiv.org/abs/1502.03167",
+      "note": "Ioffe & Szegedy, 2015",
+      "starred": true
+    },
+    {
+      "source": "arXiv",
+      "title": "How Does Batch Normalization Help Optimization?",
+      "url": "https://arxiv.org/abs/1805.11604",
+      "note": "Santurkar et al., 2018"
+    },
+    {
+      "source": "arXiv",
+      "title": "Layer Normalization",
+      "url": "https://arxiv.org/abs/1607.06450",
+      "note": "Ba, Kiros & Hinton, 2016"
+    },
+    {
+      "source": "arXiv",
+      "title": "Root Mean Square Layer Normalization",
+      "url": "https://arxiv.org/abs/1910.07467",
+      "note": "Zhang & Sennrich, 2019"
+    },
+    {
+      "source": "D2L",
+      "title": "Dive into Deep Learning: Batch Normalization",
+      "url": "https://d2l.ai/chapter_convolutional-modern/batch-norm.html"
+    }
+  ],
+  "model-training": [
+    {
+      "source": "arXiv",
+      "title": "Accurate, Large Minibatch SGD: Training ImageNet in 1 Hour",
+      "url": "https://arxiv.org/abs/1706.02677",
+      "note": "Goyal et al., 2017",
+      "starred": true
+    },
+    {
+      "source": "arXiv",
+      "title": "Cyclical Learning Rates for Training Neural Networks",
+      "url": "https://arxiv.org/abs/1506.01186",
+      "note": "Smith, 2015",
+      "starred": true
+    },
+    {
+      "source": "arXiv",
+      "title": "On Large-Batch Training for Deep Learning: Generalization Gap and Sharp Minima",
+      "url": "https://arxiv.org/abs/1609.04836",
+      "note": "Keskar et al., 2016"
+    },
+    {
+      "source": "arXiv",
+      "title": "SGDR: Stochastic Gradient Descent with Warm Restarts",
+      "url": "https://arxiv.org/abs/1608.03983",
+      "note": "Loshchilov and Hutter, 2016"
+    },
+    {
+      "source": "arXiv",
+      "title": "Don't Decay the Learning Rate, Increase the Batch Size",
+      "url": "https://arxiv.org/abs/1711.00489",
+      "note": "Smith et al., 2017"
+    }
+  ],
+  "optimization-adam-sgd": [
+    {
+      "source": "D2L",
+      "title": "Ch. 12: Optimization Algorithms",
+      "url": "https://d2l.ai/chapter_optimization/",
+      "starred": true
+    },
+    {
+      "source": "Karpathy",
+      "title": "makemore Part 3: Activations & Gradients, BatchNorm",
+      "url": "https://www.youtube.com/watch?v=P6sfmUTpUmc",
+      "starred": true
+    },
+    {
+      "source": "PyTorch",
+      "title": "torch.optim: optimizers and lr_scheduler",
+      "url": "https://pytorch.org/docs/stable/optim.html"
+    },
+    {
+      "source": "arXiv",
+      "title": "Adam",
+      "url": "https://arxiv.org/abs/1412.6980",
+      "note": "Kingma & Ba, 2014"
+    },
+    {
+      "source": "DLBook",
+      "title": "Deep Learning, Ch. 8: Optimization for Training Deep Models",
+      "url": "https://www.deeplearningbook.org/contents/optimization.html"
+    },
+    {
+      "source": "Sebastian Ruder",
+      "title": "An Overview of Gradient Descent Optimization Algorithms",
+      "url": "https://www.ruder.io/optimizing-gradient-descent/"
+    }
+  ],
+  "convolutional-neural-networks": [
+    {
+      "source": "CS231n",
+      "title": "Convolutional Networks",
+      "url": "https://cs231n.github.io/convolutional-networks/",
+      "note": "course notes",
+      "starred": true
+    },
+    {
+      "source": "D2L",
+      "title": "Dive into Deep Learning: Convolutional Neural Networks",
+      "url": "https://d2l.ai/chapter_convolutional-neural-networks/index.html",
+      "starred": true
+    },
+    {
+      "source": "arXiv",
+      "title": "A guide to convolution arithmetic for deep learning",
+      "url": "https://arxiv.org/abs/1603.07285",
+      "note": "Dumoulin & Visin, 2016"
+    },
+    {
+      "source": "3Blue1Brown",
+      "title": "But what is a convolution?",
+      "url": "https://www.3blue1brown.com/lessons/convolutions"
+    }
+  ],
+  "backpropagation-mechanics": [
+    {
+      "source": "Michael Nielsen",
+      "title": "Neural Networks and Deep Learning: Chapter 2",
+      "url": "http://neuralnetworksanddeeplearning.com/chap2.html",
+      "starred": true
+    },
+    {
+      "source": "CS231n",
+      "title": "Backpropagation, Intuitions",
+      "url": "https://cs231n.github.io/optimization-2/",
+      "starred": true
+    },
+    {
+      "source": "colah",
+      "title": "Calculus on Computational Graphs: Backpropagation",
+      "url": "https://colah.github.io/posts/2015-08-Backprop/"
+    },
+    {
+      "source": "3Blue1Brown",
+      "title": "What is backpropagation really doing?",
+      "url": "https://www.3blue1brown.com/lessons/backpropagation",
+      "note": "video"
+    }
+  ],
+  "singular-value-decomposition": [
+    {
+      "source": "Jeremy Kun",
+      "title": "Singular Value Decomposition Part 1: Perspectives on Linear Algebra",
+      "url": "https://jeremykun.com/2016/04/18/singular-value-decomposition-part-1-perspectives-on-linear-algebra/",
+      "starred": true
+    },
+    {
+      "source": "MIT OCW",
+      "title": "18.065: Matrix Methods in Data Analysis, Signal Processing, and Machine Learning",
+      "url": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/",
+      "note": "Strang's lectures"
+    },
+    {
+      "source": "NumPy",
+      "title": "numpy.linalg.svd",
+      "url": "https://numpy.org/doc/stable/reference/generated/numpy.linalg.svd.html"
+    }
+  ],
+  "matrix-norms-conditioning": [
+    {
+      "source": "Nick Higham",
+      "title": "What Is a Condition Number?",
+      "url": "https://nhigham.com/2020/03/19/what-is-a-condition-number/",
+      "starred": true
+    },
+    {
+      "source": "MIT OCW",
+      "title": "18.065: Matrix Methods in Data Analysis, Signal Processing, and Machine Learning",
+      "url": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/",
+      "note": "Strang's lectures"
+    },
+    {
+      "source": "NumPy",
+      "title": "numpy.linalg.cond",
+      "url": "https://numpy.org/doc/stable/reference/generated/numpy.linalg.cond.html"
+    }
+  ],
+  "convex-optimization": [
+    {
+      "source": "BV",
+      "title": "Convex Optimization",
+      "url": "https://web.stanford.edu/~boyd/cvxbook/",
+      "note": "free PDF"
+    }
+  ],
+  "support-vector-machines": [
+    {
+      "source": "ISL",
+      "title": "An Introduction to Statistical Learning, chapter 9",
+      "url": "https://www.statlearning.com/",
+      "starred": true
+    },
+    {
+      "source": "CS229",
+      "title": "Andrew Ng: Support Vector Machines lecture notes",
+      "url": "https://cs229.stanford.edu/main_notes.pdf",
+      "starred": true
+    },
+    {
+      "source": "scikit-learn",
+      "title": "Support Vector Machines: user guide",
+      "url": "https://scikit-learn.org/stable/modules/svm.html"
+    },
+    {
+      "source": "MIT OCW",
+      "title": "6.034 Artificial Intelligence: SVM lecture",
+      "url": "https://ocw.mit.edu/courses/6-034-artificial-intelligence-fall-2010/resources/lecture-16-learning-support-vector-machines/",
+      "note": "video"
+    }
+  ],
+  "k-means-clustering": [
+    {
+      "source": "scikit-learn",
+      "title": "Clustering: User Guide",
+      "url": "https://scikit-learn.org/stable/modules/clustering.html#k-means",
+      "note": "k-means",
+      "starred": true
+    },
+    {
+      "source": "StatQuest",
+      "title": "K-means clustering, clearly explained",
+      "url": "https://www.youtube.com/watch?v=4b5d3muPQmA",
+      "starred": true
+    },
+    {
+      "source": "CS221",
+      "title": "K-means clustering notes",
+      "url": "https://stanford.edu/~cpiech/cs221/handouts/kmeans.html",
+      "starred": true
+    },
+    {
+      "source": "Google",
+      "title": "Clustering course: k-means",
+      "url": "https://developers.google.com/machine-learning/clustering/kmeans/overview"
+    },
+    {
+      "source": "SODA",
+      "title": "k-means++: The Advantages of Careful Seeding",
+      "url": "https://theory.stanford.edu/~sergei/papers/kMeansPP-soda.pdf",
+      "note": "Arthur and Vassilvitskii, 2007"
+    }
+  ],
+  "principal-component-analysis": [
+    {
+      "source": "StatQuest",
+      "title": "Principal Component Analysis (PCA), Step-by-Step",
+      "url": "https://www.youtube.com/watch?v=FgakZw6K1QQ",
+      "starred": true
+    },
+    {
+      "source": "3Blue1Brown",
+      "title": "Eigenvectors and eigenvalues",
+      "url": "https://www.3blue1brown.com/lessons/eigenvalues",
+      "note": "Essence of Linear Algebra, chapter 14",
+      "starred": true
+    },
+    {
+      "source": "arXiv",
+      "title": "A Tutorial on Principal Component Analysis",
+      "url": "https://arxiv.org/abs/1404.1100",
+      "note": "Shlens, 2014"
+    },
+    {
+      "source": "scikit-learn",
+      "title": "Decomposing signals in components",
+      "url": "https://scikit-learn.org/stable/modules/decomposition.html",
+      "note": "user guide"
+    }
+  ],
+  "semi-supervised-learning": [
+    {
+      "source": "scikit-learn",
+      "title": "User Guide: Semi-supervised learning",
+      "url": "https://scikit-learn.org/stable/modules/semi_supervised.html",
+      "starred": true
+    },
+    {
+      "source": "Semantic Scholar",
+      "title": "Pseudo-Label",
+      "url": "https://www.semanticscholar.org/paper/798d9840d2439a0e5d47bcf5d164aa46d5e7dc26",
+      "note": "Lee, 2013"
+    },
+    {
+      "source": "arXiv",
+      "title": "MixMatch",
+      "url": "https://arxiv.org/abs/1905.02249",
+      "note": "Berthelot et al., 2019"
+    },
+    {
+      "source": "arXiv",
+      "title": "FixMatch",
+      "url": "https://arxiv.org/abs/2001.07685",
+      "note": "Sohn et al., 2020"
+    },
+    {
+      "source": "arXiv",
+      "title": "An Overview of Deep Semi-Supervised Learning",
+      "url": "https://arxiv.org/abs/2006.05278",
+      "note": "Ouali et al., 2020"
+    }
+  ],
+  "computer-vision-classification-augmentation": [
+    {
+      "source": "D2L",
+      "title": "Dive into Deep Learning: Convolutional Neural Networks",
+      "url": "https://d2l.ai/chapter_convolutional-neural-networks/index.html",
+      "starred": true
+    },
+    {
+      "source": "arXiv",
+      "title": "Explaining and Harnessing Adversarial Examples",
+      "url": "https://arxiv.org/abs/1412.6572",
+      "note": "Goodfellow et al., 2014",
+      "starred": true
+    },
+    {
+      "source": "D2L",
+      "title": "Dive into Deep Learning: Modern Convolutional Neural Networks",
+      "url": "https://d2l.ai/chapter_convolutional-modern/index.html"
+    },
+    {
+      "source": "arXiv",
+      "title": "Towards Deep Learning Models Resistant to Adversarial Attacks",
+      "url": "https://arxiv.org/abs/1706.06083",
+      "note": "Madry et al., 2017"
+    },
+    {
+      "source": "arXiv",
+      "title": "Intriguing properties of neural networks",
+      "url": "https://arxiv.org/abs/1312.6199",
+      "note": "Szegedy et al., 2013"
+    }
+  ],
+  "residual-networks": [
+    {
+      "source": "arXiv",
+      "title": "Deep Residual Learning for Image Recognition",
+      "url": "https://arxiv.org/abs/1512.03385",
+      "note": "He et al., 2015",
+      "starred": true
+    }
+  ],
+  "semantic-segmentation-unet-masks": [
+    {
+      "source": "arXiv",
+      "title": "U-Net: Convolutional Networks for Biomedical Image Segmentation",
+      "url": "https://arxiv.org/abs/1505.04597",
+      "note": "Ronneberger et al., 2015",
+      "starred": true
+    },
+    {
+      "source": "Distill",
+      "title": "Deconvolution and Checkerboard Artifacts",
+      "url": "https://distill.pub/2016/deconv-checkerboard/"
+    }
+  ],
+  "object-detection-fpn-yolo": [
+    {
+      "source": "arXiv",
+      "title": "You Only Look Once",
+      "url": "https://arxiv.org/abs/1506.02640",
+      "note": "Redmon et al., 2015",
+      "starred": true
+    },
+    {
+      "source": "PyImageSearch",
+      "title": "Intersection over Union (IoU) for object detection",
+      "url": "https://pyimagesearch.com/2016/11/07/intersection-over-union-iou-for-object-detection/"
+    },
+    {
+      "source": "LearnOpenCV",
+      "title": "Non-Maximum Suppression: theory and implementation",
+      "url": "https://learnopencv.com/non-maximum-suppression-theory-and-implementation-in-pytorch/"
+    },
+    {
+      "source": "D2L",
+      "title": "Dive into Deep Learning: Computer Vision",
+      "url": "https://d2l.ai/chapter_computer-vision/index.html"
+    }
+  ],
+  "transformer-fundamentals": [
+    {
+      "source": "arXiv",
+      "title": "Attention Is All You Need",
+      "url": "https://arxiv.org/abs/1706.03762",
+      "note": "Vaswani et al., 2017",
+      "starred": true
+    },
+    {
+      "source": "Jay Alammar",
+      "title": "The Illustrated Transformer",
+      "url": "https://jalammar.github.io/illustrated-transformer/"
+    },
+    {
+      "source": "3Blue1Brown",
+      "title": "Attention in transformers, step-by-step",
+      "url": "https://www.youtube.com/watch?v=eMlx5fFNoYc",
+      "note": "video"
+    },
+    {
+      "source": "arXiv",
+      "title": "Neural Machine Translation by Jointly Learning to Align and Translate",
+      "url": "https://arxiv.org/abs/1409.0473",
+      "note": "Bahdanau et al., 2014"
+    },
+    {
+      "source": "arXiv",
+      "title": "Effective Approaches to Attention-based Neural Machine Translation",
+      "url": "https://arxiv.org/abs/1508.04025",
+      "note": "Luong et al., 2015"
+    },
+    {
+      "source": "arXiv",
+      "title": "Are Sixteen Heads Really Better than One?",
+      "url": "https://arxiv.org/abs/1905.10650",
+      "note": "Michel et al., 2019"
+    }
+  ],
+  "transformer-block": [
+    {
+      "source": "Harvard NLP",
+      "title": "The Annotated Transformer",
+      "url": "https://nlp.seas.harvard.edu/annotated-transformer/"
+    },
+    {
+      "source": "arXiv",
+      "title": "Deep Residual Learning for Image Recognition",
+      "url": "https://arxiv.org/abs/1512.03385",
+      "note": "He et al., 2016",
+      "starred": true
+    },
+    {
+      "source": "arXiv",
+      "title": "Layer Normalization",
+      "url": "https://arxiv.org/abs/1607.06450",
+      "note": "Ba et al., 2016"
+    },
+    {
+      "source": "arXiv",
+      "title": "On Layer Normalization in the Transformer Architecture",
+      "url": "https://arxiv.org/abs/2002.04745",
+      "note": "Xiong et al., 2020"
+    },
+    {
+      "source": "arXiv",
+      "title": "GLU Variants Improve Transformer",
+      "url": "https://arxiv.org/abs/2002.05202",
+      "note": "Shazeer, 2020"
+    },
+    {
+      "source": "arXiv",
+      "title": "Transformer Feed-Forward Layers Are Key-Value Memories",
+      "url": "https://arxiv.org/abs/2012.14913",
+      "note": "Geva et al., 2021",
+      "starred": true
+    }
+  ],
+  "transformer-architectures-bert-mlm": [
+    {
+      "source": "Jay Alammar",
+      "title": "The Illustrated BERT, ELMo, and co.",
+      "url": "https://jalammar.github.io/illustrated-bert/",
+      "starred": true
+    },
+    {
+      "source": "Hugging Face",
+      "title": "LLM Course: Transformer Architectures",
+      "url": "https://huggingface.co/learn/llm-course/chapter1/6"
+    },
+    {
+      "source": "arXiv",
+      "title": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
+      "url": "https://arxiv.org/abs/1810.04805",
+      "note": "Devlin et al., 2018"
+    }
+  ],
+  "pretraining-objectives": [
+    {
+      "source": "arXiv",
+      "title": "BERT: Pre-training of Deep Bidirectional Transformers",
+      "url": "https://arxiv.org/abs/1810.04805",
+      "starred": true
+    },
+    {
+      "source": "Lil'Log",
+      "title": "Lilian Weng: Generalized Language Models",
+      "url": "https://lilianweng.github.io/posts/2019-01-31-lm/"
+    }
+  ],
+  "transformer-architectures-gpt-autoregressive": [
+    {
+      "source": "arXiv",
+      "title": "Using the Output Embedding to Improve Language Models",
+      "url": "https://arxiv.org/abs/1608.05859",
+      "note": "Press and Wolf, 2017",
+      "starred": true
+    },
+    {
+      "source": "arXiv",
+      "title": "The Curious Case of Neural Text Degeneration",
+      "url": "https://arxiv.org/abs/1904.09751",
+      "note": "Holtzman et al., 2020",
+      "starred": true
+    },
+    {
+      "source": "3Blue1Brown",
+      "title": "Transformers, the tech behind LLMs",
+      "url": "https://www.3blue1brown.com/lessons/gpt",
+      "note": "Deep Learning Chapter 5",
+      "starred": true
+    },
+    {
+      "source": "JMLR",
+      "title": "A Neural Probabilistic Language Model",
+      "url": "https://www.jmlr.org/papers/volume3/bengio03a/bengio03a.pdf",
+      "note": "Bengio et al., 2003"
+    },
+    {
+      "source": "arXiv",
+      "title": "Hierarchical Neural Story Generation",
+      "url": "https://arxiv.org/abs/1805.04833",
+      "note": "Fan et al., 2018"
+    },
+    {
+      "source": "Karpathy",
+      "title": "Let's build GPT: from scratch, in code, spelled out.",
+      "url": "https://www.youtube.com/watch?v=kCc8FmEb1nY"
+    },
+    {
+      "source": "Jay Alammar",
+      "title": "The Illustrated GPT-2",
+      "url": "https://jalammar.github.io/illustrated-gpt2/"
+    }
+  ],
+  "transformer-architectures-t5-encoder-decoder": [
+    {
+      "source": "Hugging Face",
+      "title": "LLM Course: Transformer Architectures",
+      "url": "https://huggingface.co/learn/llm-course/chapter1/6",
+      "starred": true
+    },
+    {
+      "source": "Jay Alammar",
+      "title": "The Illustrated Transformer",
+      "url": "https://jalammar.github.io/illustrated-transformer/"
+    },
+    {
+      "source": "arXiv",
+      "title": "Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer",
+      "url": "https://arxiv.org/abs/1910.10683",
+      "note": "Raffel et al., 2019"
+    }
+  ],
+  "positional-encoding-rope": [
+    {
+      "source": "arXiv",
+      "title": "RoFormer, Rotary Position Embedding",
+      "url": "https://arxiv.org/abs/2104.09864",
+      "note": "Su et al., 2021",
+      "starred": true
+    },
+    {
+      "source": "EleutherAI",
+      "title": "Rotary Embeddings: A Relative Revolution",
+      "url": "https://blog.eleuther.ai/rotary-embeddings/",
+      "starred": true
+    },
+    {
+      "source": "arXiv",
+      "title": "Self-Attention with Relative Position Representations",
+      "url": "https://arxiv.org/abs/1803.02155",
+      "note": "Shaw et al., 2018"
+    },
+    {
+      "source": "arXiv",
+      "title": "ALiBi",
+      "url": "https://arxiv.org/abs/2108.12409",
+      "note": "Press et al., 2021"
+    },
+    {
+      "source": "arXiv",
+      "title": "Extending Context Window via Position Interpolation",
+      "url": "https://arxiv.org/abs/2306.15595",
+      "note": "Chen et al., 2023"
+    },
+    {
+      "source": "arXiv",
+      "title": "YaRN: Efficient Context Window Extension of Large Language Models",
+      "url": "https://arxiv.org/abs/2309.00071",
+      "note": "Peng et al., 2023"
+    }
+  ],
+  "vision-transformers-vit-attention": [
+    {
+      "source": "arXiv",
+      "title": "An Image is Worth 16x16 Words",
+      "url": "https://arxiv.org/abs/2010.11929",
+      "note": "Dosovitskiy et al., 2020",
+      "starred": true
+    },
+    {
+      "source": "arXiv",
+      "title": "Training data-efficient image transformers & distillation through attention",
+      "url": "https://arxiv.org/abs/2012.12877",
+      "note": "Touvron et al., 2020"
+    }
+  ],
+  "kv-caching": [
+    {
+      "source": "arXiv",
+      "title": "Efficiently Scaling Transformer Inference",
+      "url": "https://arxiv.org/abs/2211.05102",
+      "note": "Pope et al., 2022",
+      "starred": true
+    },
+    {
+      "source": "arXiv",
+      "title": "Efficient Memory Management for Large Language Model Serving with PagedAttention",
+      "url": "https://arxiv.org/abs/2309.06180",
+      "note": "Kwon et al., 2023"
+    }
+  ],
+  "gqa-mla-attention-complexity": [
+    {
+      "source": "arXiv",
+      "title": "Fast Transformer Decoding: One Write-Head is All You Need",
+      "url": "https://arxiv.org/abs/1911.02150",
+      "note": "Shazeer, 2019",
+      "starred": true
+    },
+    {
+      "source": "arXiv",
+      "title": "GQA: Training Generalized Multi-Query Transformer Models from Multi-Head Checkpoints",
+      "url": "https://arxiv.org/abs/2305.13245",
+      "note": "Ainslie et al., 2023"
+    },
+    {
+      "source": "arXiv",
+      "title": "DeepSeek-V2",
+      "url": "https://arxiv.org/abs/2405.04434",
+      "note": "DeepSeek-AI, 2024"
+    }
+  ],
+  "tokenization": [
+    {
+      "source": "Hugging Face",
+      "title": "Hugging Face NLP Course: Byte-Pair Encoding tokenization",
+      "url": "https://huggingface.co/learn/nlp-course/chapter6/5",
+      "starred": true
+    },
+    {
+      "source": "arXiv",
+      "title": "Neural Machine Translation of Rare Words with Subword Units",
+      "url": "https://arxiv.org/abs/1508.07909",
+      "note": "Sennrich et al., 2016"
+    }
+  ],
+  "word-embeddings": [
+    {
+      "source": "arXiv",
+      "title": "Efficient Estimation of Word Representations in Vector Space",
+      "url": "https://arxiv.org/abs/1301.3781",
+      "note": "Mikolov et al., 2013",
+      "starred": true
+    },
+    {
+      "source": "Jay Alammar",
+      "title": "The Illustrated Word2vec",
+      "url": "https://jalammar.github.io/illustrated-word2vec/",
+      "starred": true
+    },
+    {
+      "source": "CS224N",
+      "title": "Word Vectors lecture notes",
+      "url": "https://web.stanford.edu/class/cs224n/readings/cs224n-2019-notes01-wordvecs1.pdf",
+      "note": "notes01"
+    },
+    {
+      "source": "arXiv",
+      "title": "Corrected CBOW Performs as well as Skip-gram",
+      "url": "https://arxiv.org/abs/2012.15332",
+      "note": "İrsoy, Benton and Stratos, 2021"
+    },
+    {
+      "source": "Stanford NLP",
+      "title": "GloVe: Global Vectors for Word Representation",
+      "url": "https://nlp.stanford.edu/projects/glove/"
+    }
+  ],
+  "recurrent-neural-networks": [
+    {
+      "source": "arXiv",
+      "title": "On the difficulty of training RNNs",
+      "url": "https://arxiv.org/abs/1211.5063",
+      "note": "Pascanu et al., 2013",
+      "starred": true
+    },
+    {
+      "source": "Karpathy",
+      "title": "The Unreasonable Effectiveness of Recurrent Neural Networks",
+      "url": "https://karpathy.github.io/2015/05/21/rnn-effectiveness/"
+    }
+  ],
+  "representation-learning-autoencoders-vaes-latent-spaces": [
+    {
+      "source": "Lil'Log",
+      "title": "From Autoencoder to Beta-VAE",
+      "url": "https://lilianweng.github.io/posts/2018-08-12-vae/",
+      "note": "Lilian Weng",
+      "starred": true
+    },
+    {
+      "source": "Jaan Altosaar",
+      "title": "Tutorial: What is a Variational Autoencoder?",
+      "url": "https://jaan.io/what-is-variational-autoencoder-vae-tutorial/",
+      "starred": true
+    },
+    {
+      "source": "arXiv",
+      "title": "Auto-Encoding Variational Bayes",
+      "url": "https://arxiv.org/abs/1312.6114",
+      "note": "Kingma and Welling, 2013"
+    }
+  ],
+  "generative-model-families": [
+    {
+      "source": "Lil'Log",
+      "title": "What are Diffusion Models?",
+      "url": "https://lilianweng.github.io/posts/2021-07-11-diffusion-models/",
+      "note": "Lilian Weng",
+      "starred": true
+    },
+    {
+      "source": "Lil'Log",
+      "title": "From GAN to WGAN",
+      "url": "https://lilianweng.github.io/posts/2017-08-20-gan/",
+      "note": "Lilian Weng"
+    }
+  ],
+  "vae-encoder-decoder-generation": [
+    {
+      "source": "arXiv",
+      "title": "Auto-Encoding Variational Bayes",
+      "url": "https://arxiv.org/abs/1312.6114",
+      "note": "Kingma and Welling, 2013",
+      "starred": true
+    },
+    {
+      "source": "arXiv",
+      "title": "An Introduction to Variational Autoencoders",
+      "url": "https://arxiv.org/abs/1906.02691",
+      "note": "Kingma and Welling, 2019",
+      "starred": true
+    },
+    {
+      "source": "arXiv",
+      "title": "Tutorial on Variational Autoencoders",
+      "url": "https://arxiv.org/abs/1606.05908",
+      "note": "Doersch, 2016"
+    },
+    {
+      "source": "Lil'Log",
+      "title": "From Autoencoder to Beta-VAE",
+      "url": "https://lilianweng.github.io/posts/2018-08-12-vae/"
+    }
+  ],
+  "generative-adversarial-networks": [
+    {
+      "source": "arXiv",
+      "title": "Generative Adversarial Nets",
+      "url": "https://arxiv.org/abs/1406.2661",
+      "note": "Goodfellow et al., 2014",
+      "starred": true
+    },
+    {
+      "source": "PyTorch",
+      "title": "DCGAN Tutorial",
+      "url": "https://docs.pytorch.org/tutorials/beginner/dcgan_faces_tutorial.html"
+    },
+    {
+      "source": "arXiv",
+      "title": "A Style-Based Generator Architecture for Generative Adversarial Networks",
+      "url": "https://arxiv.org/abs/1812.04948",
+      "note": "Karras, Laine and Aila, 2018"
+    }
+  ],
+  "diffusion-models": [
+    {
+      "source": "arXiv",
+      "title": "Denoising Diffusion Probabilistic Models",
+      "url": "https://arxiv.org/abs/2006.11239",
+      "note": "Ho, Jain and Abbeel, 2020",
+      "starred": true
+    },
+    {
+      "source": "Lil'Log",
+      "title": "What are Diffusion Models?",
+      "url": "https://lilianweng.github.io/posts/2021-07-11-diffusion-models/",
+      "note": "Lilian Weng",
+      "starred": true
+    },
+    {
+      "source": "Hugging Face",
+      "title": "The Annotated Diffusion Model",
+      "url": "https://huggingface.co/blog/annotated-diffusion"
+    },
+    {
+      "source": "arXiv",
+      "title": "Score-Based Generative Modeling through Stochastic Differential Equations",
+      "url": "https://arxiv.org/abs/2011.13456",
+      "note": "Song et al., 2021"
+    }
+  ],
+  "physics-informed-neural-networks": [
+    {
+      "source": "JCP",
+      "title": "Physics-informed neural networks",
+      "url": "https://www.sciencedirect.com/science/article/pii/S0021999118307125",
+      "note": "Raissi, Perdikaris and Karniadakis, 2019",
+      "starred": true
+    },
+    {
+      "source": "arXiv",
+      "title": "Artificial Neural Networks for Solving Ordinary and Partial Differential Equations",
+      "url": "https://arxiv.org/abs/physics/9705023",
+      "note": "Lagaris, Likas and Fotiadis, 1997",
+      "starred": true
+    },
+    {
+      "source": "GitHub",
+      "title": "DeepXDE",
+      "url": "https://github.com/lululxvi/deepxde",
+      "starred": true
+    },
+    {
+      "source": "arXiv",
+      "title": "Understanding and mitigating gradient pathologies in physics-informed neural networks",
+      "url": "https://arxiv.org/abs/2001.04536",
+      "note": "Wang, Teng and Perdikaris, 2020"
+    },
+    {
+      "source": "arXiv",
+      "title": "Scientific Machine Learning Through Physics-Informed Neural Networks: Where we are and What's Next",
+      "url": "https://arxiv.org/abs/2201.05624",
+      "note": "Cuomo et al., 2022"
+    },
+    {
+      "source": "3Blue1Brown",
+      "title": "Differential equations, studying the unsolvable",
+      "url": "https://www.3blue1brown.com/lessons/differential-equations",
+      "starred": true
+    }
+  ],
+  "statistics-hypothesis-testing": [
+    {
+      "source": "StatQuest",
+      "title": "Maximum Likelihood, clearly explained!!!",
+      "url": "https://www.youtube.com/watch?v=XepXtl9YKwc",
+      "starred": true
+    },
+    {
+      "source": "StatQuest",
+      "title": "Confidence Intervals, Clearly Explained!!!",
+      "url": "https://www.youtube.com/watch?v=TqOeMYtOc1w"
+    },
+    {
+      "source": "Brown University",
+      "title": "Seeing Theory: Frequentist Inference",
+      "url": "https://seeing-theory.brown.edu/frequentist-inference/index.html"
+    },
+    {
+      "source": "MIT OCW",
+      "title": "18.05 Introduction to Probability and Statistics",
+      "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/"
+    }
+  ],
+  "entropy-kl-divergence": [
+    {
+      "source": "colah",
+      "title": "Visual Information Theory",
+      "url": "https://colah.github.io/posts/2015-09-Visual-Information/",
+      "starred": true
+    },
+    {
+      "source": "D2L",
+      "title": "Dive into Deep Learning: Information Theory",
+      "url": "https://d2l.ai/chapter_appendix-mathematics-for-deep-learning/information-theory.html",
+      "starred": true
+    },
+    {
+      "source": "Harvard",
+      "title": "Shannon: A Mathematical Theory of Communication",
+      "url": "https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf",
+      "note": "1948"
+    }
+  ],
+  "kernel-methods-svms": [
+    {
+      "source": "CS229",
+      "title": "Andrew Ng: lecture notes, kernel methods",
+      "url": "https://cs229.stanford.edu/main_notes.pdf",
+      "note": "section 5",
+      "starred": true
+    },
+    {
+      "source": "scikit-learn",
+      "title": "Kernel ridge regression: user guide",
+      "url": "https://scikit-learn.org/stable/modules/kernel_ridge.html"
+    },
+    {
+      "source": "scikit-learn",
+      "title": "Kernel approximation: user guide",
+      "url": "https://scikit-learn.org/stable/modules/kernel_approximation.html",
+      "note": "random Fourier features"
+    }
+  ],
+  "hierarchical-clustering": [
+    {
+      "source": "ISL",
+      "title": "An Introduction to Statistical Learning, section 12.4.2",
+      "url": "https://www.statlearning.com/",
+      "starred": true
+    },
+    {
+      "source": "scikit-learn",
+      "title": "Clustering user guide: hierarchical clustering",
+      "url": "https://scikit-learn.org/stable/modules/clustering.html#hierarchical-clustering"
+    },
+    {
+      "source": "SciPy",
+      "title": "scipy.cluster.hierarchy",
+      "url": "https://docs.scipy.org/doc/scipy/reference/cluster.hierarchy.html",
+      "note": "linkage and dendrogram"
+    }
+  ],
+  "gaussian-mixture-models": [
+    {
+      "source": "scikit-learn",
+      "title": "Gaussian mixture models: user guide",
+      "url": "https://scikit-learn.org/stable/modules/mixture.html",
+      "starred": true
+    },
+    {
+      "source": "CS229",
+      "title": "Andrew Ng: lecture notes, EM and mixtures of Gaussians",
+      "url": "https://cs229.stanford.edu/main_notes.pdf",
+      "note": "the EM derivation",
+      "starred": true
+    },
+    {
+      "source": "Bishop",
+      "title": "Pattern Recognition and Machine Learning, chapter 9",
+      "url": "https://www.microsoft.com/en-us/research/publication/pattern-recognition-machine-learning/",
+      "note": "free PDF"
+    }
+  ],
+  "density-based-clustering": [
+    {
+      "source": "scikit-learn",
+      "title": "Clustering user guide: DBSCAN",
+      "url": "https://scikit-learn.org/stable/modules/clustering.html#dbscan",
+      "starred": true
+    },
+    {
+      "source": "scikit-learn",
+      "title": "Clustering user guide: HDBSCAN",
+      "url": "https://scikit-learn.org/stable/modules/clustering.html#hdbscan"
+    },
+    {
+      "source": "scikit-learn",
+      "title": "Comparing clustering algorithms on toy datasets",
+      "url": "https://scikit-learn.org/stable/auto_examples/cluster/plot_cluster_comparison.html",
+      "note": "one picture of every method"
+    }
+  ],
+  "kernel-pca": [
+    {
+      "source": "scikit-learn",
+      "title": "Decomposition user guide: kernel PCA",
+      "url": "https://scikit-learn.org/stable/modules/decomposition.html#kernel-pca",
+      "starred": true
+    },
+    {
+      "source": "Neural Computation",
+      "title": "Nonlinear Component Analysis as a Kernel Eigenvalue Problem",
+      "url": "https://doi.org/10.1162/089976698300017467",
+      "note": "Schölkopf, Smola and Müller, 1998"
+    }
+  ],
+  "manifold-learning-tsne": [
+    {
+      "source": "Distill",
+      "title": "How to Use t-SNE Effectively",
+      "url": "https://distill.pub/2016/misread-tsne/",
+      "starred": true
+    },
+    {
+      "source": "JMLR",
+      "title": "Visualizing Data using t-SNE",
+      "url": "https://www.jmlr.org/papers/v9/vandermaaten08a.html",
+      "note": "van der Maaten and Hinton, 2008",
+      "starred": true
+    },
+    {
+      "source": "arXiv",
+      "title": "UMAP",
+      "url": "https://arxiv.org/abs/1802.03426",
+      "note": "McInnes et al., 2018"
+    },
+    {
+      "source": "Nature Biotechnology",
+      "title": "Initialization is critical for preserving global data structure in both t-SNE and UMAP",
+      "url": "https://doi.org/10.1038/s41587-020-00809-z",
+      "note": "Kobak and Linderman, 2021"
+    },
+    {
+      "source": "umap-learn",
+      "title": "UMAP documentation: How UMAP Works",
+      "url": "https://umap-learn.readthedocs.io/en/latest/how_umap_works.html"
+    }
+  ],
+  "stochastic-nonconvex-optimization": [
+    {
+      "source": "Distill",
+      "title": "Why Momentum Really Works",
+      "url": "https://distill.pub/2017/momentum/",
+      "note": "Gabriel Goh",
+      "starred": true
+    }
+  ],
+  "transfer-learning": [
+    {
+      "source": "learnpytorch.io",
+      "title": "PyTorch Transfer Learning",
+      "url": "https://www.learnpytorch.io/06_pytorch_transfer_learning/",
+      "starred": true
+    },
+    {
+      "source": "PyTorch",
+      "title": "torchvision models and pre-trained weights",
+      "url": "https://pytorch.org/vision/stable/models.html"
+    }
+  ],
+  "linear-attention": [
+    {
+      "source": "arXiv",
+      "title": "Transformers are RNNs: Fast Autoregressive Transformers with Linear Attention",
+      "url": "https://arxiv.org/abs/2006.16236",
+      "note": "Katharopoulos et al., 2020",
+      "starred": true
+    }
+  ],
+  "lstm-gru": [
+    {
+      "source": "colah",
+      "title": "Understanding LSTM Networks",
+      "url": "https://colah.github.io/posts/2015-08-Understanding-LSTMs/",
+      "starred": true
+    },
+    {
+      "source": "Neural Computation",
+      "title": "Long Short-Term Memory",
+      "url": "https://www.bioinf.jku.at/publications/older/2604.pdf",
+      "note": "Hochreiter and Schmidhuber, 1997"
+    },
+    {
+      "source": "arXiv",
+      "title": "Learning Phrase Representations with RNN Encoder-Decoder",
+      "url": "https://arxiv.org/abs/1406.1078",
+      "note": "Cho et al., 2014"
+    }
+  ],
+  "fine-tuning-adaptation": [
+    {
+      "source": "Hugging Face",
+      "title": "LLM Course: Fine-tuning a pretrained model",
+      "url": "https://huggingface.co/learn/llm-course/chapter3/1",
+      "starred": true
+    },
+    {
+      "source": "arXiv",
+      "title": "LoRA: Low-Rank Adaptation of Large Language Models",
+      "url": "https://arxiv.org/abs/2106.09685",
+      "note": "Hu et al., 2021"
+    },
+    {
+      "source": "Sebastian Ruder",
+      "title": "Transfer Learning in NLP",
+      "url": "https://www.ruder.io/transfer-learning/"
+    }
+  ],
+  "diffusion-sampling-guidance": [
+    {
+      "source": "arXiv",
+      "title": "High-Resolution Image Synthesis with Latent Diffusion Models",
+      "url": "https://arxiv.org/abs/2112.10752",
+      "note": "Rombach et al., 2022",
+      "starred": true
+    },
+    {
+      "source": "arXiv",
+      "title": "Denoising Diffusion Implicit Models",
+      "url": "https://arxiv.org/abs/2010.02502",
+      "note": "Song, Meng and Ermon, 2020"
+    },
+    {
+      "source": "arXiv",
+      "title": "Classifier-Free Diffusion Guidance",
+      "url": "https://arxiv.org/abs/2207.12598",
+      "note": "Ho and Salimans, 2022"
+    }
+  ],
+  "contrastive-learning": [
+    {
+      "source": "arXiv",
+      "title": "CLIP",
+      "url": "https://arxiv.org/abs/2103.00020",
+      "note": "Radford et al., 2021",
+      "starred": true
+    },
+    {
+      "source": "arXiv",
+      "title": "Representation Learning with Contrastive Predictive Coding",
+      "url": "https://arxiv.org/abs/1807.03748",
+      "note": "Oord et al., 2018",
+      "starred": true
+    },
+    {
+      "source": "arXiv",
+      "title": "SimCLR",
+      "url": "https://arxiv.org/abs/2002.05709",
+      "note": "Chen et al., 2020"
+    },
+    {
+      "source": "Lil'Log",
+      "title": "Contrastive Representation Learning",
+      "url": "https://lilianweng.github.io/posts/2021-05-31-contrastive/"
+    }
+  ],
+  "non-contrastive-methods": [
+    {
+      "source": "arXiv",
+      "title": "Bootstrap Your Own Latent (BYOL)",
+      "url": "https://arxiv.org/abs/2006.07733",
+      "note": "Grill et al., 2020",
+      "starred": true
+    },
+    {
+      "source": "arXiv",
+      "title": "Exploring Simple Siamese Representation Learning (SimSiam)",
+      "url": "https://arxiv.org/abs/2011.10566",
+      "note": "Chen and He, 2020",
+      "starred": true
+    },
+    {
+      "source": "arXiv",
+      "title": "Barlow Twins: Self-Supervised Learning via Redundancy Reduction",
+      "url": "https://arxiv.org/abs/2103.03230",
+      "note": "Zbontar et al., 2021"
+    },
+    {
+      "source": "arXiv",
+      "title": "VICReg: Variance-Invariance-Covariance Regularization",
+      "url": "https://arxiv.org/abs/2105.04906",
+      "note": "Bardes et al., 2021"
+    }
+  ],
+  "self-supervised-learning": [
+    {
+      "source": "arXiv",
+      "title": "A Cookbook of Self-Supervised Learning",
+      "url": "https://arxiv.org/abs/2304.12210",
+      "note": "Balestriero et al., 2023",
+      "starred": true
+    },
+    {
+      "source": "arXiv",
+      "title": "A Simple Framework for Contrastive Learning of Visual Representations (SimCLR)",
+      "url": "https://arxiv.org/abs/2002.05709",
+      "note": "Chen et al., 2020"
+    },
+    {
+      "source": "arXiv",
+      "title": "BERT: Pre-training of Deep Bidirectional Transformers",
+      "url": "https://arxiv.org/abs/1810.04805",
+      "note": "masked prediction as pretext task"
+    }
+  ],
+  "self-supervised-vision": [
+    {
+      "source": "arXiv",
+      "title": "Masked Autoencoders Are Scalable Vision Learners",
+      "url": "https://arxiv.org/abs/2111.06377",
+      "note": "He et al., 2021",
+      "starred": true
+    },
+    {
+      "source": "arXiv",
+      "title": "Emerging Properties in Self-Supervised Vision Transformers (DINO)",
+      "url": "https://arxiv.org/abs/2104.14294",
+      "note": "Caron et al., 2021",
+      "starred": true
+    },
+    {
+      "source": "arXiv",
+      "title": "DINOv2: Learning Robust Visual Features without Supervision",
+      "url": "https://arxiv.org/abs/2304.07193",
+      "note": "Oquab et al., 2023"
+    },
+    {
+      "source": "arXiv",
+      "title": "BEiT: BERT Pre-Training of Image Transformers",
+      "url": "https://arxiv.org/abs/2106.08254",
+      "note": "Bao et al., 2021"
+    }
+  ],
+  "cross-attention-multimodal-attention": [
+    {
+      "source": "arXiv",
+      "title": "Visual Instruction Tuning",
+      "url": "https://arxiv.org/abs/2304.08485",
+      "note": "Liu et al., 2023; LLaVA",
+      "starred": true
+    },
+    {
+      "source": "arXiv",
+      "title": "CLIP: Learning Transferable Visual Models from Natural Language Supervision",
+      "url": "https://arxiv.org/abs/2103.00020",
+      "note": "Radford et al., 2021"
+    },
+    {
+      "source": "arXiv",
+      "title": "Flamingo: a Visual Language Model for Few-Shot Learning",
+      "url": "https://arxiv.org/abs/2204.14198",
+      "note": "Alayrac et al., 2022"
+    }
+  ],
+  "mutual-information": [
+    {
+      "source": "arXiv",
+      "title": "Representation Learning with Contrastive Predictive Coding",
+      "url": "https://arxiv.org/abs/1807.03748",
+      "note": "van den Oord et al., 2018",
+      "starred": true
+    },
+    {
+      "source": "arXiv",
+      "title": "On Variational Bounds of Mutual Information",
+      "url": "https://arxiv.org/abs/1905.06922",
+      "note": "Poole et al., 2019",
+      "starred": true
+    },
+    {
+      "source": "arXiv",
+      "title": "Mutual Information Neural Estimation",
+      "url": "https://arxiv.org/abs/1801.04062",
+      "note": "Belghazi et al., 2018"
+    }
+  ],
+  "flash-attention": [
+    {
+      "source": "arXiv",
+      "title": "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness",
+      "url": "https://arxiv.org/abs/2205.14135",
+      "note": "Dao et al., 2022",
+      "starred": true
+    },
+    {
+      "source": "arXiv",
+      "title": "Online normalizer calculation for softmax",
+      "url": "https://arxiv.org/abs/1805.02867",
+      "note": "Milakov and Gimelshein, 2018"
+    },
+    {
+      "source": "arXiv",
+      "title": "FlashAttention-2",
+      "url": "https://arxiv.org/abs/2307.08691",
+      "note": "Dao, 2023"
+    }
+  ],
+  "sparse-long-context-attention": [
+    {
+      "source": "arXiv",
+      "title": "Longformer: The Long-Document Transformer",
+      "url": "https://arxiv.org/abs/2004.05150",
+      "note": "Beltagy et al., 2020",
+      "starred": true
+    },
+    {
+      "source": "arXiv",
+      "title": "Big Bird: Transformers for Longer Sequences",
+      "url": "https://arxiv.org/abs/2007.14062",
+      "note": "Zaheer et al., 2020",
+      "starred": true
+    },
+    {
+      "source": "arXiv",
+      "title": "Generating Long Sequences with Sparse Transformers",
+      "url": "https://arxiv.org/abs/1904.10509",
+      "note": "Child et al., 2019"
+    },
+    {
+      "source": "arXiv",
+      "title": "Efficient Streaming Language Models with Attention Sinks",
+      "url": "https://arxiv.org/abs/2309.17453",
+      "note": "Xiao et al., 2023"
+    },
+    {
+      "source": "arXiv",
+      "title": "H2O: Heavy-Hitter Oracle for Efficient Generative Inference",
+      "url": "https://arxiv.org/abs/2306.14048",
+      "note": "Zhang et al., 2023"
+    }
+  ],
+  "low-rank-hashing-attention": [
+    {
+      "source": "arXiv",
+      "title": "Linformer: Self-Attention with Linear Complexity",
+      "url": "https://arxiv.org/abs/2006.04768",
+      "note": "Wang et al., 2020",
+      "starred": true
+    },
+    {
+      "source": "arXiv",
+      "title": "Reformer: The Efficient Transformer",
+      "url": "https://arxiv.org/abs/2001.04451",
+      "note": "Kitaev et al., 2020",
+      "starred": true
+    },
+    {
+      "source": "arXiv",
+      "title": "Rethinking Attention with Performers",
+      "url": "https://arxiv.org/abs/2009.14794",
+      "note": "Choromanski et al., 2020"
+    },
+    {
+      "source": "arXiv",
+      "title": "Nyströmformer: A Nyström-Based Algorithm for Approximating Self-Attention",
+      "url": "https://arxiv.org/abs/2102.03902",
+      "note": "Xiong et al., 2021"
+    }
+  ],
+  "state-space-models": [
+    {
+      "source": "arXiv",
+      "title": "Mamba: Linear-Time Sequence Modeling with Selective State Spaces",
+      "url": "https://arxiv.org/abs/2312.00752",
+      "note": "Gu and Dao, 2023"
+    }
+  ],
+  "rag-retrieval-embeddings": [
+    {
+      "source": "Pinecone",
+      "title": "Retrieval-Augmented Generation",
+      "url": "https://www.pinecone.io/learn/retrieval-augmented-generation/",
+      "starred": true
+    },
+    {
+      "source": "arXiv",
+      "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+      "url": "https://arxiv.org/abs/2005.11401",
+      "note": "Lewis et al., 2020"
+    },
+    {
+      "source": "arXiv",
+      "title": "Dense Passage Retrieval for Open-Domain Question Answering",
+      "url": "https://arxiv.org/abs/2004.04906",
+      "note": "Karpukhin et al., 2020"
+    }
+  ],
+  "vision-language-models": [
+    {
+      "source": "arXiv",
+      "title": "Visual Instruction Tuning (LLaVA)",
+      "url": "https://arxiv.org/abs/2304.08485",
+      "note": "Liu et al., 2023",
+      "starred": true
+    },
+    {
+      "source": "arXiv",
+      "title": "Flamingo: a Visual Language Model for Few-Shot Learning",
+      "url": "https://arxiv.org/abs/2204.14198",
+      "note": "Alayrac et al., 2022"
+    },
+    {
+      "source": "arXiv",
+      "title": "BLIP-2: Bootstrapping Language-Image Pre-training",
+      "url": "https://arxiv.org/abs/2301.12597",
+      "note": "Li et al., 2023"
+    },
+    {
+      "source": "arXiv",
+      "title": "Learning Transferable Visual Models From Natural Language Supervision (CLIP)",
+      "url": "https://arxiv.org/abs/2103.00020",
+      "note": "Radford et al., 2021"
+    }
+  ],
+  "markov-decision-processes": [
+    {
+      "source": "Sutton & Barto",
+      "title": "Sutton and Barto: Reinforcement Learning, 2nd ed.",
+      "url": "http://incompleteideas.net/book/the-book-2nd.html",
+      "starred": true
+    }
+  ],
+  "temporal-difference-learning": [
+    {
+      "source": "Springer",
+      "title": "Q-learning",
+      "url": "https://doi.org/10.1007/BF00992698",
+      "note": "Watkins and Dayan, 1992"
+    }
+  ],
+  "deep-q-networks": [
+    {
+      "source": "Nature",
+      "title": "Human-level control through deep RL",
+      "url": "https://www.nature.com/articles/nature14236",
+      "note": "Mnih et al., 2015"
+    }
+  ],
+  "policy-gradient-methods": [
+    {
+      "source": "OpenAI",
+      "title": "Spinning Up in Deep RL",
+      "url": "https://spinningup.openai.com/",
+      "starred": true
+    },
+    {
+      "source": "OpenAI",
+      "title": "Spinning Up: Intro to Policy Optimization",
+      "url": "https://spinningup.openai.com/en/latest/spinningup/rl_intro3.html",
+      "starred": true
+    },
+    {
+      "source": "arXiv",
+      "title": "Proximal Policy Optimization",
+      "url": "https://arxiv.org/abs/1707.06347",
+      "note": "Schulman et al., 2017",
+      "starred": true
+    },
+    {
+      "source": "Springer",
+      "title": "REINFORCE",
+      "url": "https://doi.org/10.1007/BF00992696",
+      "note": "Williams, 1992"
+    },
+    {
+      "source": "arXiv",
+      "title": "Generalized Advantage Estimation",
+      "url": "https://arxiv.org/abs/1506.02438",
+      "note": "Schulman et al., 2015"
+    }
+  ],
+  "rlhf-preference-optimization": [
+    {
+      "source": "arXiv",
+      "title": "Training language models to follow instructions with human feedback",
+      "url": "https://arxiv.org/abs/2203.02155",
+      "note": "Ouyang et al., 2022",
+      "starred": true
+    },
+    {
+      "source": "arXiv",
+      "title": "Direct Preference Optimization",
+      "url": "https://arxiv.org/abs/2305.18290",
+      "note": "Rafailov et al., 2023",
+      "starred": true
+    },
+    {
+      "source": "arXiv",
+      "title": "Deep Reinforcement Learning from Human Preferences",
+      "url": "https://arxiv.org/abs/1706.03741",
+      "note": "Christiano et al., 2017"
+    },
+    {
+      "source": "Hugging Face",
+      "title": "Illustrating Reinforcement Learning from Human Feedback",
+      "url": "https://huggingface.co/blog/rlhf"
+    }
+  ],
+  "neural-operators": [
+    {
+      "source": "arXiv",
+      "title": "Fourier Neural Operator for Parametric Partial Differential Equations",
+      "url": "https://arxiv.org/abs/2010.08895",
+      "note": "Li et al., 2020",
+      "starred": true
+    },
+    {
+      "source": "arXiv",
+      "title": "DeepONet: Learning nonlinear operators",
+      "url": "https://arxiv.org/abs/1910.03193",
+      "note": "Lu et al., 2019",
+      "starred": true
+    },
+    {
+      "source": "arXiv",
+      "title": "Neural Operator: Learning Maps Between Function Spaces",
+      "url": "https://arxiv.org/abs/2108.08481",
+      "note": "Kovachki et al., 2021"
+    }
+  ],
+  "graph-neural-networks": [
+    {
+      "source": "Distill",
+      "title": "A Gentle Introduction to Graph Neural Networks",
+      "url": "https://distill.pub/2021/gnn-intro/",
+      "starred": true
+    },
+    {
+      "source": "arXiv",
+      "title": "Semi-Supervised Classification with Graph Convolutional Networks",
+      "url": "https://arxiv.org/abs/1609.02907",
+      "note": "Kipf & Welling",
+      "starred": true
+    },
+    {
+      "source": "arXiv",
+      "title": "Xu et al.: How Powerful are Graph Neural Networks?",
+      "url": "https://arxiv.org/abs/1810.00826",
+      "note": "GIN, 2018"
+    }
+  ],
+  "spectral-graph-networks": [
+    {
+      "source": "arXiv",
+      "title": "Spectral Networks and Locally Connected Networks on Graphs",
+      "url": "https://arxiv.org/abs/1312.6203",
+      "note": "Bruna et al., 2013",
+      "starred": true
+    },
+    {
+      "source": "arXiv",
+      "title": "Convolutional Neural Networks on Graphs with Fast Localized Spectral Filtering",
+      "url": "https://arxiv.org/abs/1606.09375",
+      "note": "Defferrard et al., 2016",
+      "starred": true
+    },
+    {
+      "source": "arXiv",
+      "title": "Semi-Supervised Classification with Graph Convolutional Networks",
+      "url": "https://arxiv.org/abs/1609.02907",
+      "note": "Kipf and Welling, 2016"
+    },
+    {
+      "source": "arXiv",
+      "title": "How Powerful are Graph Neural Networks?",
+      "url": "https://arxiv.org/abs/1810.00826",
+      "note": "Xu et al., 2018"
+    },
+    {
+      "source": "arXiv",
+      "title": "Deeper Insights into Graph Convolutional Networks",
+      "url": "https://arxiv.org/abs/1801.07606",
+      "note": "Li et al., 2018"
+    }
+  ],
+  "hierarchical-vision-architectures": [
+    {
+      "source": "arXiv",
+      "title": "Swin Transformer: Hierarchical Vision Transformer using Shifted Windows",
+      "url": "https://arxiv.org/abs/2103.14030",
+      "note": "Liu et al., 2021",
+      "starred": true
+    },
+    {
+      "source": "arXiv",
+      "title": "A ConvNet for the 2020s",
+      "url": "https://arxiv.org/abs/2201.03545",
+      "note": "Liu et al., 2022",
+      "starred": true
+    },
+    {
+      "source": "arXiv",
+      "title": "EfficientNet: Rethinking Model Scaling for Convolutional Neural Networks",
+      "url": "https://arxiv.org/abs/1905.11946",
+      "note": "Tan and Le, 2019"
+    }
+  ]
+}

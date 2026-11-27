@@ -5,17 +5,7 @@
     "lic": "CC BY-SA 4.0",
     "lic_url": "https://creativecommons.org/licenses/by-sa/4.0",
     "page": "https://commons.wikimedia.org/wiki/File:ResNet_block.svg",
-    "module": "CV4",
-    "changed": "Rendered from the source SVG to 1280x811 px PNG; any transparency flattened onto white; no other change."
-  },
-  "tf2-families": {
-    "title": "Encoder self-attention, block diagram.png",
-    "author": "dvgodoy",
-    "lic": "CC BY 4.0",
-    "lic_url": "https://creativecommons.org/licenses/by/4.0",
-    "page": "https://commons.wikimedia.org/wiki/File:Encoder_self-attention,_block_diagram.png",
-    "module": "TF2",
-    "changed": "Re-rendered to 1426x520 px PNG; any transparency flattened onto white; no other change."
+    "module": "CV4"
   },
   "tf3-families": {
     "title": "Decoder self-attention with causal masking, detailed diagram.png",
@@ -23,17 +13,15 @@
     "lic": "CC BY 4.0",
     "lic_url": "https://creativecommons.org/licenses/by/4.0",
     "page": "https://commons.wikimedia.org/wiki/File:Decoder_self-attention_with_causal_masking,_detailed_diagram.png",
-    "module": "TF3",
-    "changed": "Re-rendered to 1426x1000 px PNG; any transparency flattened onto white; no other change."
+    "module": "TF3"
   },
   "tf4-families": {
-    "title": "The Transformer model architecture",
+    "title": "The-Transformer-model-architecture.png",
     "author": "Yuening Jia",
     "lic": "CC BY-SA 3.0",
     "lic_url": "https://creativecommons.org/licenses/by-sa/3.0",
     "page": "https://commons.wikimedia.org/wiki/File:The-Transformer-model-architecture.png",
-    "module": "TF4",
-    "changed": "Re-rendered to 850x765 px PNG, the original file's size; any transparency flattened onto white; no other change."
+    "module": "TF4"
   },
   "rp1-latent": {
     "title": "Autoencoder structure.png",
@@ -41,8 +29,7 @@
     "lic": "CC BY-SA 4.0",
     "lic_url": "https://creativecommons.org/licenses/by-sa/4.0",
     "page": "https://commons.wikimedia.org/wiki/File:Autoencoder_structure.png",
-    "module": "RP1",
-    "changed": "Re-rendered to 677x506 px PNG; any transparency flattened onto white; no other change."
+    "module": "RP1"
   },
   "rp3-latent": {
     "title": "Reparameterized Variational Autoencoder.png",
@@ -50,8 +37,7 @@
     "lic": "CC BY-SA 4.0",
     "lic_url": "https://creativecommons.org/licenses/by-sa/4.0",
     "page": "https://commons.wikimedia.org/wiki/File:Reparameterized_Variational_Autoencoder.png",
-    "module": "RP3",
-    "changed": "Re-rendered to 1264x524 px PNG; any transparency flattened onto white; no other change."
+    "module": "RP3"
   },
   "nl2-bottleneck": {
     "title": "The LSTM cell.png",
@@ -59,8 +45,7 @@
     "lic": "CC BY 4.0",
     "lic_url": "https://creativecommons.org/licenses/by/4.0",
     "page": "https://commons.wikimedia.org/wiki/File:The_LSTM_cell.png",
-    "module": "NL2",
-    "changed": "Re-rendered to 1280x840 px PNG; any transparency flattened onto white; no other change."
+    "module": "NL2"
   },
   "cv6-patches": {
     "title": "Vision Transformer.svg",
@@ -68,7 +53,6 @@
     "lic": "CC BY-SA 4.0",
     "lic_url": "https://creativecommons.org/licenses/by-sa/4.0",
     "page": "https://commons.wikimedia.org/wiki/File:Vision_Transformer.svg",
-    "module": "CV6",
-    "changed": "Rendered from the source SVG to 1280x1215 px PNG; any transparency flattened onto white; no other change."
+    "module": "CV6"
   }
 }

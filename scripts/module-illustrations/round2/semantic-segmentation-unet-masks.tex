@@ -1,0 +1,19 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{xcolor}
+\usetikzlibrary{arrows.meta,calc,positioning,shapes.geometric}
+\definecolor{ink}{HTML}{2E2E2E}
+\definecolor{clay}{HTML}{B84E30}
+\definecolor{teal}{HTML}{257A78}
+\definecolor{gold}{HTML}{D97706}
+\definecolor{paper}{HTML}{F7F2EA}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,line cap=round,line join=round]
+  \fill[paper,rounded corners=5pt] (0,0) rectangle (5,3.25);
+
+  % A patchwork quilt is sewn from a tidy U-shaped ribbon
+  \draw[ink,fill=white,line width=.85pt] (.78,.92) rectangle (1.58,2.44); \draw[ink,fill=white,line width=.85pt] (3.42,.92) rectangle (4.22,2.44);
+  \draw[clay,line width=1.15pt] (1.58,1.22) -- (2.0,1.22) -- (2.5,1.82) -- (3.0,1.22) -- (3.42,1.22);
+  \draw[teal,line width=1.15pt] (1.58,2.14) -- (2.0,2.14) -- (2.5,1.54) -- (3.0,2.14) -- (3.42,2.14);
+  \foreach \x/\y/\c in {1.08/1.28/teal,1.08/1.72/gold,1.08/2.16/clay,3.82/1.28/gold,3.82/1.72/clay,3.82/2.16/teal} {\fill[\c!80!white] (\x,\y) rectangle ++(.28,.28); \draw[ink!35,line width=.45pt] (\x,\y) rectangle ++(.28,.28);}
+\end{tikzpicture}
+\end{document}

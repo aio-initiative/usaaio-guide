@@ -3,7 +3,7 @@
     "round1": {
       "label": "Round 1",
       "seoTitle": "Round 1 for USA AI Olympiad",
-      "description": "Python, mathematics, probability, machine learning, and computer vision.",
+      "description": "The introductory treatment of each syllabus area: Markdown in Colab, the mathematics, Python and its data libraries, supervised learning, PyTorch, deep-learning foundations and the basics of convolutional networks.",
       "path": "content/1_Round_1",
       "route": "round1/",
       "chapters": [
@@ -17,9 +17,7 @@
             "plotting-matplotlib-seaborn",
             "colab-markdown-notebooks",
             "scikit-learn-api-ml-pipelines",
-            "why-pytorch-not-tensorflow",
-            "pytorch-tensors-autograd",
-            "training-loop-in-pytorch"
+            "pytorch-essentials"
           ]
         },
         {
@@ -37,7 +35,7 @@
           "items": [
             "probability-foundations",
             "expectations-multivariate-distributions",
-            "statistics-hypothesis-testing"
+            "generalization-bounds"
           ]
         },
         {
@@ -45,13 +43,13 @@
           "description": "",
           "items": [
             "data-processing-features",
-            "linear-logistic-regression",
-            "loss-functions",
-            "kernel-methods-svms",
-            "decision-trees-knn",
-            "tree-based-models-ensembles",
-            "clustering",
-            "clustering-methods"
+            "linear-regression",
+            "logistic-regression",
+            "k-nearest-neighbours",
+            "bias-variance-model-selection",
+            "model-evaluation",
+            "decision-trees",
+            "ensembles-bagging-boosting"
           ]
         },
         {
@@ -59,7 +57,9 @@
           "description": "",
           "items": [
             "neural-networks-perceptrons-mlps-activations",
-            "neural-network-regularization-dropout-batchnorm",
+            "neural-network-regularization",
+            "normalization",
+            "model-training",
             "optimization-adam-sgd"
           ]
         },
@@ -75,7 +75,7 @@
     "round2": {
       "label": "Round 2",
       "seoTitle": "Round 2 for AIO",
-      "description": "Backpropagation, model evaluation, computer vision, and transformers.",
+      "description": "Deeper linear algebra and optimization, support vector machines, k-means and PCA, then the three areas the full syllabus adds: transformers, natural language processing, and computer vision with generative AI.",
       "path": "content/2_Round_2",
       "route": "round2/",
       "chapters": [
@@ -83,62 +83,73 @@
           "name": "Math",
           "description": "",
           "items": [
-            "forward-propagation",
-            "backpropagation-mechanics"
+            "backpropagation-mechanics",
+            "singular-value-decomposition",
+            "matrix-norms-conditioning",
+            "convex-optimization"
           ]
         },
         {
           "name": "Classical ML",
           "description": "",
           "items": [
-            "model-evaluation",
-            "bias-variance-cross-validation",
+            "support-vector-machines",
+            "k-means-clustering",
             "principal-component-analysis",
-            "nonlinear-dimensionality-reduction",
-            "semi-supervised-learning",
-            "time-series"
-          ]
-        },
-        {
-          "name": "Deep Learning",
-          "description": "",
-          "items": [
-            "advanced-optimization",
-            "advanced-optimization-methods"
+            "semi-supervised-learning"
           ]
         },
         {
           "name": "Computer Vision",
           "description": "",
           "items": [
-            "vision-setup",
-            "vision-convolution",
-            "vision-classify",
-            "hierarchical-vision-models",
+            "computer-vision-classification-augmentation",
+            "residual-networks",
             "semantic-segmentation-unet-masks",
-            "modern-vision-architectures-resnet-efficientnet-transfer"
+            "object-detection-fpn-yolo"
           ]
         },
         {
           "name": "Transformers and Attention",
           "description": "",
           "items": [
-            "transformer-setup",
-            "transformer-qkv",
-            "transformer-weighted-sum",
-            "transformer-residual-and-layernorm",
-            "transformer-predict",
             "transformer-fundamentals",
+            "transformer-block",
             "transformer-architectures-bert-mlm",
-            "gpt-causal-lm",
-            "transformer-architectures-t5-encoder-decoder"
+            "pretraining-objectives",
+            "transformer-architectures-gpt-autoregressive",
+            "transformer-architectures-t5-encoder-decoder",
+            "positional-encoding-rope",
+            "vision-transformers-vit-attention",
+            "kv-caching",
+            "gqa-mla-attention-complexity"
           ]
         },
         {
-          "name": "Representation Learning",
+          "name": "Natural Language Processing",
           "description": "",
           "items": [
-            "contrastive-learning"
+            "tokenization",
+            "word-embeddings",
+            "recurrent-neural-networks"
+          ]
+        },
+        {
+          "name": "Generative Models",
+          "description": "",
+          "items": [
+            "representation-learning-autoencoders-vaes-latent-spaces",
+            "generative-model-families",
+            "vae-encoder-decoder-generation",
+            "generative-adversarial-networks",
+            "diffusion-models"
+          ]
+        },
+        {
+          "name": "Extra Topics",
+          "description": "",
+          "items": [
+            "physics-informed-neural-networks"
           ]
         }
       ]
@@ -146,7 +157,7 @@
     "camp": {
       "label": "Camp",
       "seoTitle": "AIO Camp Preparation",
-      "description": "Information theory, vision, NLP, generative models, and representation learning.",
+      "description": "Statistical inference, information theory, kernel methods and unsupervised learning at depth, plus representation learning, transfer learning, sequence models and generative sampling.",
       "path": "content/3_Camp",
       "route": "camp/",
       "chapters": [
@@ -154,60 +165,79 @@
           "name": "Probability and Statistics",
           "description": "",
           "items": [
-            "information-theory-core"
+            "statistics-hypothesis-testing",
+            "entropy-kl-divergence"
+          ]
+        },
+        {
+          "name": "Kernel Methods",
+          "description": "",
+          "items": [
+            "kernel-methods-svms"
+          ]
+        },
+        {
+          "name": "Unsupervised Learning",
+          "description": "",
+          "items": [
+            "hierarchical-clustering",
+            "gaussian-mixture-models",
+            "density-based-clustering",
+            "kernel-pca",
+            "manifold-learning-tsne"
+          ]
+        },
+        {
+          "name": "Deep Learning",
+          "description": "",
+          "items": [
+            "stochastic-nonconvex-optimization"
           ]
         },
         {
           "name": "Computer Vision",
           "description": "",
           "items": [
-            "vision-transformers-vit-attention"
-          ]
-        },
-        {
-          "name": "NLP",
-          "description": "",
-          "items": [
-            "natural-language-processing-tokenization-embeddings",
-            "pre-training-fine-tuning",
-            "sequence-models-transfer-learning"
+            "transfer-learning"
           ]
         },
         {
           "name": "Transformers and Attention",
           "description": "",
           "items": [
-            "rag-retrieval-embeddings",
-            "relative-position-rope-positional-methods",
-            "cross-attention-multimodal-attention"
+            "linear-attention"
           ]
         },
         {
-          "name": "Representation Learning",
+          "name": "Natural Language Processing",
           "description": "",
           "items": [
-            "representation-learning-autoencoders-vaes-latent-spaces",
-            "autoregressive-generative-models"
+            "lstm-gru",
+            "fine-tuning-adaptation"
           ]
         },
         {
           "name": "Generative Models",
           "description": "",
           "items": [
-            "generative-setup",
-            "generative-adversarial-networks",
-            "generative-adding-noise",
-            "evaluating-generative-models"
+            "diffusion-sampling-guidance"
           ]
         },
         {
-          "name": "Extra",
+          "name": "Representation Learning",
           "description": "",
           "items": [
-            "sciml-setup",
-            "sciml-derivatives",
-            "sciml-training-and-checking",
-            "neural-operators"
+            "contrastive-learning",
+            "non-contrastive-methods",
+            "self-supervised-learning",
+            "self-supervised-vision"
+          ]
+        },
+        {
+          "name": "Multimodal",
+          "description": "",
+          "items": [
+            "cross-attention-multimodal-attention"
           ]
         }
       ]
@@ -215,42 +245,60 @@
     "advanced": {
       "label": "Advanced",
       "seoTitle": "Advanced AIO Topics",
-      "description": "Long-context attention, multimodal models, reinforcement learning, and graph networks.",
+      "description": "Research-level material the syllabus never names - efficient and long-context attention, retrieval, multimodal models, reinforcement learning, and graph networks.",
       "path": "content/4_Advanced",
       "route": "advanced/",
       "chapters": [
         {
-          "name": "Transformers and Attention",
+          "name": "Probability and Statistics",
           "description": "",
           "items": [
-            "efficient-attention-long-context",
-            "efficient-setup",
-            "efficient-kv-cache",
-            "efficient-flashattention",
-            "sparse-attention-sinks-and-eviction",
-            "state-space-models",
-            "mixture-of-experts"
+            "mutual-information"
           ]
         },
         {
-          "name": "Representation Learning",
+          "name": "Transformers and Attention",
           "description": "",
-          "items": []
+          "items": [
+            "flash-attention",
+            "sparse-long-context-attention",
+            "low-rank-hashing-attention",
+            "state-space-models",
+            "rag-retrieval-embeddings"
+          ]
+        },
+        {
+          "name": "Multimodal",
+          "description": "",
+          "items": [
+            "vision-language-models"
+          ]
         },
         {
           "name": "Reinforcement Learning",
           "description": "",
           "items": [
-            "reinforcement-learning",
-            "policy-gradients",
-            "preference-optimization-rlhf-and-dpo"
+            "markov-decision-processes",
+            "temporal-difference-learning",
+            "deep-q-networks",
+            "policy-gradient-methods",
+            "rlhf-preference-optimization"
           ]
         },
         {
-          "name": "Extra",
+          "name": "Extra Topics",
           "description": "",
           "items": [
-            "graph-neural-networks"
+            "neural-operators",
+            "graph-neural-networks",
+            "spectral-graph-networks"
+          ]
+        },
+        {
+          "name": "Computer Vision",
+          "description": "",
+          "items": [
+            "hierarchical-vision-architectures"
           ]
         }
       ]

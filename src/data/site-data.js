@@ -40,7 +40,7 @@
     {
       date: "Feb 19, 2027",
       title: "Round 1",
-      body: "Proctored and onsite: a 60-minute non-coding part, then a 75-minute coding part in Google Colab.",
+      body: "Proctored and onsite, with written reasoning as part of the submission.",
     },
     {
       date: "Mar-Apr 2027",
@@ -49,7 +49,7 @@
     },
     {
       date: "Jun 2027",
-      title: "USAAIO camp",
+      title: "AIO camp",
       body: "Selection camp with written and oral work.",
     },
   ];

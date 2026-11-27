@@ -1,0 +1,20 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{xcolor}
+\usetikzlibrary{arrows.meta,calc,positioning,shapes.geometric}
+\definecolor{ink}{HTML}{2E2E2E}
+\definecolor{clay}{HTML}{B84E30}
+\definecolor{teal}{HTML}{257A78}
+\definecolor{gold}{HTML}{D97706}
+\definecolor{paper}{HTML}{F7F2EA}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,line cap=round,line join=round]
+  \fill[paper,rounded corners=5pt] (0,0) rectangle (5,3.25);
+
+  % A snow globe holds a tiny scene and a flurry of dots
+  \draw[ink,fill=white,line width=.9pt] (1.08,1.1) .. controls (1.08,2.44) and (3.92,2.44) .. (3.92,1.1) .. controls (3.92,.42) and (1.08,.42) .. cycle;
+  \draw[clay,line width=.9pt] (1.38,1.02) -- (3.62,1.02); \draw[gold,line width=.8pt] (1.74,.72) -- (3.26,.72);
+  \draw[teal,line width=.8pt] (1.44,1.12) -- (2.06,1.62) -- (2.42,1.2) -- (2.92,1.78) -- (3.56,1.12);
+  \foreach \x/\y/\c in {1.48/2.08/teal,2.02/2.34/clay,2.66/2.04/gold,3.28/2.28/teal,3.62/1.86/clay,1.86/1.72/gold} {\fill[\c] (\x,\y) circle (.065);}
+  \draw[ink,fill=white,line width=.8pt] (4.3,.5) rectangle (4.62,.72); \draw[ink,line width=.8pt] (4.24,.72) -- (4.68,.72);
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,19 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{xcolor}
+\usetikzlibrary{arrows.meta,calc,positioning,shapes.geometric}
+\definecolor{ink}{HTML}{2E2E2E}
+\definecolor{clay}{HTML}{B84E30}
+\definecolor{teal}{HTML}{257A78}
+\definecolor{gold}{HTML}{D97706}
+\definecolor{paper}{HTML}{F7F2EA}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,line cap=round,line join=round]
+  \fill[paper,rounded corners=5pt] (0,0) rectangle (5,3.25);
+
+  % Two little mailboxes pass a folded note across a bridge
+  \draw[clay!85!ink,fill=white,line width=.85pt] (.8,1.0) rectangle (1.86,2.18); \draw[clay!85!ink,line width=.85pt] (.8,2.18) -- (1.33,2.56) -- (1.86,2.18);
+  \draw[teal!85!ink,fill=white,line width=.85pt] (3.14,1.0) rectangle (4.2,2.18); \draw[teal!85!ink,line width=.85pt] (3.14,2.18) -- (3.67,2.56) -- (4.2,2.18);
+  \draw[gold,line width=1pt] (1.86,1.64) -- (3.14,1.64); \draw[gold,line width=.85pt] (2.15,1.64) -- (2.15,1.94); \draw[gold,line width=.85pt] (2.64,1.64) -- (2.64,1.34); \draw[gold,line width=.85pt] (2.95,1.64) -- (2.95,1.94);
+  \draw[ink,fill=white,line width=.7pt] (2.12,2.33) -- (2.74,2.33) -- (2.86,2.02) -- (2.24,2.02) -- cycle;
+\end{tikzpicture}
+\end{document}

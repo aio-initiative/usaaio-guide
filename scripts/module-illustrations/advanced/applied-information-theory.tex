@@ -1,0 +1,19 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{xcolor}
+\usetikzlibrary{arrows.meta,calc,positioning,shapes.geometric}
+\definecolor{ink}{HTML}{2E2E2E}
+\definecolor{clay}{HTML}{B84E30}
+\definecolor{teal}{HTML}{257A78}
+\definecolor{gold}{HTML}{D97706}
+\definecolor{paper}{HTML}{F7F2EA}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,line cap=round,line join=round]
+  \fill[paper,rounded corners=5pt] (0,0) rectangle (5,3.25);
+
+  % A bottle neck pinches a stream of colorful beads
+  \draw[ink,fill=white,line width=.9pt] (1.46,.66) -- (1.46,1.18) -- (1.82,1.78) -- (1.82,2.58) -- (3.18,2.58) -- (3.18,1.78) -- (3.54,1.18) -- (3.54,.66) -- cycle;
+  \draw[clay,line width=.85pt] (1.46,.66) -- (3.54,.66); \draw[teal,line width=.85pt] (1.82,2.58) -- (3.18,2.58);
+  \foreach \x/\y/\c in {1.14/2.62/clay,1.54/2.86/teal,1.96/2.72/gold,3.44/2.76/teal,3.86/2.9/clay,4.22/2.64/gold} {\fill[\c] (\x,\y) circle (.1);}
+  \foreach \x/\y/\c in {2.16/1.38/clay,2.5/1.28/teal,2.84/1.42/gold} {\fill[\c] (\x,\y) circle (.09);}
+\end{tikzpicture}
+\end{document}

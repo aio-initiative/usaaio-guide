@@ -1,16 +1,7 @@
 (function () {
-  // The asset version this script was loaded with (?v=...). Module pictures carry it too, so a new picture under
-  // the same file name is fetched fresh instead of served from the browser cache.
-  const ASSET_VERSION = (() => {
-    try {
-      return new URL(document.currentScript.src).searchParams.get("v") || "";
-    } catch (error) {
-      return "";
-    }
-  })();
   const STATUS_LABELS = {
-    "not-started": "Not started",
-    "in-progress": "In progress",
+    "not-started": "Not Started",
+    "in-progress": "In Progress",
     complete: "Completed",
     skipped: "Skipped",
   };
@@ -63,10 +54,6 @@
     return escapeHtml(text)
       .replaceAll("\\$", "$")
       .replace(INLINE_LINK, (match, label, href) => {
-        // Only http(s), mailto and site-relative links become anchors; any
-        // other scheme falls back to plain text, the way the build's
-        // rewriteLinks already does for lesson markdown.
-        if (!/^(https?:|mailto:|[/#])/i.test(href)) return label;
         const internal = href.startsWith("/");
         const target = internal ? `${root || ""}${href.slice(1)}` : href;
         const attrs = internal ? "" : ' target="_blank" rel="noopener"';
@@ -162,594 +149,12 @@
     `;
   }
 
-  /* --------------------------- lesson components --------------------------- */
-
-  // <Figure>: an image drawn for the lesson, its alt text, and a caption that
-  // may carry inline markup. width/height are its drawn size in CSS pixels, so
-  // the page reserves the space and never scales the figure up.
-  function renderFigure(figure, root) {
-    if (!figure || !figure.src) return "";
-    // The width goes in a style too: A's reader stretches every figure image
-    // to the column, and a figure should never grow past the size it was drawn.
-    const size = figure.width && figure.height
-      ? ` width="${escapeHtml(figure.width)}" height="${escapeHtml(figure.height)}" style="width: ${escapeHtml(figure.width)}px"`
-      : "";
-    return `
-      <figure class="reader-figure lesson-figure">
-        <img src="${escapeHtml(resolveAssetPath(figure.src, root))}" alt="${escapeHtml(figure.alt || "")}"${size} loading="lazy" decoding="async" />
-        ${figure.caption ? `<figcaption>${inline(figure.caption, root)}</figcaption>` : ""}
-      </figure>
-    `;
-  }
-
-  // <Optional>: material past what the module needs, collapsed by default.
-  function renderOptional(optional, root, options, index) {
-    const prefix = `${options.headingPrefix || "optional"}-opt${index}`;
-    return `
-      <details class="lesson-optional">
-        <summary>
-          <span>${inline(optional.title, root)}</span>
-          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.05 4.55 12.5 10l-5.45 5.45" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </summary>
-        <div class="lesson-optional-body">${renderBlocks(optional.blocks, root, { ...options, headingPrefix: prefix })}</div>
-      </details>
-    `;
-  }
-
-  // <Warning> and <Info>: a short callout. The label is the bold first line
-  // ("Warning", "Warning: <title>", or an Info block's title); the body is
-  // markdown like everywhere else. A's amber and navy tokens are the two tints,
-  // so no new colours.
-  function renderCallout(callout, root, options) {
-    if (!callout || !callout.blocks) return "";
-    return `
-      <div class="lesson-callout lesson-callout--${callout.variant === "info" ? "info" : "warning"}">
-        <div class="lesson-callout-label">${inline(callout.label || "", root)}</div>
-        <div class="lesson-callout-body">${renderBlocks(callout.blocks, root, options)}</div>
-      </div>
-    `;
-  }
-
-  // <EmbeddedPyEditor>: a Python cell the reader edits and runs, with Run and
-  // Reset and nothing else. app.js attaches the behaviour; the initial code is
-  // the block's own text so Reset can restore it without a second copy.
-  function renderPyEditor(pyEditor, root, options, index) {
-    if (!pyEditor || !pyEditor.code) return "";
-    const id = `${options.headingPrefix || "py"}-editor-${index}`;
-    return `
-      <div class="lesson-py-editor" id="${escapeHtml(id)}" data-packages="${escapeHtml((pyEditor.packages || []).join(","))}">
-        <div class="lesson-py-editor-shell">
-          <textarea class="lesson-py-editor-code" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Python code">${escapeHtml(pyEditor.code)}</textarea>
-        </div>
-        <div class="lesson-py-editor-actions">
-          <button class="lesson-py-editor-run" type="button">Run</button>
-          <button class="lesson-py-editor-reset" type="button">Reset</button>
-          <span class="lesson-py-editor-status" role="status">Python: not started</span>
-        </div>
-        <div class="lesson-py-editor-output" hidden></div>
-      </div>
-    `;
-  }
-
-
-  function renderOutputBlock(output) {
-    const lines = Array.isArray(output && output.lines) ? output.lines : [];
-    return `
-      <div class="reader-output">
-        <div class="reader-output-title">Output</div>
-        <pre>${escapeHtml(lines.join("\n"))}</pre>
-      </div>
-    `;
-  }
-
-  // <Resources>: one row per link, starred ones marked.
-  function renderResourceList(resources, root) {
-    const rows = resources
-      .filter((resource) => resource && resource.url)
-      .map((resource) => {
-        const external = !/^[/#]/.test(resource.url);
-        const attrs = external ? ' target="_blank" rel="noopener"' : "";
-        const href = resource.url.startsWith("/") ? `${root || ""}${resource.url.slice(1)}` : resource.url;
-        return `
-          <li>
-            <a href="${escapeHtml(href)}"${attrs}>${escapeHtml(resource.title)}</a>
-            ${resource.starred ? '<span class="lesson-resource-star" title="Recommended"><span aria-hidden="true">★</span><span class="sr-only">Recommended</span></span>' : ""}
-            ${resource.source ? `<span class="lesson-resource-source">${escapeHtml(resource.source)}</span>` : ""}
-          </li>
-        `;
-      })
-      .join("");
-    return `<ul class="lesson-resources">${rows}</ul>`;
-  }
-
-  // A page inside this site opened from a module (`fromModule`) carries
-  // ?from=module, so its previous and next buttons stay in that module.
-  function problemHref(problem, root, fromModule) {
-    const internal = Boolean(problem.url) && problem.url.startsWith("/");
-    let href = internal ? `${root || ""}${problem.url.slice(1)}` : problem.url || "#";
-    if (internal && fromModule) href += `${href.includes("?") ? "&" : "?"}from=module`;
-    return { href, external: Boolean(problem.url) && !internal };
-  }
-
-  function difficultyClass(difficulty) {
-    return `difficulty-${String(difficulty || "").toLowerCase().replace(/\s+/g, "-")}`;
-  }
-
-  // How often a module's topic has come up on past papers, as usaco.guide
-  // shows it: four dots, filled up to the level, then the label. Labels and
-  // hints match the main guide's Frequency component; the levels are set by
-  // hand in content/frequency.json.
-  const FREQUENCY_LABELS = ["Has Not Appeared", "Rare", "Not Frequent", "Somewhat Frequent", "Very Frequent"];
-  const FREQUENCY_HINTS = [
-    "Has not appeared on a past paper, but could still show up.",
-    "Barely tested so far: at most a small part of one past paper.",
-    "Appears infrequently on past papers.",
-    "Appears somewhat frequently on past papers.",
-    "Has appeared on nearly every past paper for its round. No guarantee for future ones.",
-  ];
-
-  function frequencyBadge(module) {
-    const level = module && Number.isInteger(module.frequency) ? module.frequency : null;
-    if (level === null || !FREQUENCY_LABELS[level]) return "";
-    const dots = [1, 2, 3, 4].map((step) => `<i class="${step <= level ? "is-on" : ""}"></i>`).join("");
-    return `<span class="frequency" data-frequency="${level}" title="${escapeHtml(FREQUENCY_HINTS[level])}"><span class="frequency-dots" aria-hidden="true">${dots}</span><span class="frequency-label">${FREQUENCY_LABELS[level]}</span><span class="sr-only">. ${escapeHtml(FREQUENCY_HINTS[level])}</span></span>`;
-  }
-
-  const NOTEBOOK_ICON = '<svg viewBox="0 0 24 24"><path d="M6 3.5h9.5L19 7v13.5H6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 11.5l2 1.5-2 1.5M12.5 15.5h3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-
-  // One problem inside a lesson, as a full-width row like usaco.guide's: the
-  // status control on the left (the same dropdown as everywhere else), then
-  // the link to the problem with its kind, title and difficulty. The status
-  // sits outside the link, since a button cannot live inside an anchor.
-  // "Round 1 - Medium": the problem's stage, from its module, then its
-  // difficulty, the way usaco.guide writes "Bronze - Easy".
-  function problemStageLine(problem) {
-    if (!problem) return "";
-    const ordering = window.AIO_ORDERING || {};
-    const sectionId = (ordering.moduleIdToSectionMap || {})[problem.moduleId];
-    const section = sectionId && (ordering.sectionOrdering || {})[sectionId];
-    const stage = section
-      ? section.label
-      : ["Round 1", "Round 2", "Camp", "Advanced"].find((label) => (problem.tags || []).includes(label)) || "";
-    return [stage, problem.difficulty].filter(Boolean).join(" - ");
-  }
-
-  function lessonProblemRow({ problem, href, external, title, anchorId, status, notebook }) {
-    const control = problem ? statusCircle(problem.id, problem.title, status, "lesson-problem-status") : "";
-    const line = problemStageLine(problem);
-    return `
-      <div class="lesson-problem-card${notebook ? " lesson-notebook-card" : ""}"${anchorId ? ` id="${escapeHtml(anchorId)}"` : ""}>
-        <div class="lesson-problem-main">
-          ${control}
-          <a class="lesson-problem-link" href="${escapeHtml(href)}"${external ? ' target="_blank" rel="noopener"' : ""}>
-            ${notebook ? `<span class="lesson-notebook-icon" aria-hidden="true">${NOTEBOOK_ICON}</span>` : ""}
-            <span class="lesson-problem-copy">
-              <strong>${escapeHtml(title)}</strong>
-              ${line ? `<span class="lesson-problem-meta">${escapeHtml(line)}</span>` : ""}
-            </span>
-            <span class="lesson-problem-arrow" aria-hidden="true">→</span>
-          </a>
-        </div>
-        <p class="lesson-problem-note">Focus Problem – try your best to solve this problem before continuing!</p>
-      </div>
-    `;
-  }
-
-  function renderProblemLinkCard(problem, root, appState) {
-    const { href, external } = problemHref(problem, root, true);
-    return lessonProblemRow({
-      problem,
-      href,
-      external,
-      title: problem.title,
-      anchorId: `card-${problem.id}`,
-      status: appState && appState.problemStatus ? appState.problemStatus[problem.id] : "",
-    });
-  }
-
-  const CHOICE_LETTERS = "ABCDEFGHIJ";
-
-  // The one status control for a problem, on every page that shows one: a
-  // button whose icon reads the current status (empty circle, half filled
-  // while in progress, filled green with a tick once done) and which opens a
-  // dropdown to set the status directly. app.js owns one shared menu for the
-  // whole page and keeps every copy of the button in step with storage (see
-  // openStatusMenu and patchProblemStatus there).
-  const PROBLEM_STATUS_LABELS = {
-    "not-started": "Not Started",
-    "in-progress": "In Progress",
-    complete: "Done",
-  };
-
-  // Menu order, top to bottom.
-  const PROBLEM_STATUS_ORDER = ["not-started", "in-progress", "complete"];
-
-  const PROBLEM_STATUS_PRESSED = { "not-started": "false", "in-progress": "mixed", complete: "true" };
-
-  // Older callers pass true or false for done or not.
-  function problemStatusValue(status) {
-    if (status === true) return "complete";
-    return PROBLEM_STATUS_LABELS[status] ? status : "not-started";
-  }
-
-  function statusTitle(status) {
-    return PROBLEM_STATUS_LABELS[problemStatusValue(status)];
-  }
-
-  function statusIcon(extraClass) {
-    return `
-      <svg class="pcheck-icon${extraClass ? ` ${extraClass}` : ""}" viewBox="0 0 24 24" aria-hidden="true">
-        <circle class="pcheck-ring" cx="12" cy="12" r="10" />
-        <path class="pcheck-half" d="M12 4a8 8 0 0 1 0 16z" />
-        <path class="pcheck-tick" d="M7.4 12.4l3.1 3.1 6.1-6.7" />
-      </svg>`;
-  }
-
-  function statusCircle(problemId, title, status, extraClass) {
-    const value = problemStatusValue(status);
-    return `
-      <button class="pcheck${extraClass ? ` ${extraClass}` : ""}" type="button"
-        data-cycle-problem-status="${escapeHtml(problemId)}"
-        data-problem-title="${escapeHtml(title)}"
-        data-status="${value}"
-        aria-haspopup="menu"
-        aria-expanded="false"
-        aria-pressed="${PROBLEM_STATUS_PRESSED[value]}"
-        aria-label="${statusTitle(value)}: ${escapeHtml(title)}. Change status"
-        title="${statusTitle(value)}">
-        ${statusIcon()}
-      </button>`;
-  }
-
-  // ---- module resources ---------------------------------------------------
-  // usaco.guide's resource states. Each has an icon that shows in the row's
-  // status square and in the dropdown, so the two always agree.
-  const RESOURCE_STATUS_ORDER = ["not-started", "reading", "practicing", "complete", "skipped", "reviewing", "ignored"];
-  const RESOURCE_STATUS_LABELS = {
-    "not-started": "Not Started",
-    reading: "Reading",
-    practicing: "Practicing",
-    complete: "Complete",
-    skipped: "Skipped",
-    reviewing: "Reviewing",
-    ignored: "Ignored",
-  };
-  const RESOURCE_STATUS_ICONS = {
-    "not-started": "",
-    reading: '<path d="M3.5 5.5c2.9-.9 5.7-.6 8.5 1v12c-2.8-1.6-5.6-1.9-8.5-1z" /><path d="M20.5 5.5c-2.9-.9-5.7-.6-8.5 1v12c2.8-1.6 5.6-1.9 8.5-1z" />',
-    practicing: '<path d="M8.5 7.5 4 12l4.5 4.5" /><path d="M15.5 7.5 20 12l-4.5 4.5" /><path d="m13.5 5-3 14" />',
-    complete: '<path d="M5.5 12.5 10 17l8.5-9.5" />',
-    skipped: '<path d="m6 6.5 5.5 5.5L6 17.5" /><path d="m12.5 6.5 5.5 5.5-5.5 5.5" />',
-    reviewing: '<path d="m18 6.5-5.5 5.5 5.5 5.5" /><path d="m11.5 6.5-5.5 5.5 5.5 5.5" />',
-    ignored: '<path d="m7 7 10 10" /><path d="M17 7 7 17" />',
-  };
-
-  function resourceStatusValue(status) {
-    return RESOURCE_STATUS_LABELS[status] ? status : "not-started";
-  }
-
-  function resourceStatusIcon(status) {
-    const paths = RESOURCE_STATUS_ICONS[resourceStatusValue(status)];
-    return paths ? `<svg viewBox="0 0 24 24" aria-hidden="true">${paths}</svg>` : "";
-  }
-
-  function resourceStatusButton(url, title, status) {
-    const value = resourceStatusValue(status);
-    return `<button class="rstatus" type="button" data-resource-status="${escapeHtml(url)}" data-resource-title="${escapeHtml(title)}"
-        data-status="${value}" aria-haspopup="menu" aria-expanded="false"
-        aria-label="${RESOURCE_STATUS_LABELS[value]}: ${escapeHtml(title)}. Change status" title="${RESOURCE_STATUS_LABELS[value]}">${resourceStatusIcon(value)}</button>`;
-  }
-
-  function resourceStatusMenu() {
-    const items = RESOURCE_STATUS_ORDER.map((value) => `
-      <button class="pstatus-item rstatus-item" type="button" role="menuitemradio" aria-checked="false"
-        data-status-item data-set-resource-status="${value}" data-status="${value}">
-        <span class="rstatus-item-icon">${resourceStatusIcon(value)}</span>
-        <span>${RESOURCE_STATUS_LABELS[value]}</span>
-      </button>`).join("");
-    return `<div class="pstatus-menu rstatus-menu" role="menu" aria-label="Set resource status" hidden>${items}</div>`;
-  }
-
-  // The module's resources as one card at the top of the page: a status
-  // square, the source, a star for the recommended ones, and the link.
-  function renderModuleResources(resources, appState, root) {
-    const list = (resources || []).filter((resource) => resource && resource.url);
-    if (!list.length) return "";
-    const statuses = (appState && appState.resourceStatus) || {};
-    const rows = list
-      .map((resource) => {
-        const external = !/^[/#]/.test(resource.url);
-        const href = resource.url.startsWith("/") ? `${root || ""}${resource.url.slice(1)}` : resource.url;
-        return `
-          <li class="mres-row">
-            ${resourceStatusButton(resource.url, resource.title, statuses[resource.url])}
-            <span class="mres-source">${escapeHtml(resource.source || "")}</span>
-            <span class="mres-title">
-              ${resource.starred ? '<span class="mres-star" title="Recommended"><span aria-hidden="true">★</span><span class="sr-only">Recommended: </span></span>' : ""}
-              <a href="${escapeHtml(href)}"${external ? ' target="_blank" rel="noopener"' : ""}>${escapeHtml(resource.title)}</a>
-            </span>
-          </li>`;
-      })
-      .join("");
-    return `
-      <section class="mres" id="lesson-resources" aria-labelledby="lesson-resources-title">
-        <h2 class="mres-head" id="lesson-resources-title">Resources</h2>
-        <ul class="mres-list">${rows}</ul>
-      </section>
-    `;
-  }
-
-  // The shared dropdown app.js moves to whichever button is open.
-  function statusMenu() {
-    const items = PROBLEM_STATUS_ORDER.map((value) => `
-      <button class="pstatus-item" type="button" role="menuitemradio" aria-checked="false"
-        data-status-item data-set-problem-status="${value}">
-        ${statusIcon("pstatus-item-icon")}
-        <span>${PROBLEM_STATUS_LABELS[value]}</span>
-      </button>`).join("");
-    return `<div class="pstatus-menu" role="menu" aria-label="Set problem status" hidden>${items}</div>`;
-  }
-
-  // Previous and next problem for a problem page, in the problem bank's order.
-  // A reader who came from a module (?from=module) steps through that
-  // module's problems only, and the links carry the flag on.
-  function problemNeighbours(problemId, problems, fromModule) {
-    const list = Array.isArray(problems) ? problems : [];
-    const current = list.find((problem) => problem.id === problemId);
-    if (!current) return null;
-    const scope = fromModule ? list.filter((problem) => problem.moduleId === current.moduleId) : list;
-    const index = scope.indexOf(current);
-    return {
-      prev: index > 0 ? scope[index - 1] : null,
-      next: index < scope.length - 1 ? scope[index + 1] : null,
-      index,
-      total: scope.length,
-    };
-  }
-
-  const STEP_ARROWS = {
-    prev: '<path d="M14.5 6 8.5 12l6 6" />',
-    next: '<path d="M9.5 6l6 6-6 6" />',
-  };
-
-  function renderProblemStepper(problemId, problems, root, fromModule) {
-    const around = problemNeighbours(problemId, problems, fromModule);
-    if (!around) return "";
-    const step = (direction, target) => {
-      const label = direction === "prev" ? "Previous problem" : "Next problem";
-      const icon = `<svg viewBox="0 0 24 24" aria-hidden="true">${STEP_ARROWS[direction]}</svg>`;
-      if (!target) {
-        return `<span class="pp-step is-disabled" aria-disabled="true" title="${label}"><span class="sr-only">${label}</span>${icon}</span>`;
-      }
-      return `
-        <a class="pp-step" href="${escapeHtml(problemHref(target, root, fromModule).href)}" rel="${direction}"
-          data-problem-step="${direction}" aria-label="${label}: ${escapeHtml(target.title)}" title="${label}: ${escapeHtml(target.title)}">${icon}</a>`;
-    };
-    return `
-      <nav class="pp-stepper" aria-label="${fromModule ? "Problems in this module" : "Problems in the bank"}">
-        ${step("prev", around.prev)}
-        <span class="pp-step-count">${around.index + 1}<span aria-hidden="true"> / </span><span class="sr-only"> of </span>${around.total}</span>
-        ${step("next", around.next)}
-      </nav>`;
-  }
-
-  // Text shown for a choice: an object choice's text, or a legacy string.
-  function choiceText(choice) {
-    return typeof choice === "string" ? choice : String((choice && choice.text) || "");
-  }
-
-  /**
-   * A multiple-choice question judged in the page. `choices` are objects
-   * { text, correct, explain }. Every verdict is rendered up front and hidden,
-   * so math in it is typeset with the rest of the page; app.js shows the
-   * verdict of the option picked (see judgeChoice there).
-   *   key       unique DOM id base
-   *   problemId the problem this question solves, if it solves one
-   *   status    the problem's status, for the status dot
-   *   showStatus draw the status dot in the head (the lesson's cards)
-   *   promptHtml the question, already rendered
-   *   submit    pick first and judge on Submit, with a result card (the
-   *             problem page). Without it a click judges at once (lessons).
-   */
-  function renderChoiceQuestion(spec, root) {
-    if (spec.submit) return renderSubmitQuestion(spec, root);
-    const key = String(spec.key || spec.problemId || "mcq").replace(/[^A-Za-z0-9_-]/g, "-");
-    const head = spec.showStatus && spec.problemId
-      ? `
-        <div class="mcq-head">
-          ${statusCircle(spec.problemId, spec.title || "this question", spec.status, "mcq-status")}
-          <span class="mcq-kicker">Question</span>
-        </div>`
-      : "";
-    const options = (spec.choices || [])
-      .map((choice, index) => {
-        const correct = Boolean(choice && choice.correct);
-        const verdictId = `${key}-verdict-${index}`;
-        return `
-          <li class="mcq-option" data-correct="${correct ? "true" : "false"}">
-            <button class="mcq-choice" type="button" data-mcq-choice="${index}" aria-describedby="${escapeHtml(verdictId)}">
-              <span class="mcq-letter" aria-hidden="true">${CHOICE_LETTERS[index] || index + 1}</span>
-              <span class="mcq-text"><span class="sr-only">${CHOICE_LETTERS[index] || index + 1}. </span>${inline(choiceText(choice), root)}</span>
-            </button>
-            <div class="mcq-verdict" id="${escapeHtml(verdictId)}" aria-live="polite">
-              <div class="mcq-verdict-body" hidden>
-                <strong>${correct ? "Correct" : "Not quite"}</strong>
-                ${choice && choice.explain ? `<p>${inline(choice.explain, root)}</p>` : ""}
-              </div>
-            </div>
-          </li>
-        `;
-      })
-      .join("");
-    return `
-      <section class="mcq-card${spec.bare ? " mcq-bare" : ""}" id="${escapeHtml(spec.anchor || `${key}-question`)}" data-mcq="${escapeHtml(key)}"
-        ${spec.problemId ? `data-mcq-problem="${escapeHtml(spec.problemId)}"` : ""} ${spec.solves ? 'data-mcq-solves="true"' : ""}
-        ${spec.promptHtml ? `aria-labelledby="${escapeHtml(key)}-prompt"` : 'aria-label="Choices"'}>
-        ${head}
-        ${spec.promptHtml ? `<div class="mcq-prompt" id="${escapeHtml(key)}-prompt">${spec.promptHtml}</div>` : ""}
-        <ol class="mcq-options">${options}</ol>
-      </section>
-    `;
-  }
-
-  const RESULT_ICON = {
-    right: '<path d="M6.5 12.5l3.5 3.5 7.5-8" />',
-    wrong: '<path d="M7.5 7.5l9 9M16.5 7.5l-9 9" />',
-  };
-
-  /**
-   * The problem page's question card. Options are radio cards the reader can
-   * change freely, Submit judges the pick, and a result card says whether it
-   * was right, explains that choice and gives the answer. Try again clears it.
-   * Every explanation is rendered up front and hidden so its math is typeset
-   * with the page. app.js judges it (see submitChoice there).
-   *   nextHref   the next problem, offered once the answer is right
-   *   reviewHref, reviewLabel  the lesson part to reread after a wrong answer
-   */
-  function renderSubmitQuestion(spec, root) {
-    const key = String(spec.key || spec.problemId || "mcq").replace(/[^A-Za-z0-9_-]/g, "-");
-    const choices = spec.choices || [];
-    const letter = (index) => CHOICE_LETTERS[index] || String(index + 1);
-    const answerIndex = choices.findIndex((choice) => choice && choice.correct);
-    const options = choices
-      .map(
-        (choice, index) => `
-          <li class="mcq-option" data-correct="${choice && choice.correct ? "true" : "false"}" data-index="${index}">
-            <label class="mcq-choice">
-              <input class="mcq-radio" type="radio" name="${escapeHtml(key)}-pick" value="${index}" />
-              <span class="mcq-letter" aria-hidden="true">${letter(index)}</span>
-              <span class="mcq-text"><span class="sr-only">${letter(index)}. </span>${inline(choiceText(choice), root)}</span>
-              <span class="mcq-tag" aria-hidden="true"></span>
-            </label>
-          </li>`,
-      )
-      .join("");
-    const explains = choices
-      .map(
-        (choice, index) => `
-          <div class="mcq-explain" data-explain="${index}" hidden>
-            <p class="mcq-explain-label">Why ${letter(index)} ${choice && choice.correct ? "is right" : "is not it"}</p>
-            ${choice && choice.explain ? `<p>${inline(choice.explain, root)}</p>` : ""}
-          </div>`,
-      )
-      .join("");
-    const icon = (name) => `<svg class="mcq-result-icon mcq-result-icon--${name}" viewBox="0 0 24 24" aria-hidden="true">${RESULT_ICON[name]}</svg>`;
-    const answer = answerIndex >= 0
-      ? `
-          <div class="mcq-answer" hidden>
-            <p class="mcq-answer-line"><span>Correct Answer</span><span class="mcq-letter">${letter(answerIndex)}</span><span class="mcq-answer-text">${inline(choiceText(choices[answerIndex]), root)}</span></p>
-          </div>`
-      : "";
-    const next = spec.nextHref
-      ? `<a class="mcq-btn mcq-btn-primary mcq-next" href="${escapeHtml(spec.nextHref)}" hidden>Next Problem<span aria-hidden="true"> →</span></a>`
-      : "";
-    const review = spec.reviewHref
-      ? `<a class="mcq-btn mcq-review" href="${escapeHtml(spec.reviewHref)}" hidden>${escapeHtml(spec.reviewLabel || "Review the lesson")}</a>`
-      : "";
-    return `
-      <section class="mcq-card mcq-submit-card${spec.bare ? " mcq-bare" : ""}" id="${escapeHtml(spec.anchor || `${key}-question`)}" data-mcq="${escapeHtml(key)}" data-mcq-mode="submit"
-        ${spec.problemId ? `data-mcq-problem="${escapeHtml(spec.problemId)}"` : ""} ${spec.solves ? 'data-mcq-solves="true"' : ""} aria-label="Question">
-        <form class="mcq-form" data-mcq-form novalidate>
-          <fieldset class="mcq-fieldset">
-            <legend class="mcq-legend">Choose One Answer</legend>
-            <ol class="mcq-options">${options}</ol>
-          </fieldset>
-          <div class="mcq-actions">
-            <p class="mcq-hint" data-mcq-hint>${spec.status === "complete" ? "Solved before. Answer again any time." : "Pick an answer, then submit."}</p>
-            <button class="mcq-btn mcq-btn-primary mcq-submit" type="submit" disabled>Submit</button>
-          </div>
-        </form>
-        <div class="mcq-result" data-mcq-result hidden tabindex="-1">
-          <div class="mcq-result-head" role="status">
-            ${icon("right")}${icon("wrong")}
-            <p class="mcq-result-title"><strong data-mcq-verdict></strong> <span data-mcq-picked></span></p>
-          </div>
-          <div class="mcq-result-body">
-            ${explains}
-            ${answer}
-          </div>
-          <div class="mcq-result-actions">
-            <button class="mcq-btn mcq-retry" type="button" data-mcq-retry>Try Again</button>
-            ${review}
-            ${next}
-          </div>
-        </div>
-      </section>
-    `;
-  }
-
-  // <ProblemCard id>: a multiple-choice problem is asked right here; any other
-  // kind is a one-line link to its page.
-  function renderProblemCardBlock(card, root, options) {
-    const lookup = options.problemLookup;
-    const problem = lookup && lookup.get(card.id);
-    if (!problem) return "";
-    const prompt = card.mcq && Array.isArray(card.mcq.prompt) ? card.mcq.prompt : null;
-    const choicesBlock = prompt && prompt.find((block) => block && Array.isArray(block.choices));
-    if (!choicesBlock || !choicesBlock.choices.every((choice) => choice && typeof choice === "object")) {
-      return renderProblemLinkCard(problem, root, options.appState);
-    }
-    const status = options.appState && options.appState.problemStatus ? options.appState.problemStatus[problem.id] : "";
-    return renderChoiceQuestion(
-      {
-        key: `q-${problem.id}`,
-        anchor: `card-${problem.id}`,
-        problemId: problem.id,
-        title: problem.title,
-        solves: true,
-        status,
-        showStatus: true,
-        promptHtml: renderBlocks(
-          prompt.filter((block) => !Array.isArray(block.choices)),
-          root,
-          options.headingPrefix ? { headingPrefix: `${options.headingPrefix}-q` } : {},
-        ),
-        choices: choicesBlock.choices,
-      },
-      root,
-    );
-  }
-
-  // <NotebookCard id>: the lesson's notebook, opened in the editor. It is a
-  // problem like any other, so it carries the same status control.
-  function renderNotebookCard(card, root, options = {}) {
-    if (!card || !card.id || !card.title) return "";
-    const lookup = options.problemLookup;
-    const url = `/editor/?nb=${card.id}`;
-    let problem = lookup ? lookup.get(card.id) : null;
-    if ((!problem || problem.url !== url) && lookup) {
-      problem = Array.from(lookup.values()).find((entry) => entry.url === url) || null;
-    }
-    return lessonProblemRow({
-      problem,
-      href: `${root || ""}editor/?nb=${encodeURIComponent(card.id)}`,
-      title: card.title,
-      anchorId: problem ? `card-${problem.id}` : "",
-      status: problem && options.appState && options.appState.problemStatus ? options.appState.problemStatus[problem.id] : "",
-      notebook: true,
-    });
-  }
-
   function renderBlocks(blocks, root, options = {}) {
     if (!Array.isArray(blocks)) return "";
     return blocks
       .map((block, index) => {
         if (!block) return "";
-        // Code followed by its output share one frame, laid out like a runnable cell: the code, then the
-        // output in an inset panel below it.
-        if (block.code && blocks[index + 1] && blocks[index + 1].output) {
-          return `<div class="reader-run">${renderCodeBlock(block.code)}${renderOutputBlock(blocks[index + 1].output)}</div>`;
-        }
-        if (block.output && index > 0 && blocks[index - 1] && blocks[index - 1].code) return "";
         if (block.p) return `<p>${inline(block.p, root)}</p>`;
-        if (block.figure) return renderFigure(block.figure, root);
-        if (block.optional) return renderOptional(block.optional, root, options, index);
-        if (block.callout) return renderCallout(block.callout, root, options);
-        if (block.pyEditor) return renderPyEditor(block.pyEditor, root, options, index);
-        if (block.problemCard) return renderProblemCardBlock(block.problemCard, root, options);
-        if (block.notebookCard) return renderNotebookCard(block.notebookCard, root, options);
-        if (block.resources) return renderResourceList(block.resources, root);
-        if (block.output) return renderOutputBlock(block.output);
         if (block.tex) {
           return `<div class="reader-math-display" data-tex="${escapeHtml(block.tex)}"><code>${escapeHtml(block.tex)}</code></div>`;
         }
@@ -776,7 +181,7 @@
           return `
             <details class="reader-answer">
               <summary>${escapeHtml(block.details.summary || "Answer")}</summary>
-              <div class="reader-answer-body">${renderBlocks(block.details.blocks, root, options)}</div>
+              <div class="reader-answer-body">${renderBlocks(block.details.blocks, root)}</div>
             </details>
           `;
         }
@@ -837,22 +242,7 @@
     return counts;
   }
 
-  // Where the reader left off in this section: the last module they opened if
-  // it is here, else the newest module or problem activity here, else the
-  // first module still in progress. Null when nothing here was started.
-  function sectionResumeModule(moduleIds, moduleLookup, problems, appState) {
-    const moduleSet = new Set(moduleIds);
-    const isOpen = (id) => moduleSet.has(id) && appState.moduleStatus[id] !== "complete";
-    if (appState.lastModuleId && isOpen(appState.lastModuleId)) return appState.lastModuleId;
-    const problemModule = new Map(problems.map((problem) => [problem.id, problem.moduleId]));
-    for (const entry of appState.activityLog || []) {
-      const id = entry.type === "problem" ? problemModule.get(entry.id) : entry.type === "module" ? entry.id : null;
-      if (id && isOpen(id) && moduleLookup.has(id)) return id;
-    }
-    return moduleIds.find((id) => appState.moduleStatus[id] === "in-progress") || null;
-  }
-
-  function renderSectionProgress(sectionId, ordering, moduleLookup, problems, appState, root = "") {
+  function renderSectionProgress(sectionId, ordering, moduleLookup, problems, appState) {
     const section = ordering.sectionOrdering[sectionId];
     if (!section) return "";
     const moduleIds = section.chapters.flatMap((chapter) => chapter.items);
@@ -863,161 +253,33 @@
         return module && moduleSet.has(module.id);
       })
       .map((problem) => problem.id);
-    const resume = moduleLookup.get(sectionResumeModule(moduleIds, moduleLookup, problems, appState));
-    const resumeLink = resume
-      ? `<a class="stage-resume" href="${escapeHtml(`${root}module/?id=${encodeURIComponent(resume.id)}`)}" data-open-module="${escapeHtml(resume.id)}">Continue: <strong>${escapeHtml(resume.title)}</strong> <span aria-hidden="true">→</span></a>`
-      : "";
 
     return `
       <div class="stage-progress-card">
-        <div class="stage-meter-card">${renderStageMeter("Modules", countStatuses(moduleIds, appState.moduleStatus), resumeLink)}</div>
-        <div class="stage-meter-card">${renderStageMeter(
-          "Practice problems",
-          countStatuses(problemIds, appState.problemStatus),
-        )}</div>
+        ${renderStageMeter("Modules", countStatuses(moduleIds, appState.moduleStatus))}
+        ${renderStageMeter("Practice problems", countStatuses(problemIds, appState.problemStatus))}
       </div>
     `;
   }
 
-  function renderStageMeter(label, counts, detail = "") {
+  function renderStageMeter(label, counts) {
     const percent = counts.total ? Math.round((counts.complete / counts.total) * 100) : 0;
+    const detail = [
+      ["in-progress", "in progress"],
+      ["skipped", "skipped"],
+    ]
+      .filter(([status]) => counts[status])
+      .map(([status, text]) => `<span class="stage-dot ${status}">${escapeHtml(counts[status])} ${text}</span>`)
+      .join("");
     return `
       <div class="stage-meter">
         <div class="stage-meter-head">
           <span>${escapeHtml(label)}</span>
           <b>${escapeHtml(counts.complete)} / ${escapeHtml(counts.total)} complete</b>
         </div>
-        <div class="meter-track" role="progressbar" aria-valuenow="${escapeHtml(percent)}" aria-valuemin="0" aria-valuemax="100" aria-label="${escapeHtml(label)} progress"><span class="meter-fill" style="width: ${escapeHtml(percent)}%"></span></div>
-        <div class="stage-meter-count">${escapeHtml(percent)}%</div>
+        <div class="meter-track"><span class="meter-fill" style="width: ${escapeHtml(percent)}%"></span></div>
         ${detail ? `<div class="stage-meter-detail">${detail}</div>` : ""}
       </div>
-    `;
-  }
-
-  // Each section-listing row gets one small, topic-specific sketch. The art is
-  // deliberately decorative and repeated title text remains the accessible
-  // name of the link.
-  const MODULE_ILLUSTRATIONS = {
-    "advanced-optimization": "/assets/module-illustrations/round2/advanced-optimization.svg",
-    "advanced-optimization-methods": "/assets/module-illustrations/round2/advanced-optimization-methods.svg",
-    "autoregressive-generative-models": "/assets/module-illustrations/camp/autoregressive-generative-models.svg",
-    "backpropagation-mechanics": "/assets/module-illustrations/round2/backpropagation-mechanics.svg",
-    "bias-variance-cross-validation": "/assets/module-illustrations/round2/bias-variance-cross-validation.svg",
-    "calculus-gradients": "/assets/module-illustrations/round1/calculus-gradients.svg",
-    "clustering": "/assets/module-illustrations/round1/clustering.svg",
-    "clustering-methods": "/assets/module-illustrations/round1/clustering-methods.svg",
-    "colab-markdown-notebooks": "/assets/module-illustrations/round1/colab-markdown-notebooks.svg",
-    "contrastive-learning": "/assets/module-illustrations/round2/contrastive-learning.svg",
-    "convolutional-neural-networks": "/assets/module-illustrations/round1/convolutional-neural-networks.svg",
-    "cross-attention-multimodal-attention": "/assets/module-illustrations/camp/cross-attention-multimodal-attention.svg",
-    "data-processing-features": "/assets/module-illustrations/round1/data-processing-features.svg",
-    "decision-trees-knn": "/assets/module-illustrations/round1/decision-trees-knn.svg",
-    "efficient-attention-long-context": "/assets/module-illustrations/advanced/efficient-attention-long-context.svg",
-    "efficient-flashattention": "/assets/module-illustrations/advanced/efficient-flashattention.svg",
-    "efficient-kv-cache": "/assets/module-illustrations/advanced/efficient-kv-cache.svg",
-    "efficient-linear-attention": "/assets/module-illustrations/advanced/efficient-linear-attention.svg",
-    "efficient-prefill-and-decode": "/assets/module-illustrations/advanced/efficient-prefill-and-decode.svg",
-    "efficient-setup": "/assets/module-illustrations/advanced/efficient-setup.svg",
-    "efficient-sharing-keys-and-values": "/assets/module-illustrations/advanced/efficient-sharing-keys-and-values.svg",
-    "evaluating-generative-models": "/assets/module-illustrations/camp/evaluating-generative-models.svg",
-    "expectations-multivariate-distributions": "/assets/module-illustrations/round1/expectations-multivariate-distributions.svg",
-    "forward-propagation": "/assets/module-illustrations/round2/forward-propagation.svg",
-    "generative-adding-noise": "/assets/module-illustrations/camp/generative-adding-noise.svg",
-    "generative-adversarial-networks": "/assets/module-illustrations/camp/generative-adversarial-networks.svg",
-    "generative-guidance-and-stable-diffusion": "/assets/module-illustrations/camp/generative-guidance-and-stable-diffusion.svg",
-    "generative-removing-noise": "/assets/module-illustrations/camp/generative-removing-noise.svg",
-    "generative-setup": "/assets/module-illustrations/camp/generative-setup.svg",
-    "gpt-causal-lm": "/assets/module-illustrations/round2/gpt-causal-lm.svg",
-    "graph-neural-networks": "/assets/module-illustrations/advanced/graph-neural-networks.svg",
-    "hierarchical-vision-models": "/assets/module-illustrations/round2/hierarchical-vision-models.svg",
-    "information-theory-core": "/assets/module-illustrations/camp/information-theory-core.svg",
-    "kernel-methods-svms": "/assets/module-illustrations/round1/kernel-methods-svms.svg",
-    "linear-algebra-i-vectors-matrices-systems-transformations": "/assets/module-illustrations/round1/linear-algebra-i-vectors-matrices-systems-transformations.svg",
-    "linear-algebra-ii-eigenvalues-eigenvectors-spectral-theory": "/assets/module-illustrations/round1/linear-algebra-ii-eigenvalues-eigenvectors-spectral-theory.svg",
-    "linear-logistic-regression": "/assets/module-illustrations/round1/linear-logistic-regression.svg",
-    "loss-functions": "/assets/module-illustrations/round1/loss-functions.svg",
-    "mixture-of-experts": "/assets/module-illustrations/advanced/mixture-of-experts.svg",
-    "model-evaluation": "/assets/module-illustrations/round2/model-evaluation.svg",
-    "modern-vision-architectures-resnet-efficientnet-transfer": "/assets/module-illustrations/round2/modern-vision-architectures-resnet-efficientnet-transfer.svg",
-    "natural-language-processing-tokenization-embeddings": "/assets/module-illustrations/camp/natural-language-processing-tokenization-embeddings.svg",
-    "neural-network-regularization-dropout-batchnorm": "/assets/module-illustrations/round1/neural-network-regularization-dropout-batchnorm.svg",
-    "neural-networks-perceptrons-mlps-activations": "/assets/module-illustrations/round1/neural-networks-perceptrons-mlps-activations.svg",
-    "neural-operators": "/assets/module-illustrations/camp/neural-operators.svg",
-    "nonlinear-dimensionality-reduction": "/assets/module-illustrations/round2/nonlinear-dimensionality-reduction.svg",
-    "object-detection-fpn-yolo": "/assets/module-illustrations/camp/object-detection-fpn-yolo.svg",
-    "optimization-adam-sgd": "/assets/module-illustrations/round1/optimization-adam-sgd.svg",
-    "pandas-data-cleaning-storing": "/assets/module-illustrations/round1/pandas-data-cleaning-storing.svg",
-    "plotting-matplotlib-seaborn": "/assets/module-illustrations/round1/plotting-matplotlib-seaborn.svg",
-    "policy-gradients": "/assets/module-illustrations/advanced/policy-gradients.svg",
-    "pre-training-fine-tuning": "/assets/module-illustrations/camp/pre-training-fine-tuning.svg",
-    "preference-optimization-rlhf-and-dpo": "/assets/module-illustrations/advanced/preference-optimization-rlhf-and-dpo.svg",
-    "principal-component-analysis": "/assets/module-illustrations/round2/principal-component-analysis.svg",
-    "probability-foundations": "/assets/module-illustrations/round1/probability-foundations.svg",
-    "programming-essentials": "/assets/module-illustrations/round1/programming-essentials.svg",
-    "python-basics": "/assets/module-illustrations/round1/python-basics.svg",
-    "pytorch-tensors-autograd": "/assets/module-illustrations/round1/pytorch-tensors-autograd.svg",
-    "rag-retrieval-embeddings": "/assets/module-illustrations/camp/rag-retrieval-embeddings.svg",
-    "reinforcement-learning": "/assets/module-illustrations/advanced/reinforcement-learning.svg",
-    "relative-position-rope-positional-methods": "/assets/module-illustrations/camp/relative-position-rope-positional-methods.svg",
-    "representation-learning-autoencoders-vaes-latent-spaces": "/assets/module-illustrations/camp/representation-learning-autoencoders-vaes-latent-spaces.svg",
-    "scikit-learn-api-ml-pipelines": "/assets/module-illustrations/round1/scikit-learn-api-ml-pipelines.svg",
-    "sciml-derivatives": "/assets/module-illustrations/camp/sciml-derivatives.svg",
-    "sciml-network-as-solution": "/assets/module-illustrations/camp/sciml-network-as-solution.svg",
-    "sciml-physics-loss": "/assets/module-illustrations/camp/sciml-physics-loss.svg",
-    "sciml-setup": "/assets/module-illustrations/camp/sciml-setup.svg",
-    "sciml-the-equation": "/assets/module-illustrations/camp/sciml-the-equation.svg",
-    "sciml-training-and-checking": "/assets/module-illustrations/camp/sciml-training-and-checking.svg",
-    "semantic-segmentation-unet-masks": "/assets/module-illustrations/round2/semantic-segmentation-unet-masks.svg",
-    "semi-supervised-learning": "/assets/module-illustrations/round2/semi-supervised-learning.svg",
-    "sequence-models-transfer-learning": "/assets/module-illustrations/camp/sequence-models-transfer-learning.svg",
-    "sparse-attention-sinks-and-eviction": "/assets/module-illustrations/advanced/sparse-attention-sinks-and-eviction.svg",
-    "state-space-models": "/assets/module-illustrations/advanced/state-space-models.svg",
-    "statistics-hypothesis-testing": "/assets/module-illustrations/round1/statistics-hypothesis-testing.svg",
-    "time-series": "/assets/module-illustrations/round2/time-series.svg",
-    "training-loop-in-pytorch": "/assets/module-illustrations/round1/training-loop-in-pytorch.svg",
-    "transformer-add-position": "/assets/module-illustrations/round2/transformer-add-position.svg",
-    "transformer-architectures-bert-mlm": "/assets/module-illustrations/round2/transformer-architectures-bert-mlm.svg",
-    "transformer-architectures-t5-encoder-decoder": "/assets/module-illustrations/round2/transformer-architectures-t5-encoder-decoder.svg",
-    "transformer-embed": "/assets/module-illustrations/round2/transformer-embed.svg",
-    "transformer-feed-forward": "/assets/module-illustrations/round2/transformer-feed-forward.svg",
-    "transformer-fundamentals": "/assets/module-illustrations/round2/transformer-fundamentals.svg",
-    "transformer-generate": "/assets/module-illustrations/round2/transformer-generate.svg",
-    "transformer-mask-and-softmax": "/assets/module-illustrations/round2/transformer-mask-and-softmax.svg",
-    "transformer-multi-head": "/assets/module-illustrations/round2/transformer-multi-head.svg",
-    "transformer-predict": "/assets/module-illustrations/round2/transformer-predict.svg",
-    "transformer-qkv": "/assets/module-illustrations/round2/transformer-qkv.svg",
-    "transformer-residual-and-layernorm": "/assets/module-illustrations/round2/transformer-residual-and-layernorm.svg",
-    "transformer-scores": "/assets/module-illustrations/round2/transformer-scores.svg",
-    "transformer-setup": "/assets/module-illustrations/round2/transformer-setup.svg",
-    "transformer-stack": "/assets/module-illustrations/round2/transformer-stack.svg",
-    "transformer-tokenize": "/assets/module-illustrations/round2/transformer-tokenize.svg",
-    "transformer-weighted-sum": "/assets/module-illustrations/round2/transformer-weighted-sum.svg",
-    "tree-based-models-ensembles": "/assets/module-illustrations/round1/tree-based-models-ensembles.svg",
-    "vae-encoder-decoder-generation": "/assets/module-illustrations/camp/vae-encoder-decoder-generation.svg",
-    "vision-adversarial-attacks": "/assets/module-illustrations/round2/vision-adversarial-attacks.svg",
-    "vision-classify": "/assets/module-illustrations/round2/vision-classify.svg",
-    "vision-convolution": "/assets/module-illustrations/round2/vision-convolution.svg",
-    "vision-deeper-networks": "/assets/module-illustrations/round2/vision-deeper-networks.svg",
-    "vision-pixels": "/assets/module-illustrations/round2/vision-pixels.svg",
-    "vision-relu-and-pooling": "/assets/module-illustrations/round2/vision-relu-and-pooling.svg",
-    "vision-setup": "/assets/module-illustrations/round2/vision-setup.svg",
-    "vision-transfer-learning": "/assets/module-illustrations/round2/vision-transfer-learning.svg",
-    "vision-transformers-vit-attention": "/assets/module-illustrations/camp/vision-transformers-vit-attention.svg",
-    "why-pytorch-not-tensorflow": "/assets/module-illustrations/round1/why-pytorch-not-tensorflow.svg",
-  };
-
-  const MODULE_ILLUSTRATION_STAGES = new Set(["round1", "round2", "camp", "advanced"]);
-
-  function renderModuleIllustration(moduleId, moduleSection, root) {
-    const source = MODULE_ILLUSTRATIONS[moduleId] ||
-      (MODULE_ILLUSTRATION_STAGES.has(moduleSection)
-        ? `/assets/module-illustrations/${moduleSection}/${moduleId}.svg`
-        : "");
-    if (!source) return "";
-    return `
-      <span class="topic-illustration" aria-hidden="true">
-        <img src="${escapeHtml(resolveAssetPath(source, root))}${ASSET_VERSION ? `?v=${escapeHtml(ASSET_VERSION)}` : ""}" alt="" loading="lazy" decoding="async" onerror="this.parentNode.remove()" />
-      </span>
     `;
   }
 
@@ -1034,7 +296,6 @@
             const module = moduleLookup.get(moduleId);
             const title = module ? module.title : moduleId;
             const summary = module ? module.summary : "";
-            const meta = module ? module.level : "";
             const href = `${root}module/?id=${encodeURIComponent(moduleId)}`;
             return `
               <li>
@@ -1042,11 +303,8 @@
                   <span class="topic-index">${String(topicIndex + 1).padStart(2, "0")}</span>
                   <span class="topic-copy">
                     <strong>${escapeHtml(title)}</strong>
-                    <small>${escapeHtml(meta)}</small>
-                    ${frequencyBadge(module)}
                     <em>${escapeHtml(summary)}</em>
                   </span>
-                  ${renderModuleIllustration(moduleId, module ? module.section : "", root)}
                 </a>
               </li>
             `;
@@ -1057,7 +315,6 @@
           <article class="chapter-card">
             <header class="chapter-card-head">
               <div class="chapter-card-title">
-                <span class="chapter-kicker">Chapter ${escapeHtml(String(chapterIndex + 1).padStart(2, "0"))}</span>
                 <h2>${escapeHtml(chapter.name)}</h2>
                 ${chapter.description && !/ modules in this stage of the guide\.$/.test(chapter.description) ? `<p>${escapeHtml(chapter.description)}</p>` : ""}
               </div>
@@ -1078,13 +335,11 @@
     const prerequisites = prerequisiteNames.length
       ? `<p class="module-prereq">Prereq: ${prerequisiteNames.map(escapeHtml).join(", ")}</p>`
       : `<p class="module-prereq">Prereq: Start here</p>`;
-    const status = (appState && appState.moduleStatus[module.id]) || "not-started";
 
     return `
       <article class="module-card" data-category="${escapeHtml(module.section)}" data-module-id="${escapeHtml(module.id)}">
         <div class="card-topline">
           <span class="card-kicker">${escapeHtml(sectionLabel)} - ${escapeHtml(module.level)}</span>
-          <span class="mini-status status-${escapeHtml(status)}">${escapeHtml(cardStatusLabel(status))}</span>
         </div>
         <h3>${escapeHtml(module.title)}</h3>
         <p>${escapeHtml(module.summary)}</p>
@@ -1093,152 +348,6 @@
           <button class="complete-button" type="button" data-open-module="${escapeHtml(module.id)}">Open Module</button>
         </div>
       </article>
-    `;
-  }
-
-  // Sentence case status for the module cards on the section pages.
-  function cardStatusLabel(status) {
-    const label = STATUS_LABELS[status] || STATUS_LABELS["not-started"];
-    return label.charAt(0) + label.slice(1).toLowerCase();
-  }
-
-  // One decorative sketch per stage, used as the prominent art on the home
-  // stage cards. Picked from a module that sits at the heart of that stage.
-  const STAGE_ILLUSTRATIONS = {
-    round1: "/assets/module-illustrations/round1/convolutional-neural-networks.svg",
-    round2: "/assets/module-illustrations/round2/transformer-fundamentals.svg",
-    camp: "/assets/module-illustrations/camp/diffusion-models.svg",
-    advanced: "/assets/module-illustrations/advanced/efficient-attention-long-context.svg",
-  };
-
-  const STAGE_INDEX = { round1: 1, round2: 2, camp: 3, advanced: 4 };
-
-  function stageStats(sectionId, ordering, moduleLookup, problems) {
-    const section = ordering.sectionOrdering[sectionId];
-    const moduleIds = section.chapters.flatMap((chapter) => chapter.items);
-    const moduleSet = new Set(moduleIds);
-    const problemCount = problems
-      ? problems.filter((problem) => {
-          const module = moduleLookup.get(problem.moduleId);
-          return module && moduleSet.has(module.id);
-        }).length
-      : 0;
-    return {
-      chapters: section.chapters.length,
-      modules: moduleIds.length,
-      problems: problemCount,
-    };
-  }
-
-  function renderStageCards(ordering, moduleLookup, problems, appState, root = "") {
-    return ordering.sections
-      .map((sectionId) => {
-        const section = ordering.sectionOrdering[sectionId];
-        const stats = stageStats(sectionId, ordering, moduleLookup, problems);
-        const complete = section.chapters
-          .flatMap((chapter) => chapter.items)
-          .filter((moduleId) => appState.moduleStatus[moduleId] === "complete").length;
-        const percent = stats.modules ? Math.round((complete / stats.modules) * 100) : 0;
-        const source = STAGE_ILLUSTRATIONS[sectionId] || "";
-        const art =
-          source && moduleLookup.size
-            ? `<span class="stage-card-art" aria-hidden="true"><img src="${escapeHtml(resolveAssetPath(source, root))}${ASSET_VERSION ? `?v=${escapeHtml(ASSET_VERSION)}` : ""}" alt="" loading="lazy" decoding="async" onerror="this.parentNode.remove()" /></span>`
-            : "";
-        return `
-          <a class="stage-card" data-stage="${escapeHtml(sectionId)}" href="${escapeHtml(root + section.route)}">
-            ${art}
-            <span class="stage-card-body">
-              <span class="stage-card-top">
-                <span class="stage-card-kicker">Stage ${escapeHtml(String(STAGE_INDEX[sectionId] || ""))}</span>
-                <span class="stage-card-progress">${escapeHtml(percent)}%</span>
-              </span>
-              <strong class="stage-card-title">${escapeHtml(section.label)}</strong>
-              <em class="stage-card-desc">${escapeHtml(section.description)}</em>
-              <span class="stage-card-facts">
-                <span class="stage-card-fact"><b>${escapeHtml(stats.modules)}</b> modules</span>
-                <span class="stage-card-fact"><b>${escapeHtml(stats.chapters)}</b> chapters</span>
-                <span class="stage-card-fact"><b>${escapeHtml(stats.problems)}</b> problems</span>
-              </span>
-              <span class="stage-card-cta">Browse Modules <span aria-hidden="true">→</span></span>
-            </span>
-          </a>
-        `;
-      })
-      .join("");
-  }
-
-  function renderGlanceTable(ordering, moduleLookup, problems, appState, root = "") {
-    const rows = ordering.sections
-      .map((sectionId) => {
-        const section = ordering.sectionOrdering[sectionId];
-        const stats = stageStats(sectionId, ordering, moduleLookup, problems);
-        const moduleIds = section.chapters.flatMap((chapter) => chapter.items);
-        const complete = moduleIds.filter(
-          (moduleId) => appState.moduleStatus[moduleId] === "complete",
-        ).length;
-        const percent = stats.modules ? Math.round((complete / stats.modules) * 100) : 0;
-        return `
-          <tr>
-            <th scope="row"><a href="${escapeHtml(root + section.route)}">${escapeHtml(section.label)}</a></th>
-            <td data-label="Chapters">${escapeHtml(stats.chapters)}</td>
-            <td data-label="Modules">${escapeHtml(stats.modules)}</td>
-            <td data-label="Practice problems">${escapeHtml(stats.problems)}</td>
-            <td data-label="Complete">${escapeHtml(complete)}</td>
-            <td data-label="Progress">
-              <span class="glance-bar" role="img" aria-label="${escapeHtml(percent)} percent complete"><i style="width: ${escapeHtml(percent)}%"></i></span>
-              <span class="glance-pct">${escapeHtml(percent)}%</span>
-            </td>
-          </tr>
-        `;
-      })
-      .join("");
-
-    const totals = ordering.sections.reduce(
-      (acc, sectionId) => {
-        const stats = stageStats(sectionId, ordering, moduleLookup, problems);
-        acc.chapters += stats.chapters;
-        acc.modules += stats.modules;
-        acc.problems += stats.problems;
-        return acc;
-      },
-      { chapters: 0, modules: 0, problems: 0 },
-    );
-    const allModules = ordering.sections.flatMap((sectionId) =>
-      ordering.sectionOrdering[sectionId].chapters.flatMap((chapter) => chapter.items),
-    );
-    const totalComplete = allModules.filter(
-      (moduleId) => appState.moduleStatus[moduleId] === "complete",
-    ).length;
-    const totalPercent = totals.modules ? Math.round((totalComplete / totals.modules) * 100) : 0;
-
-    return `
-      <table class="glance-table">
-        <caption>Every stage of the guide at a glance</caption>
-        <thead>
-          <tr>
-            <th scope="col">Stage</th>
-            <th scope="col">Chapters</th>
-            <th scope="col">Modules</th>
-            <th scope="col">Practice Problems</th>
-            <th scope="col">Complete</th>
-            <th scope="col">Progress</th>
-          </tr>
-        </thead>
-        <tbody>
-          ${rows}
-          <tr class="glance-total">
-            <th scope="row">All Stages</th>
-            <td data-label="Chapters">${escapeHtml(totals.chapters)}</td>
-            <td data-label="Modules">${escapeHtml(totals.modules)}</td>
-            <td data-label="Practice problems">${escapeHtml(totals.problems)}</td>
-            <td data-label="Complete">${escapeHtml(totalComplete)}</td>
-            <td data-label="Progress">
-              <span class="glance-bar" role="img" aria-label="${escapeHtml(totalPercent)} percent complete"><i style="width: ${escapeHtml(totalPercent)}%"></i></span>
-              <span class="glance-pct">${escapeHtml(totalPercent)}%</span>
-            </td>
-          </tr>
-        </tbody>
-      </table>
     `;
   }
 
@@ -1251,19 +360,15 @@
   function buildActivity(appState) {
     const activityLog = Array.isArray(appState.activityLog) ? appState.activityLog : [];
     const activityByDay = {};
-    const now = new Date();
     activityLog.forEach((entry) => {
-      if (!entry || entry.type !== "problem" || entry.status !== "complete") return;
-      if (typeof entry.id !== "string" || !entry.id.trim()) return;
-      if (typeof entry.at !== "string" && typeof entry.at !== "number") return;
+      if (entry.type !== "problem" || entry.status !== "complete" || !entry.at) return;
       const date = new Date(entry.at);
-      if (Number.isNaN(date.getTime()) || date > now) return;
+      if (Number.isNaN(date.getTime())) return;
       const key = dateKey(date);
-      if (!activityByDay[key]) activityByDay[key] = new Set();
-      activityByDay[key].add(entry.id);
+      activityByDay[key] = (activityByDay[key] || 0) + 1;
     });
 
-    const today = new Date(now);
+    const today = new Date();
     today.setHours(0, 0, 0, 0);
     const start = new Date(today);
     start.setDate(today.getDate() - 363);
@@ -1272,45 +377,35 @@
       date.setDate(start.getDate() + index);
       return date;
     });
-    const months = days
-      .map((date, index) => ({ date, index, column: Math.floor(index / 7) + 1 }))
-      .filter(({ date, index }) => index === 0 || date.getDate() === 1);
-    const monthLabels = months
-      .map(({ date, column }, index) => {
-        const span = (months[index + 1]?.column || 53) - column;
-        if (span < 2 || (index === 0 && span < 3)) return "";
-        return `<span style="grid-column: ${column} / span ${span}">${date.toLocaleString("en-US", { month: "short" })}</span>`;
-      })
-      .join("");
+    const monthLabels = days
+      .filter((date, index) => index === 0 || date.getDate() === 1)
+      .map((date) => date.toLocaleString("en-US", { month: "short" }))
+      .join("</span><span>");
     const squares = days
       .map((date) => {
         const key = dateKey(date);
-        const count = activityByDay[key]?.size || 0;
+        const count = activityByDay[key] || 0;
         const level = Math.min(count, 4);
-        const label = `${escapeHtml(key)}: ${escapeHtml(count)} problem${count === 1 ? "" : "s"} solved`;
-        return `<span class="activity-square level-${level}" title="${label}"><span class="sr-only">${label}</span></span>`;
+        return `<span class="activity-square level-${level}" title="${escapeHtml(key)}: ${escapeHtml(count)} problem${count === 1 ? "" : "s"} solved"></span>`;
       })
       .join("");
 
     let streak = 0;
     const cursor = new Date(today);
-    const completedToday = activityByDay[dateKey(today)]?.size || 0;
-    if (!completedToday) cursor.setDate(cursor.getDate() - 1);
     while (activityByDay[dateKey(cursor)]) {
       streak += 1;
       cursor.setDate(cursor.getDate() - 1);
     }
 
-    return { monthLabels, squares, streak, completedToday };
+    return { monthLabels, squares, streak };
   }
 
-  function kpiTile(label, value, total, percent, note = "") {
+  function kpiTile(label, value, total, percent) {
     return `
       <article class="dashboard-card kpi-tile">
         <span>${escapeHtml(label)}</span>
         <strong>${escapeHtml(value)}${total ? `<small>/ ${escapeHtml(total)}</small>` : ""}</strong>
         ${percent === null ? "" : `<div class="meter-track"><span class="meter-fill" style="width: ${escapeHtml(percent)}%"></span></div>`}
-        ${note ? `<p>${escapeHtml(note)}</p>` : ""}
       </article>
     `;
   }
@@ -1325,19 +420,17 @@
     return `
       <section class="dash-hero">
         <div>
-          <h1>Welcome back</h1>
-          ${continueModule ? `<p>Your last opened module is "${escapeHtml(continueModule.title)}".</p>` : ""}
+          <h1>${lastModule ? "Welcome back" : "Start here"}</h1>
+          <p>${lastModule ? `Your last opened module is "${escapeHtml(continueModule.title)}".` : `The guide begins with "${escapeHtml(continueModule.title)}".`}</p>
         </div>
-        ${continueModule ? `
-          <a class="dashboard-continue" href="${escapeHtml(`${context.root}module/?id=${encodeURIComponent(continueModule.id)}`)}" data-open-module="${escapeHtml(continueModule.id)}">
-            Continue learning
-          </a>
-        ` : ""}
+        <button class="dashboard-continue" type="button" data-open-module="${escapeHtml(continueModule.id)}">
+          ${lastModule ? "Continue learning" : "Start learning"}
+        </button>
       </section>
       <div class="kpi-grid">
         ${kpiTile("Modules completed", stats.modules.complete, stats.modules.total, modulePercent)}
         ${kpiTile("Problems completed", stats.problems.complete, stats.problems.total, problemPercent)}
-        ${kpiTile("Day streak", activity.streak, "", null, "")}
+        ${kpiTile("Day streak", activity.streak, "", null)}
       </div>
       <article class="dashboard-card activity-card">
         <div class="activity-head">
@@ -1352,9 +445,9 @@
             <span>More</span>
           </div>
         </div>
-        <div class="activity-scroll" tabindex="0" role="region" aria-label="Problems solved over the last 52 weeks, scroll to explore">
-          <div class="activity-months">${activity.monthLabels}</div>
-          <div class="activity-heatmap" role="group" aria-label="Problems solved by day over the last 52 weeks. ${activity.completedToday} solved today. Current streak: ${activity.streak} days.">${activity.squares}</div>
+        <div class="activity-scroll">
+          <div class="activity-months"><span>${activity.monthLabels}</span></div>
+          <div class="activity-heatmap" aria-label="Problems solved by day">${activity.squares}</div>
         </div>
       </article>
     `;
@@ -1501,6 +594,43 @@
     `;
   }
 
+  /**
+   * The example problem for a module, rendered as a banner in the reader body
+   * rather than as a card in the problem grid: an orange rule, the title with
+   * an open icon, source and difficulty beneath, and one italic line saying
+   * what it is. Modules without an Example-difficulty problem render nothing.
+   */
+  function renderExampleProblem(moduleId, problems, root) {
+    const problem = problems.find(
+      (entry) => entry.moduleId === moduleId && entry.difficulty === "Example",
+    );
+    if (!problem) return "";
+    const isInternalLink = Boolean(problem.url) && problem.url.startsWith("/");
+    const href = isInternalLink ? `${root || ""}${problem.url.slice(1)}` : problem.url || "#";
+    const external = Boolean(problem.url) && !isInternalLink;
+    return `
+      <a class="reader-example-card" href="${escapeHtml(href)}"${
+        external ? ' target="_blank" rel="noopener"' : ""
+      }>
+        <span class="reader-example-head">
+          <strong>
+            ${escapeHtml(problem.title)}
+            <svg class="reader-example-open" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M14 4h6v6" />
+              <path d="M20 4 11 13" />
+              <path d="M18 14v5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 19V8a1.5 1.5 0 0 1 1.5-1.5H10" />
+            </svg>
+          </strong>
+          <small>${escapeHtml(problem.source)} - ${escapeHtml(problem.difficulty)}</small>
+        </span>
+        <span class="reader-example-foot">
+          Example Problem - the ideas in this module, implemented and run, with
+          the output of every line.
+        </span>
+      </a>
+    `;
+  }
+
   function renderSectionLinks(links, root) {
     if (!Array.isArray(links) || !links.length) return "";
     const items = links
@@ -1518,80 +648,45 @@
 
   // Mirrors DIFFICULTY_ORDER in app.js. Anything unrecognised sorts last rather
   // than jumping to the front on an index of -1.
-  const DIFFICULTY_ORDER = ["easy", "medium", "hard", "very hard", "mixed"];
+  const DIFFICULTY_ORDER = ["Example", "Easy", "Medium", "Hard", "Very Hard", "Mixed"];
   function difficultyRank(difficulty) {
-    const index = DIFFICULTY_ORDER.indexOf(String(difficulty || "").toLowerCase());
+    const index = DIFFICULTY_ORDER.indexOf(difficulty);
     return index === -1 ? DIFFICULTY_ORDER.length : index;
   }
 
-  // Compact problem table shared by the lesson sections and a module's problem
-  // list. Title, type and difficulty in a box that scrolls sideways on a narrow
-  // screen instead of stretching the page.
-  // `withStatus` adds the status circle as a last column, for the module's
-  // own problem list.
-  function problemTable(rows, root, withStatus) {
-    return `
-      <div class="mptable-scroll">
-        <table class="mptable">
-          <caption class="sr-only">Problems</caption>
-          <thead>
-            <tr>
-              <th scope="col" class="mptable-th">Problem</th>
-              <th scope="col" class="mptable-th mptable-th-type">Type</th>
-              <th scope="col" class="mptable-th mptable-th-difficulty">Difficulty</th>
-              ${withStatus ? '<th scope="col" class="mptable-th mptable-th-status">Status</th>' : ""}
-            </tr>
-          </thead>
-          <tbody>${rows}</tbody>
-        </table>
-      </div>`;
-  }
-
-  // `options.appState` draws the status column, and `options.fromModule`
-  // makes the problem page step through this module's problems only.
-  function problemRow(problem, root, options = {}) {
-    const { href, external } = problemHref(problem, root, options.fromModule);
-    const difficultyClass = `difficulty-${escapeHtml(String(problem.difficulty).toLowerCase().replace(/\s+/g, "-"))}`;
-    const status = options.appState
-      ? `<td class="mptable-cell mptable-cell-status">${statusCircle(
-          problem.id,
-          problem.title,
-          (options.appState.problemStatus || {})[problem.id],
-        )}</td>`
-      : "";
-    return `
-      <tr class="mptable-row">
-        <td class="mptable-cell mptable-cell-title">
-          <a class="mptable-title" href="${escapeHtml(href)}"${external ? ' target="_blank" rel="noopener"' : ""}>
-            ${escapeHtml(problem.title)}
-          </a>
-        </td>
-        <td class="mptable-cell mptable-cell-type">${typePill(problem)}</td>
-        <td class="mptable-cell mptable-cell-difficulty">
-          <span class="problem-chip ${difficultyClass}">${escapeHtml(problem.difficulty)}</span>
-        </td>
-        ${status}
-      </tr>`;
-  }
-
-  function renderSimilarProblems(problemIds, problemLookup, root, appState) {
+  function renderSimilarProblems(problemIds, problemLookup, root) {
     if (!Array.isArray(problemIds) || !problemIds.length) return "";
-    const rows = problemIds
+    const cards = problemIds
       .map((problemId) => problemLookup.get(problemId))
       .filter(Boolean)
       // Easiest first. Array.prototype.sort is stable, so problems sharing a
       // difficulty keep the order the lesson author listed them in.
       .sort((a, b) => difficultyRank(a.difficulty) - difficultyRank(b.difficulty))
-      .map((problem) => problemRow(problem, root, { appState, fromModule: true }))
+      .map((problem) => {
+        const isInternalLink = Boolean(problem.url) && problem.url.startsWith("/");
+        const href = isInternalLink ? `${root || ""}${problem.url.slice(1)}` : problem.url || "#";
+        const difficultyClass = `difficulty-${escapeHtml(String(problem.difficulty).toLowerCase().replace(/\s+/g, "-"))}`;
+        return `
+          <a class="reader-focus-card reader-similar-card" href="${escapeHtml(href)}">
+            <span class="reader-focus-copy">
+              <small>${escapeHtml(problem.source)} · opens in the code editor</small>
+              <strong>${escapeHtml(problem.title)}</strong>
+            </span>
+            <span class="problem-chip ${difficultyClass}">${escapeHtml(problem.difficulty)}</span>
+          </a>
+        `;
+      })
       .join("");
-    return problemTable(rows, root, Boolean(appState));
+    return `<div class="reader-similar-stack">${cards}</div>`;
   }
 
-  // The module's slice of the problemset as a compact table, with the same
-  // status circle as the problem bank.
-  function renderModuleProblems(moduleId, problems, root, appState) {
+  // The module's slice of the problemset, as the stacked cards the reader used
+  // for problem lists before the usaco.guide reformat. There is deliberately no
+  // status control -- tracking lives on the dashboard, not here.
+  function renderModuleProblems(moduleId, problems, root) {
     const mine = problems
-      .filter((problem) => problem.moduleId === moduleId)
+      // The Example problem has its own banner higher up the page.
+      .filter((problem) => problem.moduleId === moduleId && problem.difficulty !== "Example")
       .sort((a, b) => {
         const setA = a.tags.includes("Problem Set") ? 0 : 1;
         const setB = b.tags.includes("Problem Set") ? 0 : 1;
@@ -1605,25 +700,164 @@
         </p>
       `;
     }
-    return problemTable(
-      mine.map((problem) => problemRow(problem, root, { appState, fromModule: true })).join(""),
-      root,
-      Boolean(appState),
-    );
+    const cards = mine
+      .map((problem) => {
+        const isInternalLink = Boolean(problem.url) && problem.url.startsWith("/");
+        const href = isInternalLink ? `${root || ""}${problem.url.slice(1)}` : problem.url || "#";
+        const external = Boolean(problem.url) && !isInternalLink;
+        const difficultyClass = `difficulty-${escapeHtml(String(problem.difficulty).toLowerCase().replace(/\s+/g, "-"))}`;
+        const type = problem.tags.includes("Theory") ? "Theory" : "Coding";
+        return `
+          <a class="reader-focus-card reader-similar-card" href="${escapeHtml(href)}"${external ? ' target="_blank" rel="noopener"' : ""}>
+            <span class="reader-focus-copy">
+              <small>${escapeHtml(type)}</small>
+              <strong>${escapeHtml(problem.title)}</strong>
+            </span>
+            <span class="problem-chip ${difficultyClass}">${escapeHtml(problem.difficulty)}</span>
+          </a>
+        `;
+      })
+      .join("");
+    return `<div class="reader-similar-stack">${cards}</div>`;
   }
 
-  function renderLessonSection(section, problemLookup, root, appState) {
+  // The resources table at the top of a module, built the way usaco.guide
+  // builds its own: a status square, the source, the title, a short note, and
+  // a menu with a permalink.
+  const RESOURCE_STATUS_ORDER = ["not-started", "reading", "practicing", "complete", "skipped", "reviewing", "ignored"];
+  const RESOURCE_STATUS_LABELS = {
+    "not-started": "Not Started",
+    reading: "Reading",
+    practicing: "Practicing",
+    complete: "Complete",
+    skipped: "Skipped",
+    reviewing: "Reviewing",
+    ignored: "Ignored",
+  };
+  // Heroicons (20px, solid), the set usaco.guide draws these with.
+  const RESOURCE_STATUS_ICONS = {
+    "not-started": "",
+    reading:
+      '<path d="M9 4.804A7.968 7.968 0 005.5 4c-1.255 0-2.443.29-3.5.804v10A7.969 7.969 0 015.5 14c1.669 0 3.218.51 4.5 1.385A7.962 7.962 0 0114.5 14c1.255 0 2.443.29 3.5.804v-10A7.968 7.968 0 0014.5 4c-1.255 0-2.443.29-3.5.804V12a1 1 0 11-2 0V4.804z"/>',
+    practicing:
+      '<path d="M12.316 3.051a1 1 0 01.633 1.265l-4 12a1 1 0 11-1.898-.632l4-12a1 1 0 011.265-.633zM5.707 6.293a1 1 0 010 1.414L3.414 10l2.293 2.293a1 1 0 11-1.414 1.414l-3-3a1 1 0 010-1.414l3-3a1 1 0 011.414 0zm8.586 0a1 1 0 011.414 0l3 3a1 1 0 010 1.414l-3 3a1 1 0 11-1.414-1.414L16.586 10l-2.293-2.293a1 1 0 010-1.414z"/>',
+    complete:
+      '<path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/>',
+    skipped:
+      '<path fill-rule="evenodd" d="M10.293 15.707a1 1 0 010-1.414L14.586 10l-4.293-4.293a1 1 0 111.414-1.414l5 5a1 1 0 010 1.414l-5 5a1 1 0 01-1.414 0z" clip-rule="evenodd"/><path fill-rule="evenodd" d="M4.293 15.707a1 1 0 010-1.414L8.586 10 4.293 5.707a1 1 0 011.414-1.414l5 5a1 1 0 010 1.414l-5 5a1 1 0 01-1.414 0z" clip-rule="evenodd"/>',
+    reviewing:
+      '<path fill-rule="evenodd" d="M15.707 15.707a1 1 0 01-1.414 0l-5-5a1 1 0 010-1.414l5-5a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 010 1.414zm-6 0a1 1 0 01-1.414 0l-5-5a1 1 0 010-1.414l5-5a1 1 0 011.414 1.414L5.414 10l4.293 4.293a1 1 0 010 1.414z" clip-rule="evenodd"/>',
+    ignored:
+      '<path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"/>',
+  };
+  // Full names behind the short source labels, shown on hover.
+  const RESOURCE_SOURCE_NAMES = {
+    ISL: "An Introduction to Statistical Learning (James, Witten, Hastie and Tibshirani)",
+    ESL: "The Elements of Statistical Learning (Hastie, Tibshirani and Friedman)",
+    D2L: "Dive into Deep Learning (Zhang, Lipton, Li and Smola)",
+    DLBook: "Deep Learning (Goodfellow, Bengio and Courville)",
+    BV: "Convex Optimization (Boyd and Vandenberghe)",
+    UML: "Understanding Machine Learning (Shalev-Shwartz and Ben-David)",
+    FML: "Foundations of Machine Learning (Mohri, Rostamizadeh and Talwalkar)",
+    CS229: "Stanford CS229: Machine Learning",
+    CS231n: "Stanford CS231n: Deep Learning for Computer Vision",
+    CS224N: "Stanford CS224N: Natural Language Processing with Deep Learning",
+    CS221: "Stanford CS221: Artificial Intelligence",
+    "MIT OCW": "MIT OpenCourseWare",
+    "Lil'Log": "Lilian Weng's blog",
+    colah: "Christopher Olah's blog",
+    JCP: "Journal of Computational Physics",
+    JMLR: "Journal of Machine Learning Research",
+    SODA: "ACM-SIAM Symposium on Discrete Algorithms",
+  };
+
+  function resourceStatusIcon(status, className) {
+    return `<svg class="${className}" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">${RESOURCE_STATUS_ICONS[status] || ""}</svg>`;
+  }
+
+  function renderModuleResources(resources, appState, root) {
+    const list = (resources || []).filter((resource) => resource && resource.url);
+    if (!list.length) return "";
+    const statuses = (appState && appState.resourceStatus) || {};
+    const rows = list
+      .map((resource) => {
+        const key = resource.key || resource.url;
+        const status = RESOURCE_STATUS_LABELS[statuses[key]] ? statuses[key] : "not-started";
+        const internal = resource.url.startsWith("/");
+        const href = internal ? `${root || ""}${resource.url.slice(1)}` : resource.url;
+        const fullName = RESOURCE_SOURCE_NAMES[resource.source];
+        const source = fullName
+          ? `<span class="ures-abbr" tabindex="0" data-tip="${escapeHtml(fullName)}">${escapeHtml(resource.source)}</span>`
+          : escapeHtml(resource.source || "");
+        const star = resource.starred
+          ? '<svg class="ures-star" fill="currentColor" viewBox="0 0 20 20" role="img" aria-label="Recommended"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>'
+          : "";
+        return `
+          <tr id="resource-${escapeHtml(encodeURIComponent(key))}">
+            <td class="ures-status">
+              <div class="ures-check-wrap">
+                <button class="ures-check is-${status}" type="button" aria-haspopup="listbox" aria-expanded="false"
+                  data-resource-status="${escapeHtml(key)}" data-current="${status}"
+                  aria-label="${escapeHtml(`${resource.title}: ${RESOURCE_STATUS_LABELS[status]}`)}"></button>
+              </div>
+            </td>
+            <td class="ures-source">${source}</td>
+            <td class="ures-title">
+              <div class="ures-title-row">${star}<a class="${star ? "is-starred" : ""}" href="${escapeHtml(href)}"${internal ? "" : ' target="_blank" rel="nofollow noopener noreferrer"'}>${escapeHtml(resource.title)}</a></div>
+            </td>
+            <td class="ures-note">${resource.note ? `<p>${escapeHtml(resource.note)}</p>` : ""}</td>
+            <td class="ures-more">
+              <button class="ures-more-button" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="More options"
+                data-resource-menu="${escapeHtml(encodeURIComponent(key))}">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 6a2 2 0 110-4 2 2 0 010 4zM10 12a2 2 0 110-4 2 2 0 010 4zM10 18a2 2 0 110-4 2 2 0 010 4z"/></svg>
+              </button>
+            </td>
+          </tr>`;
+      })
+      .join("");
+    return `
+      <div class="ures" id="lesson-resources">
+        <div class="ures-scroll">
+          <div class="ures-box">
+            <table class="ures-table">
+              <thead><tr><th colspan="5">Resources</th></tr></thead>
+              <tbody>${rows}</tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  // The status list usaco.guide opens under a resource's square. One copy is
+  // moved to whichever square is open.
+  function renderResourceStatusMenu() {
+    const options = RESOURCE_STATUS_ORDER.map(
+      (status) => `
+        <li role="option" aria-selected="false" data-resource-status-option="${status}">
+          <span class="ures-option-label">${RESOURCE_STATUS_LABELS[status]}</span>
+          <span class="ures-option-icon is-${status}">${resourceStatusIcon(status, "")}</span>
+        </li>`,
+    ).join("");
+    return `<div class="ures-pop ures-status-pop" hidden><ul role="listbox" tabindex="-1" aria-label="Resource status">${options}</ul><span class="ures-pop-arrow" aria-hidden="true"></span></div>`;
+  }
+
+  function renderResourceMoreMenu() {
+    return `<div class="ures-pop ures-more-pop" hidden role="menu"><button type="button" role="menuitem" data-resource-permalink>Copy Permalink</button><span class="ures-pop-arrow" aria-hidden="true"></span></div>`;
+  }
+
+  function renderLessonSection(section, problemLookup, root) {
     const anchor = `lesson-${escapeHtml(section.id)}`;
     const headingPrefix = `lesson-${slugify(section.id)}`;
     // The lead-in carries no title: its prose runs straight under the module
     // heading rather than under a heading of its own.
     const label = section.title
-      ? `<h2 class="reader-section-label">${escapeHtml(section.title)}<a class="reader-anchor" href="#${anchor}" aria-label="Link to ${escapeHtml(section.title)}">#</a></h2>`
+      ? `<h2 class="reader-section-label">${inline(section.title, root)}<a class="reader-anchor" href="#${anchor}" aria-label="Link to ${escapeHtml(section.title.replace(/[$\\]/g, ""))}">#</a></h2>`
       : "";
     return `
       <section class="reader-section reader-notebook-cell" id="${anchor}">
         ${label}
-        ${renderBlocks(section.blocks, root, { headingPrefix, problemLookup, appState })}
+        ${renderBlocks(section.blocks, root, { headingPrefix })}
         ${renderSectionBody(section.body)}
         ${renderSectionList(section.keyIdeas, "reader-key-list", false, "Key ideas")}
         ${renderSectionList(section.steps, "reader-steps", true, "Steps")}
@@ -1632,7 +866,7 @@
         ${renderMathBlock(section.math)}
         ${renderCodeBlock(section.code)}
         ${renderFocusProblem(section.focusProblem, problemLookup)}
-        ${renderSimilarProblems(section.problems, problemLookup, root, appState)}
+        ${renderSimilarProblems(section.problems, problemLookup, root)}
       </section>
     `;
   }
@@ -1654,20 +888,18 @@
     // Prerequisites are hoisted out of the section flow into a box directly
     // under the title, so the reader sees what it needs before the prose
     // starts rather than as body section two.
-    const bodySections = lesson.sections.filter((entry) => entry.id !== "prerequisites" && entry.id !== "resources");
-    // Resources move from the end of the lesson to a card at the top, as on
-    // usaco.guide, so a reader sees what to read alongside before starting.
-    const resourceSection = lesson.sections.find((entry) => entry.id === "resources");
-    const resourceList = resourceSection
-      ? resourceSection.blocks.flatMap((block) => (block && Array.isArray(block.resources) ? block.resources : []))
-      : [];
-    const resourcesCard = renderModuleResources(resourceList, context.appState, context.root);
+    const bodySections = lesson.sections.filter((entry) => entry.id !== "prerequisites");
+    // The example banner sits straight after the lead-in, so a reader meets the
+    // worked run-through before the reference sections rather than at the foot
+    // of the page.
+    const exampleCard = renderExampleProblem(module.id, context.problems, context.root);
     const sections = `${bodySections
-      .map((section) => renderLessonSection(section, problemLookup, context.root, context.appState))
+      .map((section, index) =>
+        renderLessonSection(section, problemLookup, context.root) + (index === 0 ? exampleCard : ""))
       .join("")}
       <section class="reader-section reader-notebook-cell reader-problems-section" id="lesson-problems">
         <h2>Problems<a class="reader-anchor" href="#lesson-problems" aria-label="Link to Problems">#</a></h2>
-        ${renderModuleProblems(module.id, context.problems, context.root, context.appState)}
+        ${renderModuleProblems(module.id, context.problems, context.root)}
       </section>`;
     // Built from the resolved prerequisite ids rather than the Markdown blocks,
     // so the box is always a row of titled links to real modules.
@@ -1694,7 +926,7 @@
           moduleProblems.length
             ? `<span class="reader-progress">
                 <span class="reader-progress-track"><span class="reader-progress-fill" style="width: ${solvedPct}%"></span></span>
-                <span class="reader-progress-count${solvedCount === moduleProblems.length ? " is-done" : solvedCount ? " is-started" : ""}" title="Problems solved in this module"><b>${escapeHtml(solvedCount)}</b>/${escapeHtml(moduleProblems.length)} <span>solved</span></span>
+                <span class="reader-progress-count">${escapeHtml(solvedCount)}/${escapeHtml(moduleProblems.length)}</span>
               </span>`
             : ""
         }
@@ -1802,10 +1034,7 @@
                 <small>← Previous</small>
                 <strong>${escapeHtml(context.prev.title)}</strong>
               </a>`
-            : `<span class="reader-pagenav-card is-disabled" aria-disabled="true">
-                <small>← Previous</small>
-                <strong>Start of ${escapeHtml(section.label)}</strong>
-              </span>`
+            : `<span></span>`
         }
         ${
           context.next
@@ -1813,10 +1042,7 @@
                 <small>Next →</small>
                 <strong>${escapeHtml(context.next.title)}</strong>
               </a>`
-            : `<span class="reader-pagenav-card next is-disabled" aria-disabled="true">
-                <small>Next →</small>
-                <strong>End of ${escapeHtml(section.label)}</strong>
-              </span>`
+            : `<span></span>`
         }
       </nav>
     `;
@@ -1826,7 +1052,7 @@
         <div class="reader-nav-top">
           <a class="reader-logo" href="${escapeHtml(`${context.root || "../"}dashboard/`)}">
             ${logoMark}
-            <span class="reader-logo-text"><strong>AIO Initiative</strong><small>USAAIO Guide</small></span>
+            <strong>USAAIO Guide</strong>
           </a>
           <button class="reader-nav-toggle" type="button" data-reader-nav aria-label="Collapse sidebar" title="Collapse sidebar">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -1844,13 +1070,9 @@
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
             Problems
           </a>
-          <a href="${escapeHtml(`${context.root || ""}glossary/`)}">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5v-15ZM5 19.5A1.5 1.5 0 0 0 6.5 21H19v-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            Glossary
-          </a>
           <a href="${escapeHtml(`${context.root || ""}contact/`)}">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            Contact us
+            Contact Us
           </a>
         </div>
       </aside>
@@ -1864,25 +1086,21 @@
           <div class="reader-head-main">
             <h1>${escapeHtml(module.title)}</h1>
           </div>
+          ${moduleStatusControl}
         </header>
-        <div class="reader-meta-row">
-          <p class="reader-meta">
-            <span>${escapeHtml(section.label)} · module ${escapeHtml(moduleIndex + 1)} of ${escapeHtml(stageModules.length)}</span>
-            ${frequencyBadge(module)}
-          </p>
-          <div class="reader-head-actions">
-            <button class="definition-bank-button" type="button" data-definition-bank aria-haspopup="dialog">Definition Bank</button>
-            ${moduleStatusControl}
-          </div>
-        </div>
+        <p class="reader-meta">
+          <span>${escapeHtml(section.label)} · module ${escapeHtml(moduleIndex + 1)} of ${escapeHtml(stageModules.length)}</span>
+        </p>
         <p class="reader-lede">${escapeHtml(module.summary)}</p>
+        <button class="definition-bank-button" type="button" data-definition-bank aria-haspopup="dialog">Definition bank</button>
         ${prerequisites}
-        ${resourcesCard}
+        ${renderModuleResources(lesson.resources, context.appState, context.root)}
         ${sections}
         ${pageNav}
         <aside class="reader-help">
-          <p><strong>Found an error?</strong> Send a correction or suggestion for this module.</p>
-          <a class="reader-help-link" href="${escapeHtml(`${context.root || ""}contact/`)}">Report It</a>
+          <strong>Found an error?</strong>
+          <p>Send a correction or suggestion.</p>
+          <a href="${escapeHtml(`${context.root || ""}contact/`)}">Contact →</a>
         </aside>
       </article>
     `;
@@ -2007,69 +1225,8 @@
     `;
   }
 
-  // The three problem UIs. Coding problems open in the code editor, a theory
-  // problem that is a single multiple-choice question is MCQ, and every other
-  // theory problem is a Text answer. The index table and the module lists all
-  // show the same label for a problem.
-  function problemType(problem) {
-    if (problem.url && problem.url.startsWith("/editor/")) return "Code";
-    return problem.tags.includes("Multiple choice") ? "MCQ" : "Text";
-  }
-
-  const TYPE_CLASS = { Code: "ptype-code", MCQ: "ptype-mcq", Text: "ptype-text" };
-
-  // One small mark per type, so the tag reads at a glance and never looks
-  // like a difficulty chip: angle brackets, a ticked list, lines of writing.
-  const TYPE_ICON = {
-    Code: '<path d="m6 5-3.5 3L6 11M10 5l3.5 3L10 11" />',
-    MCQ: '<circle cx="3.6" cy="4.5" r="1.6" /><path d="M8 4.5h5.5M8 11.5h5.5" /><path d="m2.2 11.6 1.1 1.1 2-2.4" />',
-    Text: '<path d="M2.5 4h11M2.5 8h11M2.5 12h6.5" />',
-  };
-
-  function typePill(problem) {
-    const type = problemType(problem);
-    return `<span class="ptype ${TYPE_CLASS[type]}"><svg class="ptype-icon" viewBox="0 0 16 16" aria-hidden="true">${TYPE_ICON[type]}</svg>${escapeHtml(type)}</span>`;
-  }
-
-  // The sortable columns of the problems index table.
-  const PTABLE_COLUMNS = [
-    { key: "title", label: "Title" },
-    { key: "type", label: "Type" },
-    { key: "difficulty", label: "Difficulty" },
-    { key: "module", label: "Module" },
-    { key: "section", label: "Section" },
-    { key: "status", label: "Status" },
-  ];
-
-  function ptableHead(sort) {
-    return PTABLE_COLUMNS.map((column) => {
-      const active = Boolean(sort) && sort.key === column.key;
-      const direction = active && sort.dir === "desc" ? "descending" : "ascending";
-      return `
-        <th scope="col" class="ptable-th ptable-th-${column.key}" aria-sort="${active ? direction : "none"}">
-          <button class="ptable-sort" type="button" data-sort="${column.key}" title="Sort by ${column.label.toLowerCase()}">
-            <span class="ptable-sort-label">${column.label}</span>
-            <svg class="ptable-sort-arrow" viewBox="0 0 12 16" aria-hidden="true">
-              <path class="ptable-sort-up" d="M2.5 6.2 6 2.7l3.5 3.5" />
-              <path class="ptable-sort-down" d="M2.5 9.8 6 13.3l3.5-3.5" />
-            </svg>
-          </button>
-        </th>`;
-    }).join("");
-  }
-
-  function statusPill(problem, status) {
-    return statusCircle(problem.id, problem.title, status);
-  }
-
-  function renderProblemCards(problems, moduleLookup, appState, root = "", sectionOrdering = {}, sort = {}) {
-    const head = `
-      <thead>
-        <tr>
-          ${ptableHead(sort)}
-        </tr>
-      </thead>`;
-    const rows = problems
+  function renderProblemCards(problems, moduleLookup, appState, root = "") {
+    return problems
       .map((problem) => {
         const module = moduleLookup.get(problem.moduleId);
         const status = appState.problemStatus[problem.id] || "not-started";
@@ -2079,74 +1236,66 @@
         const isInternalLink = Boolean(problem.url) && problem.url.startsWith("/");
         const href = isInternalLink ? `${root}${problem.url.slice(1)}` : problem.url;
         const difficultyClass = `difficulty-${escapeHtml(String(problem.difficulty).toLowerCase().replace(/\s+/g, "-"))}`;
-        const sectionLabel =
-          module && sectionOrdering[module.section] ? sectionOrdering[module.section].label : "";
-        // A problem with no URL of its own shows its answer inline instead.
-        const titleCell = problem.url
+        // The whole card is the click target: an overlay anchor covers it, and the
+        // status/star buttons and module links sit above it so they still work.
+        const cardOverlay = problem.url
           ? `<a
-               class="ptable-title-link"
-               href="${escapeHtml(href)}"${isInternalLink ? "" : ' target="_blank" rel="noreferrer"'}
-             >${escapeHtml(problem.title)}</a>`
+              class="pcard-link"
+              href="${escapeHtml(href)}"${isInternalLink ? "" : ' target="_blank" rel="noreferrer"'}
+              aria-label="${escapeHtml(problem.title)}"
+            ></a>`
           : `<button
-               class="ptable-title-link"
-               type="button"
-               data-reveal-problem="${escapeHtml(problem.id)}"
-               aria-label="Show answer for ${escapeHtml(problem.title)}"
-             >${escapeHtml(problem.title)}</button>`;
-        const moduleCell = module
-          ? `<a class="ptable-module-link" href="${root}module/?id=${escapeHtml(problem.moduleId)}">${escapeHtml(module.title)}</a>`
-          : `<span class="ptable-module-id">${escapeHtml(problem.moduleId)}</span>`;
+              class="pcard-link"
+              type="button"
+              data-reveal-problem="${escapeHtml(problem.id)}"
+              aria-label="Show answer for ${escapeHtml(problem.title)}"
+            ></button>`;
+        const appearsIn = module
+          ? `<li><a href="${root}module/?id=${escapeHtml(problem.moduleId)}">${escapeHtml(module.title)}</a></li>`
+          : `<li><span>${escapeHtml(problem.moduleId)}</span></li>`;
+        // Every problem carries exactly one of these two type tags.
+        const type = problem.tags.includes("Theory") ? "Theory" : "Coding";
         return `
-          <tr class="ptable-row" data-problem-row="${escapeHtml(problem.id)}">
-            <td class="ptable-cell ptable-cell-title">${titleCell}</td>
-            <td class="ptable-cell ptable-cell-type">${typePill(problem)}</td>
-            <td class="ptable-cell ptable-cell-difficulty">
+          <article class="pcard" data-problem-row="${escapeHtml(problem.id)}">
+            ${cardOverlay}
+            <div class="pcard-top">
+              <button
+                class="pcard-status"
+                type="button"
+                data-cycle-problem-status="${escapeHtml(problem.id)}"
+                data-status="${escapeHtml(status)}"
+                title="${status === "complete" ? "Completed — click to clear" : "Click to mark completed"}"
+                aria-pressed="${status === "complete" ? "true" : "false"}"
+                aria-label="Mark ${escapeHtml(problem.title)} completed"
+              ></button>
+            </div>
+            <h3 class="pcard-title">${escapeHtml(problem.title)}</h3>
+            <div class="pcard-appears">
+              <span>Appears In:</span>
+              <ul>${appearsIn}</ul>
+            </div>
+            <div class="pcard-foot">
               <span class="problem-chip ${difficultyClass}">${escapeHtml(problem.difficulty)}</span>
-            </td>
-            <td class="ptable-cell ptable-cell-module">${moduleCell}</td>
-            <td class="ptable-cell ptable-cell-section">${escapeHtml(sectionLabel)}</td>
-            <td class="ptable-cell ptable-cell-status">${statusPill(problem, status)}</td>
-          </tr>
-          ${
-            problem.url
-              ? ""
-              : `<tr class="ptable-answer-row" id="answer-${escapeHtml(problem.id)}" hidden>
-                  <td class="ptable-answer-cell" colspan="6">${escapeHtml(problem.answer)}</td>
-                </tr>`
-          }`;
+              <span class="problem-chip pcard-type type-${escapeHtml(type.toLowerCase())}">${escapeHtml(type)}</span>
+            </div>
+            <div class="problem-answer" id="answer-${escapeHtml(problem.id)}" hidden>${escapeHtml(problem.answer)}</div>
+          </article>
+        `;
       })
       .join("");
-    return `
-      <table class="ptable">
-        <caption class="sr-only">Practice problems</caption>
-        ${head}
-        <tbody>${rows}</tbody>
-      </table>`;
   }
 
-  function renderSearchResults(results) {
-    // Sentence case on the pill, so a result's type reads as a label not a tag.
-    const typeLabels = {
-      module: "Module",
-      lesson: "Lesson",
-      problem: "Problem",
-      resource: "Resource",
-    };
+  function renderSearchResults(results, root) {
     return results
       .map(
         (result) => `
           <article class="search-result-card" data-search-type="${escapeHtml(result.type)}">
-            <div class="search-result-copy">
-              <div class="search-result-meta">
-                <span class="card-pill">${escapeHtml(typeLabels[result.type] || result.type)}</span>
-                <span class="search-result-source">${escapeHtml(result.meta)}</span>
-              </div>
-              <h3>${escapeHtml(result.title)}</h3>
-              <p>${escapeHtml(result.body)}</p>
+            <div>
+              <span class="card-kicker">${escapeHtml(result.type)} - ${escapeHtml(result.meta)}</span>
+              <h3>${inline(result.title, root)}</h3>
+              <p>${inline(result.body, root)}</p>
             </div>
-            <a class="button-lite search-result-open" href="${escapeHtml(result.href)}" ${
-              result.external ? 'target="_blank" rel="noreferrer"' : ""
-            }>
+            <a class="button-lite" href="${escapeHtml(result.href)}" ${result.external ? 'target="_blank" rel="noreferrer"' : ""}>
               Open
             </a>
           </article>
@@ -2163,35 +1312,25 @@
             <small>${escapeHtml(resource.type)}</small>
             <h3>${escapeHtml(resource.title)}</h3>
             <p>${escapeHtml(resource.summary)}</p>
-            <a class="resource-open" href="${escapeHtml(resource.href)}" target="_blank" rel="noreferrer">Open Resource</a>
+            <a href="${escapeHtml(resource.href)}" target="_blank" rel="noreferrer">Open resource</a>
           </article>
         `,
       )
       .join("");
   }
 
-  // The season is a list of dated facts, so it reads best as a table. Each
-  // cell carries a data-label so the narrow layout can stack a row into a card.
   function renderSeason(phases) {
-    const rows = phases
+    return phases
       .map(
-        (phase, index) => `
-          <tr>
-            <td data-label="When"><span class="season-date">${escapeHtml(phase.date)}</span></td>
-            <th scope="row" data-label="Phase"><span class="season-step">${index + 1}</span>${escapeHtml(phase.title)}</th>
-            <td data-label="What happens">${escapeHtml(phase.body)}</td>
-          </tr>
+        (phase) => `
+          <article>
+            <span>${escapeHtml(phase.date)}</span>
+            <h3>${escapeHtml(phase.title)}</h3>
+            <p>${escapeHtml(phase.body)}</p>
+          </article>
         `,
       )
       .join("");
-    return `
-      <table class="season-table">
-        <thead>
-          <tr><th scope="col">When</th><th scope="col">Phase</th><th scope="col">What Happens</th></tr>
-        </thead>
-        <tbody>${rows}</tbody>
-      </table>
-    `;
   }
 
   function renderChecklist(items) {
@@ -2210,39 +1349,22 @@
   window.AIO_RENDERERS = {
     STATUS_LABELS,
     escapeHtml,
-    inlineMarkup,
     inline,
     renderBlocks,
-    renderChoiceQuestion,
-    choiceText,
-    statusCircle,
-    statusMenu,
-    resourceStatusMenu,
-    resourceStatusButton,
-    RESOURCE_STATUS_LABELS,
-    frequencyBadge,
-    PROBLEM_STATUS_ORDER,
-    PROBLEM_STATUS_LABELS,
-    statusTitle,
-    problemStatusPressed: (status) => PROBLEM_STATUS_PRESSED[problemStatusValue(status)],
-    problemHref,
-    renderProblemStepper,
     renderFilterChips,
     renderSearchFilters,
     renderSectionProgress,
     renderSectionTimeline,
     renderModuleCard,
-    renderStageCards,
-    renderGlanceTable,
     renderDashboard,
     renderModuleReader,
+    renderResourceStatusMenu,
+    renderResourceMoreMenu,
+    RESOURCE_STATUS_LABELS,
     renderPlannerLibrary,
     renderPlannerBoard,
     renderPager,
     renderProblemCards,
-    problemType,
-    typePill,
-    difficultyClass,
     renderSearchResults,
     renderResources,
     renderSeason,

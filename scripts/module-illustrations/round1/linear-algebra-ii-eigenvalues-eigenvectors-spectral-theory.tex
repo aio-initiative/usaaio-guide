@@ -1,0 +1,21 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{xcolor}
+\usetikzlibrary{arrows.meta,calc,positioning,shapes.geometric}
+\definecolor{ink}{HTML}{2E2E2E}
+\definecolor{clay}{HTML}{B84E30}
+\definecolor{teal}{HTML}{257A78}
+\definecolor{gold}{HTML}{D97706}
+\definecolor{paper}{HTML}{F7F2EA}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,line cap=round,line join=round]
+  \fill[paper,rounded corners=5pt] (0,0) rectangle (5,3.25);
+
+  % A tuning fork and ellipse suggest preferred directions
+  \draw[ink,line width=1pt] (1.2,1.02) -- (1.2,2.58); \draw[ink,line width=1pt] (1.2,2.58) -- (1.72,2.58) -- (1.72,1.78);
+  \draw[ink,line width=1pt] (1.72,2.58) -- (2.24,2.58) -- (2.24,1.02);
+  \draw[ink,line width=1pt] (1.2,1.02) -- (2.24,1.02); \draw[clay,line width=1pt] (1.72,1.78) -- (1.72,1.02);
+  \draw[teal!75!ink,fill=teal!12,line width=.85pt] (3.62,1.63) ellipse (1.02 and .52);
+\draw[clay,line width=1.1pt] (2.65,1.63) -- (4.55,1.63);
+  \draw[gold,line width=.85pt] (3.62,.78) -- (4.45,2.48); \fill[gold] (3.62,1.63) circle (.1);
+\end{tikzpicture}
+\end{document}

@@ -10,42 +10,35 @@
   --brand-strong: #a8442a;
   --brand-soft: #eee8dc;
   --brand-ring: rgba(184, 78, 48, 0.18);
-  --clay: #816040;
+  --clay: #96704a;
   --clay-soft: #ebe4d6;
 
-  /* stage accents: one shared accent across every stage */
+  /* stage accents: earth-tone family shared by section pages and cards */
   --stage-round1: #d63200;
-  --stage-round2: var(--stage-round1);
-  --stage-camp: var(--stage-round1);
-  --stage-advanced: var(--stage-round1);
+  --stage-round2: #ad5c00;
+  --stage-camp: #6d7500;
+  --stage-advanced: #008216;
 
   /* brand glow (flat fills only — this design uses no gradients) */
   --shadow-brand: 0 10px 24px -10px rgba(184, 78, 48, 0.5);
   --shadow-brand-lg: 0 16px 34px -10px rgba(184, 78, 48, 0.62);
 
   /* status */
-  --green: #04835c;
-
-  /* "Finished" accent: every progress fill, meter, status circle and activity
-     square. The site's own orange, not green (owner, 2026-10-12). */
-  --done: var(--brand);
-  --done-soft: color-mix(in srgb, var(--brand) 12%, var(--paper));
+  --green: #059669;
   --green-soft: #ecfdf5;
-  --navy: #35507a;
-  --navy-soft: #eef2f9;
   --amber: #b45309;
   --amber-soft: #fffbeb;
   --coral: #e11d48;
   --coral-soft: #fff1f2;
-  --ochre: #8e5e0e;
+  --ochre: #a06a10;
   --ochre-soft: #f0e6d2;
   --gold: #f59e0b;
 
-  /* neutrals: warm grey family (page background is var(--paper) #ffffff) */
+  /* neutrals: warm cream family (page background is the ABST cream #f5f0e8) */
   --ink: #111111;
   --ink-2: #2e2e2e;
   --muted: #5c5c5c;
-  --muted-2: #767676;
+  --muted-2: #8a8a8a;
   --line: #d8d8dd;
   --line-soft: #eeeef1;
   --paper: #ffffff;
@@ -166,18 +159,6 @@ body[data-section="camp"] {
 
 body[data-section="advanced"] {
   --division-accent: var(--stage-advanced);
-}
-
-/* The About page renders at 85% on desktop, so the team shows without much
-   scrolling. Every other page is full size, and phones and tablets keep full
-   size everywhere. */
-@media (min-width: 1025px) {
-  html:has(> body[data-page="about"]) {
-    zoom: 0.85;
-    /* Viewport units shrink with the zoom too, so full-screen heights divide
-       by this to still fill the window. */
-    --page-zoom: 0.85;
-  }
 }
 
 img,
@@ -328,6 +309,13 @@ textarea {
 .nav-auth {
   display: inline-flex;
   align-items: center;
+}
+
+.nav-divider {
+  width: 1px;
+  height: 1.6rem;
+  margin-left: auto;
+  background: var(--line);
 }
 
 .nav-search svg {
@@ -673,13 +661,6 @@ textarea {
   gap: 1.5rem;
 }
 
-.editor-hero-actions {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  gap: 0.6rem;
-}
-
 .page-hero.compact {
   padding-top: 1.5rem;
 }
@@ -1013,6 +994,7 @@ body[data-page="dashboard"] {
   font-weight: 600;
 }
 
+
 .kpi-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1158,6 +1140,7 @@ body[data-page="dashboard"] {
   background: #216e39;
 }
 
+
 /* ----------------------------- section (division) -------------------------- */
 
 .division-hero {
@@ -1198,6 +1181,16 @@ body[data-page="dashboard"] {
 
 .stage-switch a.active {
   color: var(--division-accent);
+}
+
+.stage-switch a.active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: var(--division-accent);
 }
 
 .division-hero h1 {
@@ -1401,7 +1394,7 @@ body[data-page="dashboard"] {
 
 .topic-row {
   display: grid;
-  grid-template-columns: 32px minmax(0, 1fr) 66px;
+  grid-template-columns: 32px minmax(0, 1fr);
   gap: 1rem;
   align-items: start;
   padding: 0.95rem 0;
@@ -1472,59 +1465,6 @@ body[data-page="dashboard"] {
 .topic-copy em {
   grid-column: 1 / -1;
   max-width: 690px;
-}
-
-/* --- module frequency ----------------------------------------------------
-   Four dots filled up to the level, then the label, as on usaco.guide. Ink
-   tones only: the dot count carries the level. */
-.frequency {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  color: var(--muted);
-  font-size: 0.82rem;
-  font-weight: 600;
-  white-space: nowrap;
-}
-
-.frequency[data-frequency="3"],
-.frequency[data-frequency="4"] {
-  color: var(--ink-2);
-}
-
-.frequency-dots {
-  display: inline-flex;
-  gap: 0.2rem;
-}
-
-.frequency-dots i {
-  width: 0.5rem;
-  height: 0.5rem;
-  border: 1.5px solid currentColor;
-  border-radius: 50%;
-  opacity: 0.45;
-}
-
-.frequency-dots i.is-on {
-  background: currentColor;
-  opacity: 1;
-}
-
-.topic-illustration {
-  width: 64px;
-  height: 46px;
-  display: grid;
-  place-items: center;
-  align-self: center;
-  opacity: 0.78;
-  pointer-events: none;
-}
-
-.topic-illustration img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
 }
 
 /* ------------------------------- card grids -------------------------------- */
@@ -1788,6 +1728,7 @@ body[data-page="dashboard"] {
   color: var(--ink);
 }
 
+
 .status-summary {
   grid-template-columns: repeat(4, 1fr);
   margin-top: 1rem;
@@ -1854,10 +1795,23 @@ body[data-page="dashboard"] {
 }
 
 .section-heading h2 {
+  position: relative;
   margin: 0;
+  padding-bottom: 0.6rem;
   font-size: 1.3rem;
   line-height: 1.2;
   letter-spacing: -0.015em;
+}
+
+.section-heading h2::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 42px;
+  height: 3px;
+  border-radius: 999px;
+  background: var(--brand);
 }
 
 .section-heading p {
@@ -2010,6 +1964,7 @@ body[data-page="dashboard"] {
   gap: 0.75rem;
 }
 
+
 .module-card,
 .resource-card {
   position: relative;
@@ -2030,6 +1985,26 @@ body[data-page="dashboard"] {
   transform: translateY(-3px);
   box-shadow: var(--shadow-md);
   border-color: color-mix(in srgb, var(--brand) 35%, var(--line));
+}
+
+.module-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 4px;
+  background: var(--stage-round1);
+}
+
+.module-card[data-category="round2"]::before {
+  background: var(--stage-round2);
+}
+
+.module-card[data-category="camp"]::before {
+  background: var(--stage-camp);
+}
+
+.module-card[data-category="advanced"]::before {
+  background: var(--stage-advanced);
 }
 
 .card-kicker,
@@ -2142,6 +2117,7 @@ body[data-page="dashboard"] {
   outline: none;
 }
 
+
 .status-select {
   min-height: 40px;
   border: 1px solid var(--line);
@@ -2184,6 +2160,7 @@ body[data-page="dashboard"] {
   grid-template-columns: 280px minmax(0, 1fr);
   gap: 1.1rem;
 }
+
 
 .reader-sidebar {
   align-self: start;
@@ -2280,7 +2257,7 @@ body[data-page="dashboard"] {
 body[data-page="module"] {
   /* Reader inherits the site's warm palette, at documentation density: 16px
      body text on a ~760px measure, the way usaco.guide sets a module. */
-  --reader-zoom: var(--page-zoom, 1);
+  --reader-zoom: 1;
   background: var(--paper);
 }
 
@@ -2385,19 +2362,6 @@ body[data-page="module"] {
   font-size: 1.02rem;
   font-weight: 700;
   letter-spacing: -0.01em;
-  white-space: nowrap;
-}
-
-.reader-logo-text {
-  display: grid;
-  min-width: 0;
-  line-height: 1.15;
-}
-
-.reader-logo-text small {
-  color: var(--muted);
-  font-size: 0.72rem;
-  font-weight: 600;
   white-space: nowrap;
 }
 
@@ -2820,6 +2784,7 @@ body[data-page="module"] {
   margin-left: 0.35rem;
 }
 
+
 .reader-chip {
   display: inline-flex;
   align-items: center;
@@ -2861,6 +2826,7 @@ body[data-page="module"] {
   font-size: 0.78rem;
   padding: 0.25rem 1.9rem 0.25rem 0.75rem;
 }
+
 
 /* --- sections -------------------------------------------------------------- */
 
@@ -3119,6 +3085,9 @@ h4.reader-subhead {
   display: block;
   width: 100%;
   height: auto;
+  max-height: 828px;
+  background: #fff;
+  object-fit: contain;
   border-radius: calc(var(--radius) - 4px);
 }
 
@@ -3142,6 +3111,11 @@ h4.reader-subhead {
   font-weight: 750;
   letter-spacing: 0;
   text-transform: none;
+}
+
+
+@media (max-width: 620px) {
+
 }
 
 .reader-problems-empty {
@@ -3318,13 +3292,14 @@ h4.reader-subhead {
 }
 
 .reader-focus-copy strong,
-.reader-focus-copy small {
+.reader-focus-copy small,
+.reader-focus-copy em {
   display: block;
 }
 
 .reader-focus-copy small {
   color: var(--brand-strong);
-  font-size: 0.72rem;
+  font-size: 0.66rem;
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -3335,6 +3310,18 @@ h4.reader-subhead {
   font-size: 0.92rem;
 }
 
+.reader-focus-copy em {
+  margin-top: 0.25rem;
+  color: var(--muted);
+  font-size: 0.84rem;
+  font-style: normal;
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
 .reader-focus-open {
   flex: 0 0 auto;
   color: var(--brand-strong);
@@ -3342,6 +3329,7 @@ h4.reader-subhead {
   font-size: 0.82rem;
   white-space: nowrap;
 }
+
 
 /* --- prev / next ------------------------------------------------------------ */
 
@@ -3429,6 +3417,7 @@ h4.reader-subhead {
   text-decoration: underline;
   outline: none;
 }
+
 
 .reader-nav-footer a:hover,
 .reader-nav-footer a:focus-visible {
@@ -3595,6 +3584,7 @@ h4.reader-subhead {
 }
 
 /* Controls and module links stay clickable above the overlay. */
+.pcard-status,
 .pcard-appears a {
   position: relative;
   z-index: 2;
@@ -3641,6 +3631,25 @@ h4.reader-subhead {
   background: var(--clay-soft);
 }
 
+.pcard-status {
+  width: 26px;
+  height: 26px;
+  flex: none;
+  border: 0;
+  border-radius: 50%;
+  background: var(--fill-shape);
+  cursor: pointer;
+  transition: background var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease);
+}
+
+.pcard-status:hover {
+  box-shadow: 0 0 0 3px var(--brand-ring);
+}
+
+.pcard-status[data-status="complete"] {
+  background: var(--green);
+}
+
 /* Every card is the same height, so the two variable-length pieces are pinned:
    the title always occupies exactly two lines and the module link exactly one,
    each truncated with an ellipsis when it would run longer. */
@@ -3659,6 +3668,7 @@ h4.reader-subhead {
   letter-spacing: -0.01em;
   transition: color var(--t-fast) var(--ease);
 }
+
 
 .pcard-appears {
   color: var(--muted);
@@ -3740,10 +3750,85 @@ h4.reader-subhead {
   background: var(--ochre-soft);
 }
 
+.problem-chip.difficulty-example {
+  color: var(--muted);
+  border-color: color-mix(in srgb, var(--muted) 32%, transparent);
+  background: var(--surface-2);
+}
+
 .problem-chip.difficulty-very-hard {
   color: #991b1b;
   border-color: color-mix(in srgb, #991b1b 40%, transparent);
   background: #fef2f2;
+}
+
+/* The example-problem banner in the reader body: an orange rule across the top,
+   the title with an open icon, and one italic line under a divider. Deliberately
+   has no menu or status control — it is a pointer, not a tracked problem. */
+.reader-example-card {
+  display: block;
+  margin: 1.6rem 0;
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--brand);
+  border-radius: 4px;
+  background: var(--panel);
+  color: inherit;
+  text-decoration: none;
+  overflow: hidden;
+  transition: border-color var(--t-mid) var(--ease), box-shadow var(--t-mid) var(--ease);
+}
+
+.reader-example-card:hover,
+.reader-example-card:focus-visible {
+  border-color: color-mix(in srgb, var(--brand) 45%, var(--line));
+  border-top-color: var(--brand-strong);
+  box-shadow: 0 10px 28px -20px rgba(17, 17, 17, 0.35);
+}
+
+.reader-example-head {
+  display: block;
+  padding: 1.05rem 1.3rem 0.95rem;
+}
+
+.reader-example-head strong {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 1.32rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+.reader-example-open {
+  width: 0.95em;
+  height: 0.95em;
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.reader-example-card:hover .reader-example-open {
+  stroke: var(--brand);
+}
+
+.reader-example-head small {
+  display: block;
+  margin-top: 0.3rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.reader-example-foot {
+  display: block;
+  padding: 0.85rem 1.3rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.95rem;
+  font-style: italic;
 }
 
 .reader-link-list {
@@ -4014,22 +4099,6 @@ h4.reader-subhead {
   margin-top: 0.9rem;
 }
 
-.report-issue-link {
-  display: inline-block;
-  margin-top: 0.85rem;
-  color: var(--brand-strong);
-  font-size: 0.88rem;
-  font-weight: 700;
-  text-decoration: underline;
-  text-underline-offset: 0.18em;
-}
-
-.report-issue-link:hover,
-.report-issue-link:focus-visible {
-  color: var(--brand);
-  outline: none;
-}
-
 .sponsor-panel {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
@@ -4065,52 +4134,21 @@ h4.reader-subhead {
   white-space: nowrap;
 }
 
-.sponsor-actions {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 0.7rem;
+.sponsor-info-note {
+  margin: 0.65rem 0 0;
+  text-align: right;
 }
 
-.sponsor-info-link {
-  min-height: 48px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.45rem;
-  white-space: nowrap;
-  padding: 0.76rem 1.1rem;
-  border: 1px solid color-mix(in srgb, var(--brand) 30%, var(--line));
-  border-radius: 999px;
-  background: var(--brand-soft);
+.sponsor-info-note a {
   color: var(--brand-strong);
-  font-size: 1rem;
-  font-weight: 800;
+  font-size: 0.88rem;
+  font-weight: 700;
   text-decoration: none;
-  box-shadow: var(--shadow-sm);
-  transition: border-color var(--t-fast) var(--ease), background var(--t-fast) var(--ease), transform var(--t-fast) var(--ease);
 }
 
-.sponsor-info-link::after {
-  content: "->";
-  font-family: var(--font-mono);
-  font-size: 0.9rem;
-}
-
-.sponsor-info-link:hover,
-.sponsor-info-link:focus-visible {
-  border-color: var(--brand);
-  background: color-mix(in srgb, var(--brand-soft) 70%, white);
-  outline: none;
-  transform: translateY(-1px);
-}
-
-.sponsor-list-panel {
-  margin-top: 1.1rem;
-}
-
-.sponsor-list-panel h2 {
-  font-size: clamp(1.45rem, 2.4vw, 2rem);
+.sponsor-info-note a:hover,
+.sponsor-info-note a:focus-visible {
+  text-decoration: underline;
 }
 
 .method-list {
@@ -4621,6 +4659,7 @@ details p {
     grid-column: 3;
   }
 
+
   .dashboard-shell {
     width: min(100% - var(--page-gutter), 900px);
   }
@@ -4657,6 +4696,10 @@ details p {
     border-radius: var(--radius-lg);
     box-shadow: var(--shadow-md);
     padding: 0.5rem;
+  }
+
+  .nav-divider {
+    display: none;
   }
 
   .nav-links.open {
@@ -4721,8 +4764,8 @@ details p {
     justify-self: start;
   }
 
-  .sponsor-actions {
-    align-items: flex-start;
+  .sponsor-info-note {
+    text-align: left;
   }
 
   .page-hero {
@@ -4782,7 +4825,7 @@ details p {
   }
 
   .topic-row {
-    grid-template-columns: 30px minmax(0, 1fr) 56px;
+    grid-template-columns: 30px minmax(0, 1fr);
   }
 
   .topic-row .mini-status {
@@ -4792,7 +4835,7 @@ details p {
   }
 
   body[data-page="module"] {
-    --reader-zoom: var(--page-zoom, 1);
+    --reader-zoom: 1;
   }
 
   .usaco-reader {
@@ -4815,6 +4858,7 @@ details p {
     margin: 0 auto;
     padding: 1.7rem 0 4rem;
   }
+
 
   .reader-toolbar .status-select {
     max-width: none;
@@ -5284,7 +5328,6 @@ body[data-page="editor"] .page-hero p:not(.eyebrow) {
 .editor-cell-markdown .editor-md {
   padding: 2px 4px;
   font-size: 0.92rem;
-  overflow-wrap: break-word;
 }
 
 .editor-md h2,
@@ -5300,7 +5343,26 @@ body[data-page="editor"] .page-hero p:not(.eyebrow) {
 .editor-md p { margin: 6px 0; line-height: 1.55; }
 .editor-md ul { margin: 6px 0 6px 20px; line-height: 1.55; }
 
+.editor-md-tex,
+.editor-md-table {
+  overflow-x: auto;
+  margin: 0.75rem 0;
+}
+
+.editor-md-table table {
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.editor-md-table th,
+.editor-md-table td {
+  border: 1px solid var(--line);
+  padding: 0.35rem 0.6rem;
+  text-align: left;
+}
+
 .editor-md code {
+  overflow-wrap: anywhere;
   font-family: var(--font-mono);
   font-size: 0.85em;
   background: var(--surface-2);
@@ -5350,21 +5412,9 @@ body[data-page="editor"] .page-hero p:not(.eyebrow) {
 
 @media (max-width: 640px) {
   .editor-kernel {
-    margin-left: auto;
-    width: auto;
-    justify-content: flex-start;
-  }
-
-  /* The toolbar keeps one row on a phone: a wrapped bar pins three rows of
-     chrome over the code. The bar scrolls horizontally instead. */
-  .editor-toolbar {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    scrollbar-width: thin;
-  }
-  .editor-toolbar .button,
-  .editor-toolbar .editor-kernel {
-    flex: none;
+    margin-left: 0;
+    width: 100%;
+    justify-content: center;
   }
 
   .editor-cell {
@@ -5448,6 +5498,11 @@ body[data-page="editor"] .page-hero p:not(.eyebrow) {
   width: fit-content;
 }
 
+.section-heading.centered h2::after {
+  left: 50%;
+  transform: translateX(-50%);
+}
+
 .team-grid {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 9.2rem));
@@ -5462,8 +5517,8 @@ body[data-page="editor"] .page-hero p:not(.eyebrow) {
   justify-items: center;
   grid-column: span 2;
   min-height: 24rem;
-  /* top padding clears the absolutely-positioned .team-tags row; applied to
-     every card, tagged or not, so all photos stay on one baseline. */
+  /* top padding clears the absolutely-positioned .team-ioai-tag; applied to
+     every card, not just framed ones, so all photos stay on one baseline. */
   padding: 3.2rem 2rem 2rem;
   overflow: hidden;
   border: 1px solid var(--line);
@@ -5472,14 +5527,6 @@ body[data-page="editor"] .page-hero p:not(.eyebrow) {
   box-shadow: var(--shadow-md);
   text-align: center;
   transition: border-color var(--t-mid) var(--ease), box-shadow var(--t-mid) var(--ease), transform var(--t-mid) var(--ease);
-}
-
-.team-card:nth-child(1) {
-  grid-column: 2 / span 2;
-}
-
-.team-card:nth-child(2) {
-  grid-column: 4 / span 2;
 }
 
 .team-card:hover,
@@ -5600,67 +5647,36 @@ body[data-page="editor"] .page-hero p:not(.eyebrow) {
     0 0 0 3px color-mix(in srgb, var(--gold) 30%, transparent);
 }
 
-/* Honours sit side by side across the top of the card: a card can hold an
-   international result and a camp year at once, and they wrap to a second row
-   only when the card is too narrow for both. */
-.team-tags {
+.team-ioai-tag {
   position: absolute;
   top: 0.85rem;
   right: 0.85rem;
-  left: 0.85rem;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 0.25rem;
-}
-
-.team-ioai-tag,
-.team-camp-tag,
-.team-aiic-tag {
   display: inline-flex;
   align-items: center;
-  gap: 0.28rem;
-  padding: 0.26rem 0.5rem;
+  gap: 0.32rem;
+  padding: 0.3rem 0.62rem;
   border: 1px solid color-mix(in srgb, var(--gold) 62%, var(--line));
   border-radius: 999px;
   background: var(--amber-soft);
   color: var(--ochre);
-  max-width: 100%;
-  font-size: 0.58rem;
+  max-width: calc(100% - 1.7rem);
+  font-size: 0.62rem;
   font-weight: 700;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
   white-space: nowrap;
   box-shadow: var(--shadow-sm);
 }
 
-.team-ioai-tag svg,
-.team-camp-tag svg,
-.team-aiic-tag svg {
+.team-ioai-tag svg {
   flex: none;
-  width: 0.78rem;
-  height: 0.78rem;
+  width: 0.85rem;
+  height: 0.85rem;
   fill: none;
   stroke: currentColor;
   stroke-width: 1.9;
   stroke-linecap: round;
   stroke-linejoin: round;
-}
-
-/* Camp is a tag, not a frame: the gold frame stays reserved for an
-   international team result. */
-
-.team-camp-tag {
-  border-color: color-mix(in srgb, var(--green) 62%, var(--line));
-  background: var(--green-soft);
-  color: var(--green);
-}
-
-.team-aiic-tag {
-  border-color: color-mix(in srgb, var(--navy) 55%, var(--line));
-  background: var(--navy-soft);
-  color: var(--navy);
 }
 
 @media (hover: none) {
@@ -5675,9 +5691,7 @@ body[data-page="editor"] .page-hero p:not(.eyebrow) {
     grid-template-columns: repeat(2, minmax(0, 22rem));
   }
 
-  .team-card,
-  .team-card:nth-child(1),
-  .team-card:nth-child(2) {
+  .team-card {
     grid-column: auto;
   }
 }
@@ -5700,6 +5714,7 @@ body[data-page="editor"] .page-hero p:not(.eyebrow) {
     min-height: 25rem;
   }
 }
+
 
 /* ------------------------------- splash (home) ------------------------------ */
 
@@ -5800,8 +5815,8 @@ body[data-page="home"] .nav-toggle {
 
 .splash {
   position: relative;
-  min-height: calc(100vh / var(--page-zoom, 1) - 58px);
-  min-height: calc(100dvh / var(--page-zoom, 1) - 58px);
+  min-height: calc(100vh - 58px);
+  min-height: calc(100dvh - 58px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -5812,8 +5827,8 @@ body[data-page="home"] .nav-toggle {
 
 body[data-page="home"] .splash {
   background: var(--paper);
-  min-height: calc(100vh / var(--page-zoom, 1));
-  min-height: calc(100dvh / var(--page-zoom, 1));
+  min-height: 100vh;
+  min-height: 100dvh;
 }
 
 .splash-media,
@@ -5963,6 +5978,7 @@ body[data-page="home"] .splash-foot {
     var(--paper);
 }
 
+
 @keyframes splash-rise {
   from {
     opacity: 0;
@@ -5978,6 +5994,16 @@ body[data-page="home"] .splash-foot {
   .splash-content {
     animation: none;
   }
+}
+
+@media (max-width: 900px) {
+
+
+}
+
+@media (max-width: 640px) {
+
+
 }
 
 /* ------------------------------ theory problems ---------------------------- */
@@ -6720,7 +6746,7 @@ body[data-page="home"] .splash-foot {
 .mock-ide {
   display: block;
   width: 100%;
-  height: min(78vh / var(--page-zoom, 1), 900px);
+  height: min(78vh, 900px);
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: var(--paper);
@@ -7233,7 +7259,7 @@ body.mock-fs-active .site-header {
 }
 
 .mock-run-shell.mock-fs .mock-ide {
-  height: calc(100vh / var(--page-zoom, 1) - 250px);
+  height: calc(100vh - 250px);
   min-height: 460px;
 }
 
@@ -7275,6 +7301,7 @@ body.mock-fs-active .site-header {
   font-size: 11px;
   font-weight: 800;
 }
+
 
 /* --- module reader typography ----------------------------------------------
    Mirrors usaco.guide's `.markdown` scale so a module reads the same way:
@@ -7436,6 +7463,7 @@ body.mock-fs-active .site-header {
   padding: 0.25rem 0.75rem;
   border: 1px solid var(--reader-rule);
 }
+
 
 /* --- module header, matched to usaco.guide -------------------------------
    Values taken from the live page's Tailwind classes: the level/progress row
@@ -7839,1152 +7867,466 @@ body.mock-fs-active .site-header {
   line-height: 1.55;
 }
 
-/* --- lesson components ------------------------------------------------------
-   The blocks behind <Figure>, <Optional>, <ProblemCard>, <NotebookCard>,
-   <Resources> and ```output fences (scripts/build-content.mjs). They reuse the
-   reader's cards: a soft border, the warm surface, terracotta for focus. */
+/* --- module resources ------------------------------------------------------
+   A copy of usaco.guide's resources table (ResourcesList), value for value:
+   Tailwind gray/purple/blue on Inter, the same paddings, the striped rows, the
+   seven-state status square and the tippy popovers it opens. */
 
-.reader-figure.lesson-figure img {
-  max-width: 100%;
-  height: auto;
-  margin: 0 auto;
-}
-
-.lesson-optional {
-  margin: 1rem 0 1.25rem;
-  border: 1px solid var(--line-soft);
-  border-radius: var(--radius);
-  background: var(--surface-2);
-}
-
-.lesson-optional > summary {
+.reader-article .ures {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  padding: 0.8rem 1rem;
-  border-radius: var(--radius);
-  color: var(--reader-ink);
-  font-weight: 600;
-  list-style: none;
-  cursor: pointer;
+  flex-direction: column;
+  margin: 0 0 1rem;
+  font-family: var(--font-reader);
 }
 
-.lesson-optional > summary::-webkit-details-marker {
-  display: none;
+.reader-article .ures-scroll {
+  margin: -0.5rem 0;
+  padding: 0.5rem 0;
+  overflow-x: auto;
 }
 
-.lesson-optional > summary svg {
-  flex: none;
-  width: 1rem;
-  height: 1rem;
-  color: var(--muted-2);
-  transition: transform var(--t-fast) var(--ease);
-}
-
-.lesson-optional[open] > summary svg {
-  transform: rotate(90deg);
-}
-
-.lesson-optional > summary:hover {
-  color: var(--brand-strong);
-}
-
-.lesson-optional > summary:focus-visible {
-  outline: 2px solid var(--brand);
-  outline-offset: 2px;
-}
-
-.lesson-optional-body {
-  padding: 1rem 1.1rem 0.25rem;
-  border-top: 1px solid var(--line-soft);
-  border-radius: 0 0 var(--radius) var(--radius);
-  background: var(--paper);
-}
-
-.reader-section .lesson-optional-body > .reader-subhead:first-child {
-  margin-top: 0.25rem;
-}
-
-/* <Warning> and <Info>: a short callout. The two tints are A's amber and navy
-   tokens, so no new colours. */
-.lesson-callout {
-  margin: 1rem 0 1.25rem;
-  border: 1px solid var(--line-soft);
-  border-left: 3px solid var(--amber);
-  border-radius: var(--radius);
-  background: var(--amber-soft);
-  padding: 0.75rem 1rem 0.35rem;
-}
-
-.lesson-callout--info {
-  border-left-color: var(--navy);
-  background: var(--navy-soft);
-}
-
-.lesson-callout-label {
-  margin-bottom: 0.4rem;
-  color: var(--ochre);
-  font-weight: 700;
-  font-size: 0.9rem;
-}
-
-.lesson-callout--info .lesson-callout-label {
-  color: var(--navy);
-}
-
-.lesson-callout-body > *:first-child {
-  margin-top: 0;
-}
-
-.lesson-callout-body > *:last-child {
-  margin-bottom: 0;
-}
-
-/* <EmbeddedPyEditor>: an editable Python cell with Run and Reset, nothing else. */
-.lesson-py-editor {
-  margin: 1rem 0 1.25rem;
-  border: 1px solid var(--line-soft);
-  border-radius: var(--radius);
-  background: var(--panel);
+.reader-article .ures-box {
+  display: inline-block;
+  min-width: 100%;
+  vertical-align: middle;
   overflow: hidden;
+  border-bottom: 1px solid oklch(0.928 0.006 264.531);
+  box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
 }
 
-.lesson-py-editor-shell {
-  border-bottom: 1px solid var(--line-soft);
-  background: var(--code-bg);
-}
-
-.lesson-py-editor-code {
-  display: block;
-  width: 100%;
-  min-height: 84px;
-  max-height: 1200px;
-  resize: vertical;
-  overflow-y: auto;
-  padding: 10px 12px;
-  border: none;
-  background: transparent;
-  color: var(--ink);
-  font-family: var(--font-mono);
-  font-size: var(--code-font-size);
-  line-height: var(--code-line-height);
-  tab-size: 4;
-  white-space: pre-wrap;
-  overflow-wrap: break-word;
-}
-
-.lesson-py-editor-code:focus {
-  outline: none;
-}
-
-.lesson-py-editor-actions {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  padding: 8px 12px;
-}
-
-.lesson-py-editor-run,
-.lesson-py-editor-reset {
-  padding: 0.35rem 0.9rem;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-sm);
-  background: var(--paper);
-  color: var(--ink-2);
-  font-size: 0.8rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background var(--t-fast) var(--ease), color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease);
-}
-
-.lesson-py-editor-run {
-  border-color: var(--brand);
-  background: var(--brand);
-  color: #fff;
-}
-
-.lesson-py-editor-run:hover:not(:disabled),
-.lesson-py-editor-run:focus-visible:not(:disabled) {
-  background: var(--brand-strong);
-  border-color: var(--brand-strong);
-}
-
-.lesson-py-editor-reset:hover:not(:disabled),
-.lesson-py-editor-reset:focus-visible:not(:disabled) {
-  color: var(--brand-strong);
-  border-color: color-mix(in srgb, var(--brand) 45%, var(--line));
-}
-
-.lesson-py-editor-run:disabled {
-  opacity: 0.6;
-  cursor: default;
-}
-
-.lesson-py-editor-status {
-  margin-left: auto;
-  color: var(--muted);
-  font-size: 0.72rem;
-  font-family: var(--font-mono);
-}
-
-.lesson-py-editor-output {
-  margin: 0 12px 12px;
-  border: 1px solid var(--line-soft);
-  border-radius: var(--radius-sm);
-  background: var(--paper);
-  padding: 8px 12px;
-  max-height: 420px;
-  overflow: auto;
-}
-
-.lesson-py-editor-output-text {
+.reader-article .ures-table {
+  min-width: 100%;
+  width: auto;
   margin: 0;
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
-  line-height: 1.6;
-  white-space: pre-wrap;
-  color: var(--ink-2);
+  border: 0;
+  border-collapse: collapse;
+  border-spacing: 0;
+  background: transparent;
+  color: oklch(0.551 0.027 264.364);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  table-layout: auto;
 }
 
-.lesson-py-editor-output-figure {
-  display: block;
-  max-width: 100%;
-  height: auto;
+.reader-article .ures-table th,
+.reader-article .ures-table td {
+  border: 0;
+  background: none;
+  vertical-align: middle;
+  text-align: left;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
 }
 
-.lesson-py-editor-output-error {
-  margin: 0.25rem 0 0;
-  color: var(--coral);
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
-}
-
-.lesson-py-editor.is-running .lesson-py-editor-run {
-  opacity: 0.6;
-}
-
-/* Printed output hangs off the code block above it. */
-.reader-output {
-  margin: 1rem 0 1.25rem;
-  border: 1px solid #e5e0d4;
-  border-radius: 5px;
-  background: #fff;
-  overflow: hidden;
-}
-
-.reader-article .reader-code-block:has(+ .reader-output) {
-  margin-bottom: 0;
-  border-bottom-left-radius: 0;
-  border-bottom-right-radius: 0;
-}
-
-.reader-code-block + .reader-output {
-  margin-top: 0;
-  border-top: 0;
-  border-top-left-radius: 0;
-  border-top-right-radius: 0;
-}
-
-.reader-output-title {
-  padding: 0.35rem 0.95rem;
-  border-top: 1px dashed #e5e0d4;
-  color: #59616a;
-  font-size: 0.68rem;
-  font-weight: 800;
-  letter-spacing: 0.09em;
+.reader-article .ures-table th {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid oklch(0.928 0.006 264.531);
+  background: oklch(0.977 0.014 308.299);
+  color: oklch(0.627 0.265 303.9);
+  font-weight: 500;
+  letter-spacing: normal;
   text-transform: uppercase;
 }
 
-.reader-article .reader-output pre {
-  margin: 0;
-  max-height: 320px;
-  overflow: auto;
-  padding: 0.1rem 0.95rem 0.75rem;
-  color: var(--ink-2);
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
-  line-height: 1.6;
-  white-space: pre;
+.reader-article .ures-table tbody tr {
+  position: relative;
+  background: transparent;
+  scroll-margin-top: 120px;
 }
 
-.reader-section ul.lesson-resources {
-  margin: 0 0 1.25rem;
-  padding: 0;
-  list-style: none;
-  border: 1px solid var(--line-soft);
-  border-radius: var(--radius);
+.reader-article .ures-table tbody tr:nth-child(even) {
+  background: oklch(0.985 0.002 247.839);
 }
 
-.reader-section ul.lesson-resources li {
+.reader-article .ures-table td {
+  padding: 1rem 0.75rem;
+}
+
+.reader-article .ures-table td.ures-status {
+  padding-left: 1rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.reader-article .ures-check-wrap {
   display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.25rem 0.5rem;
-  margin: 0;
-  padding: 0.6rem 0.9rem;
-  border-bottom: 1px solid var(--line-soft);
-}
-
-.reader-section ul.lesson-resources li:last-child {
-  border-bottom: 0;
-}
-
-.lesson-resource-star {
-  /* --amber reads as intentional; --gold is faint on white. */
-  color: var(--amber);
-}
-
-.lesson-resource-source {
-  color: var(--muted);
-  font-size: 0.85rem;
-}
-
-/* --- problems inside a lesson ------------------------------------------------
-   A full-width row like usaco.guide's: status control, then a link carrying
-   the kind, the title and the difficulty. Notebooks use the same row with an
-   icon. */
-.reader-article .lesson-problem-card {
-  margin: 1.25rem 0 1.5rem;
-  overflow: hidden;
-  border: 1px solid var(--line);
-  /* The accent runs along the top edge, as on usaco.guide's focus problems. */
-  border-top: 4px solid var(--brand);
-  border-radius: var(--radius);
-  background: var(--panel);
-  transition: border-color var(--t-fast) var(--ease), background var(--t-fast) var(--ease);
-}
-
-.reader-article .lesson-problem-card:hover,
-.reader-article .lesson-problem-card:focus-within {
-  border-color: var(--brand);
-  background: var(--brand-soft);
-}
-
-.reader-article .lesson-problem-main {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  padding-left: 1.15rem;
-}
-
-/* The usaco.guide "focus problem" strip under the row. */
-.reader-article .lesson-problem-note {
-  margin: 0;
-  padding: 0.7rem 1.25rem 0.75rem 1.15rem;
-  border-top: 1px solid var(--line);
-  background: var(--surface-2);
-  color: var(--muted);
-  font-size: 0.88rem;
-  font-style: italic;
-}
-
-.reader-article .lesson-problem-status {
-  --pcheck-size: 1.9rem;
-}
-
-.reader-article .lesson-problem-link {
-  display: flex;
-  flex: 1;
-  align-items: center;
-  gap: 1rem;
-  min-width: 0;
-  padding: 1.15rem 1.25rem 1.15rem 0;
-  color: var(--ink);
-  font-weight: 400;
-  text-decoration: none;
-}
-
-.reader-article .lesson-problem-link:hover {
-  text-decoration: none;
-}
-
-.reader-article .lesson-problem-link:focus-visible {
-  outline: none;
-}
-
-.reader-article .lesson-problem-copy {
-  display: grid;
-  flex: 1;
-  gap: 0.3rem;
-  min-width: 0;
-}
-
-.reader-article .lesson-problem-copy strong {
-  font-size: 1.15rem;
-  line-height: 1.3;
-}
-
-/* "Round 1 - Medium" under the title, as usaco.guide writes "Bronze - Easy". */
-.reader-article .lesson-problem-meta {
-  color: var(--muted);
-  font-size: 0.92rem;
-  font-weight: 600;
-}
-
-.lesson-problem-arrow {
-  flex: none;
-  color: var(--brand-strong);
-  font-size: 1.15rem;
-  font-weight: 700;
-  transition: transform var(--t-fast) var(--ease);
-}
-
-.lesson-problem-link:hover .lesson-problem-arrow {
-  transform: translateX(3px);
-}
-
-.lesson-notebook-icon {
-  display: inline-flex;
-  flex: none;
   align-items: center;
   justify-content: center;
-  width: 2.75rem;
-  height: 2.75rem;
-  border-radius: var(--radius-sm);
-  background: var(--brand-soft);
-  color: var(--brand-strong);
+  height: 1.25rem;
 }
 
-.lesson-notebook-icon svg {
+.reader-article .ures-check {
+  display: inline-block;
+  flex: none;
   width: 1.5rem;
   height: 1.5rem;
-}
-
-@media (max-width: 640px) {
-  .reader-article .lesson-problem-main {
-    padding-left: 0.85rem;
-  }
-
-  .reader-article .lesson-problem-note {
-    padding-left: 0.85rem;
-  }
-
-  .reader-article .lesson-problem-link {
-    flex-wrap: wrap;
-    gap: 0.6rem 0.8rem;
-    padding: 0.95rem 0.95rem 0.95rem 0;
-  }
-
-  .reader-article .lesson-problem-copy {
-    flex-basis: calc(100% - 3.5rem);
-  }
-
-  .lesson-problem-arrow {
-    margin-left: auto;
-  }
-}
-
-/* --- multiple choice, judged in the page (lesson cards and theory page) --- */
-
-.mcq-card {
-  margin: 1.25rem 0 1.5rem;
-  padding: 1rem 1.1rem 1.1rem;
-  border: 1px solid var(--line-soft);
-  border-radius: var(--radius);
-  background: var(--surface-2);
-  scroll-margin-top: 1.5rem;
-}
-
-.mcq-head {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  margin-bottom: 0.55rem;
-}
-
-.mcq-card .mcq-status {
-  width: 22px;
-  height: 22px;
-}
-
-/* Names the row the status sits in, so it reads as the card's header rather
-   than a stray circle above the prompt. */
-.mcq-kicker {
-  color: var(--brand-strong);
-  font-size: 0.72rem;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.mcq-card .mcq-status:focus-visible {
-  outline: 2px solid var(--brand);
-  outline-offset: 2px;
-}
-
-.mcq-card .mcq-prompt > *:last-child {
-  margin-bottom: 0.8rem;
-}
-
-/* A long inline formula in a choice must not overflow the card on a phone. */
-.reader-article .mcq-text .katex {
-  max-width: 100%;
-  overflow-x: auto;
-  overflow-y: hidden;
-}
-
-.mcq-card .mcq-options {
-  display: grid;
-  gap: 0.5rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.mcq-card .mcq-option {
-  margin: 0;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-sm);
-  background: var(--paper);
-  transition: border-color var(--t-fast) var(--ease), background var(--t-fast) var(--ease);
-}
-
-.mcq-choice {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.75rem;
-  width: 100%;
-  padding: 0.6rem 0.85rem;
-  border: 0;
-  border-radius: inherit;
-  background: none;
-  color: inherit;
-  font: inherit;
-  line-height: 1.5;
-  text-align: left;
-  cursor: pointer;
-}
-
-.mcq-choice:focus-visible {
-  outline: 2px solid var(--brand);
-  outline-offset: 2px;
-}
-
-.mcq-letter {
-  display: inline-flex;
-  flex: none;
-  align-items: center;
-  justify-content: center;
-  width: 1.6rem;
-  height: 1.6rem;
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  color: var(--muted);
-  font-size: 0.78rem;
-  font-weight: 700;
-  transition: background var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
-}
-
-.mcq-text {
-  min-width: 0;
-  padding-top: 0.05rem;
-}
-
-.mcq-card:not(.is-solved) .mcq-option:not(.is-picked):hover {
-  border-color: var(--brand);
-}
-
-.mcq-card:not(.is-solved) .mcq-option:not(.is-picked):hover .mcq-letter {
-  border-color: var(--brand);
-  color: var(--brand-strong);
-}
-
-.mcq-card .mcq-option.is-correct {
-  border-color: var(--green);
-  background: var(--green-soft);
-}
-
-.mcq-card .mcq-option.is-wrong {
-  border-color: var(--coral);
-  background: var(--coral-soft);
-}
-
-.mcq-option.is-correct .mcq-letter,
-.mcq-option.is-wrong .mcq-letter {
-  border-color: transparent;
-  color: #fff;
-}
-
-.mcq-option.is-correct .mcq-letter {
-  /* A darker green than --green so the white letter clears 4.5:1. */
-  background: var(--green);
-}
-
-.mcq-option.is-wrong .mcq-letter {
-  background: var(--coral);
-}
-
-.mcq-card.is-solved .mcq-choice {
-  cursor: default;
-}
-
-/* De-emphasised with chrome rather than opacity, so the text keeps its
-   contrast after the question is solved. */
-.mcq-card.is-solved .mcq-option:not(.is-correct) {
-  border-color: var(--line-soft);
-  background: var(--surface-2);
-}
-
-.mcq-verdict-body {
-  margin: 0 0.85rem 0.75rem 3.2rem;
-  padding-top: 0.55rem;
-  border-top: 1px solid color-mix(in srgb, var(--ink) 10%, transparent);
-}
-
-.mcq-verdict-body strong {
-  font-size: 0.9rem;
-}
-
-/* Darker than the state colours so the words keep 4.5:1 on the tinted card. */
-.mcq-option.is-correct .mcq-verdict-body strong {
-  color: var(--green);
-}
-
-.mcq-option.is-wrong .mcq-verdict-body strong {
-  color: #be123c;
-}
-
-.mcq-card .mcq-verdict-body p {
-  margin: 0.2rem 0 0;
-  font-size: 0.92rem;
-  line-height: 1.55;
-}
-
-@media (max-width: 620px) {
-  .mcq-card {
-    padding: 0.85rem 0.8rem 0.9rem;
-  }
-
-  .mcq-verdict-body {
-    margin-left: 0.85rem;
-  }
-}
-
-/* On a problem page the question is the page, so its options sit bare under
-   the prompt rather than in a second card. */
-.mcq-card.mcq-bare {
-  margin: 0.9rem 0 1rem;
   padding: 0;
   border: 0;
-  background: none;
-}
-
-/* --- notebook editor: Stop, split view, guided parts, outputs, solution ----- */
-
-.editor-toolbar .button:disabled {
-  cursor: not-allowed;
-  opacity: 0.55;
-  transform: none;
-}
-
-.editor-split {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  margin-left: auto;
-  padding: 6px 8px;
-  border: 0;
-  border-radius: var(--radius-sm);
-  background: none;
-  color: var(--ink-2);
-  font: inherit;
-  font-size: 0.8rem;
-  font-weight: 600;
+  border-radius: 0.375rem;
+  background: oklch(0.928 0.006 264.531);
   cursor: pointer;
+  transition: background-color 100ms ease-out;
 }
 
-.editor-split[hidden] {
-  display: none;
-}
+.reader-article .ures-check.is-reading { background: oklch(0.905 0.182 98.111); }
+.reader-article .ures-check.is-practicing { background: oklch(0.75 0.183 55.934); }
+.reader-article .ures-check.is-complete { background: oklch(0.723 0.219 149.579); }
+.reader-article .ures-check.is-skipped { background: oklch(0.809 0.105 251.813); }
+.reader-article .ures-check.is-reviewing { background: oklch(0.637 0.237 25.331); }
+.reader-article .ures-check.is-ignored { background: oklch(0.936 0.032 17.717); }
 
-.editor-split:hover {
-  color: var(--brand-strong);
-}
-
-.editor-split:focus-visible {
-  outline: 2px solid var(--brand);
+.reader-article .ures-check:focus-visible {
+  outline: 2px solid oklch(0.511 0.262 276.966);
   outline-offset: 2px;
 }
 
-.editor-split-track {
+.reader-article .ures-table td.ures-source {
+  white-space: nowrap;
+  color: oklch(0.551 0.027 264.364);
+}
+
+.reader-article .ures-abbr {
   position: relative;
-  display: inline-block;
-  width: 34px;
-  height: 20px;
-  border-radius: 999px;
-  background: var(--fill-shape);
-  transition: background var(--t-fast) var(--ease);
+  border-bottom: 1px dashed oklch(0.446 0.03 256.802);
+  cursor: pointer;
 }
 
-.editor-split-track span {
+/* tippy's "material" tooltip, opening upward with its scale-subtle fade */
+.reader-article .ures-abbr::before,
+.reader-article .ures-abbr::after {
   position: absolute;
-  top: 3px;
-  left: 3px;
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  background: var(--paper);
-  box-shadow: var(--shadow-sm);
-  transition: transform var(--t-fast) var(--ease);
+  left: 50%;
+  z-index: 30;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateX(-50%) scale(0.8);
+  transform-origin: bottom center;
+  transition: opacity 200ms, transform 200ms, visibility 200ms;
 }
 
-.editor-split[aria-checked="true"] .editor-split-track {
-  background: var(--brand);
-}
-
-.editor-split[aria-checked="true"] .editor-split-track span {
-  transform: translateX(14px);
-}
-
-.editor-split + .editor-kernel {
-  margin-left: 0;
-}
-
-.editor-split[hidden] + .editor-kernel {
-  margin-left: auto;
-}
-
-.editor-kernel.is-warning {
-  color: var(--amber);
-  border-color: color-mix(in srgb, var(--amber) 45%, transparent);
-  background: var(--amber-soft);
-}
-
-.editor-kernel.is-warning::before {
-  background: var(--amber);
-}
-
-.editor-kernel.is-failed {
-  color: var(--coral);
-  border-color: color-mix(in srgb, var(--coral) 40%, transparent);
-  background: var(--coral-soft);
-}
-
-.editor-kernel.is-failed::before {
-  background: var(--coral);
-}
-
-.editor-notice {
-  margin: 0 0 0.5rem;
-  color: var(--amber);
-  font-size: 0.8rem;
-}
-
-.editor-note {
-  margin: 0;
-}
-
-/* Split view: each part's text on the left, its code on the right. The panel
-   grows out of the page column, evenly on both sides, to most of the window. */
-.editor-panel.is-split {
-  margin-inline: min(0px, calc((100% - min(100vw - 3rem, 1480px)) / 2));
-}
-
-.editor-cells.is-split {
-  gap: 0;
-}
-
-.editor-row + .editor-row {
-  margin-top: 2.25rem;
-  padding-top: 2rem;
-  border-top: 1px solid var(--line-soft);
-}
-
-.editor-row {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
-  align-items: start;
-  gap: 1.5rem;
-}
-
-.editor-row-text,
-.editor-row-code {
-  display: flex;
-  min-width: 0;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.editor-row-text .cell-gutter {
-  display: none;
-}
-
-.editor-md .reader-math-display {
-  margin: 0.5rem 0;
-}
-
-.editor-md-table {
-  margin: 8px 0;
-  overflow-x: auto;
-}
-
-.editor-md-table table {
-  border-collapse: collapse;
-  font-size: 0.88rem;
-}
-
-.editor-md-table th,
-.editor-md-table td {
-  padding: 4px 10px;
-  border: 1px solid var(--line-soft);
-  text-align: left;
-}
-
-.editor-md-table th {
-  background: var(--surface-2);
-}
-
-.editor-md a {
-  color: var(--brand-strong);
-}
-
-.editor-output-text {
-  color: var(--ink);
-}
-
-.editor-output-note {
-  margin: 2px 0;
-  color: var(--muted);
-  font-family: var(--font-mono);
-  font-size: 11.5px;
-}
-
-.editor-output-figure {
-  display: block;
-  max-width: 100%;
-  height: auto;
-  margin: 8px auto;
-}
-
-.editor-output .editor-output-error {
-  margin: 4px 0 2px;
-  padding: 8px 10px;
-  border-radius: var(--radius-sm);
-  background: var(--coral-soft);
-  color: var(--ink-2);
-}
-
-.editor-error-line {
-  margin: 0;
-  color: #be123c;
-  font-family: var(--font-mono);
-  font-size: 12px;
+.reader-article .ures-abbr::after {
+  content: attr(data-tip);
+  bottom: calc(100% + 9px);
+  width: max-content;
+  max-width: 350px;
+  padding: 5px 9px;
+  border-radius: 4px;
+  background: #505355;
+  color: #fff;
+  font-size: 14px;
   font-weight: 600;
-  overflow-wrap: anywhere;
-}
-
-.editor-error-hint {
-  margin: 4px 0 0;
-  font-size: 0.8rem;
-  line-height: 1.5;
-}
-
-.editor-traceback summary {
-  margin-top: 4px;
-  color: var(--muted);
-  font-size: 0.75rem;
-  cursor: pointer;
-}
-
-.editor-traceback pre {
-  color: var(--ink-2);
-}
-
-/* The worked solution: folded, read-only, at reading width. */
-.editor-solution-fold {
-  width: 100%;
-  max-width: 920px;
-  margin: 1.5rem auto 0;
-  border: 1px solid color-mix(in srgb, var(--brand) 30%, var(--line));
-  border-radius: var(--radius);
-  background: var(--paper);
-}
-
-.editor-solution-fold > summary {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.75rem 1rem;
-  border-radius: var(--radius);
-  color: var(--brand-strong);
-  font-weight: 700;
-  list-style: none;
-  cursor: pointer;
-  user-select: none;
-}
-
-.editor-solution-fold > summary::-webkit-details-marker {
-  display: none;
-}
-
-.editor-solution-fold > summary svg {
-  width: 1rem;
-  height: 1rem;
-  transition: transform var(--t-fast) var(--ease);
-}
-
-.editor-solution-fold[open] > summary svg {
-  transform: rotate(90deg);
-}
-
-.editor-solution-fold > summary:focus-visible {
-  outline: 2px solid var(--brand);
-  outline-offset: 2px;
-}
-
-.editor-solution-body {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  padding: 0.25rem 1rem 1rem;
-  border-top: 1px solid var(--line-soft);
-}
-
-.editor-solution-body .md-code {
-  margin: 0;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .editor-split-track,
-  .editor-split-track span,
-  .editor-solution-fold > summary svg,
-  .lesson-optional > summary svg {
-    transition: none;
-  }
-}
-
-.editor-row.is-text-only {
-  grid-template-columns: minmax(0, 1fr);
-}
-
-/* An empty code column still takes its half of the row gap. */
-.editor-row.is-text-only .editor-row-code {
-  display: none;
-}
-
-.editor-row.is-text-only .editor-row-text {
-  max-width: 760px;
-}
-
-@media (max-width: 640px) {
-  .editor-cell-markdown .cell-gutter {
-    display: none;
-  }
-}
-
-/* --- glossary page ---------------------------------------------------------- */
-
-.glossary-tools {
-  display: grid;
-  gap: 0.7rem;
-  margin: -0.25rem -0.25rem 0.5rem;
-  padding: 0.25rem;
-  background: var(--panel);
-}
-
-.glossary-tools .search-field {
-  max-width: 28rem;
-}
-
-/* On wide screens the search and letters stay in reach while reading; on a
-   phone three rows of letters would cover too much of the screen. */
-@media (min-width: 720px) {
-  .glossary-tools {
-    position: sticky;
-    top: calc(var(--header-h) + 8px);
-    z-index: 4;
-  }
-}
-
-.glossary-letters {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.15rem;
-}
-
-.glossary-letters[hidden] {
-  display: none;
-}
-
-/* Under a wide-enough screen the letters stay on one row, so the sticky bar
-   stays shorter than the anchors' scroll margin; the row scrolls sideways. */
-@media (max-width: 980px) {
-  .glossary-letters {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    padding-bottom: 0.2rem;
-  }
-}
-
-.glossary-letters a {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 2rem;
-  min-height: 2rem;
-  border-radius: var(--radius-sm);
-  color: var(--ink-2);
-  font-weight: 600;
-  text-decoration: none;
-}
-
-.glossary-letters a:hover {
-  background: var(--brand-soft);
-  color: var(--brand-strong);
-}
-
-.glossary-letters a:focus-visible {
-  background: var(--brand-soft);
-  color: var(--brand-strong);
-  outline: 2px solid var(--brand);
-  outline-offset: 1px;
-}
-
-.glossary-count {
-  margin: 0 0 0.5rem;
-  color: var(--muted);
-  font-size: 0.9rem;
-}
-
-.glossary-group {
-  scroll-margin-top: calc(var(--header-h) + 7rem);
-}
-
-.glossary-letter {
-  margin: 1.5rem 0 0.25rem;
-  padding-bottom: 0.35rem;
-  border-bottom: 1px solid var(--line);
-  color: var(--brand-strong);
-  font-size: 1.15rem;
-}
-
-.glossary-term {
-  padding: 0.9rem 0;
-  border-bottom: 1px solid var(--line-soft);
-  scroll-margin-top: calc(var(--header-h) + 7rem);
-}
-
-.glossary-term:last-child {
-  border-bottom: 0;
-}
-
-.glossary-term.is-target {
-  animation: glossary-flash 1.6s var(--ease);
-}
-
-@keyframes glossary-flash {
-  from { background: var(--brand-soft); }
-  to { background: transparent; }
-}
-
-.glossary-term h3 {
-  margin: 0;
-  font-size: 1.02rem;
   line-height: 1.4;
+  white-space: normal;
 }
 
-.glossary-term h3 a {
-  color: var(--ink);
-  text-decoration: none;
+.reader-article .ures-abbr::before {
+  content: "";
+  bottom: calc(100% + 1px);
+  border: 8px solid transparent;
+  border-top-color: #505355;
+  border-bottom-width: 0;
 }
 
-.glossary-term h3 a:hover,
-.glossary-term h3 a:focus-visible {
-  color: var(--brand-strong);
+.reader-article .ures-abbr:hover::before,
+.reader-article .ures-abbr:hover::after,
+.reader-article .ures-abbr:focus-visible::before,
+.reader-article .ures-abbr:focus-visible::after {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) scale(1);
 }
 
-.glossary-aka {
-  color: var(--muted);
-  font-style: italic;
+.reader-article .ures-abbr:focus-visible {
+  outline: none;
+}
+
+.reader-article .ures-table td.ures-title {
+  white-space: nowrap;
+  color: oklch(0.21 0.034 264.665);
   font-weight: 500;
 }
 
-.glossary-term p {
-  max-width: 72ch;
-  margin: 0.3rem 0 0;
-  color: var(--ink-2);
-  line-height: 1.6;
+.reader-article .ures-title-row {
+  display: flex;
+  align-items: center;
 }
 
-.glossary-module {
-  display: inline-block;
-  margin-top: 0.35rem;
-  color: var(--brand-strong);
-  font-size: 0.88rem;
+.reader-article .ures-title a {
+  color: oklch(0.546 0.245 262.881);
   font-weight: 600;
   text-decoration: none;
 }
 
-.glossary-module::after {
-  content: " →";
-}
-
-.glossary-module:hover,
-.glossary-module:focus-visible {
+.reader-article .ures-title a:hover {
   text-decoration: underline;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .glossary-term.is-target {
-    animation: none;
-  }
-}
-
-/* --- figure zoom (src/app.js): a figure drawn smaller than its size ------- */
-
-@media (hover: hover) and (pointer: fine) {
-  .lesson-figure.is-zoomable img {
-    cursor: zoom-in;
-  }
-}
-
-.lesson-figure.is-zoomable img:focus-visible {
-  outline: 2px solid var(--brand);
-  outline-offset: 3px;
-}
-
-dialog.figure-zoom {
-  width: 100vw;
-  max-width: none;
-  height: calc(100dvh / var(--page-zoom, 1));
-  max-height: none;
-  margin: 0;
-  padding: 1rem;
-  border: 0;
-  background: var(--paper);
-  overflow: auto;
-  cursor: zoom-out;
-}
-
-dialog.figure-zoom::backdrop {
-  background: var(--paper);
-}
-
-dialog.figure-zoom[open] {
-  display: flex;
-}
-
-/* Auto margins centre the figure both ways and, unlike centring the flex
-   line, never push an overflowing side out of reach of the scroll. */
-dialog.figure-zoom img {
-  display: block;
+.reader-article .ures-star {
   flex: none;
-  max-width: none;
-  height: auto;
-  margin: auto;
+  width: 1rem;
+  height: 1rem;
+  color: oklch(0.707 0.165 254.624);
 }
 
-dialog.figure-zoom:focus {
+.reader-article .ures-title a.is-starred {
+  padding-left: 0.25rem;
+}
+
+.reader-article .ures-table td.ures-note {
+  width: 100%;
+  color: oklch(0.551 0.027 264.364);
+}
+
+.reader-article .ures-note p {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+.reader-article .ures-table td.ures-more {
+  padding: 0 0.5rem 0 0;
+  text-align: center;
+}
+
+.reader-article .ures-more-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 0;
+  border-radius: 9999px;
+  background: transparent;
+  color: oklch(0.707 0.022 261.325);
+  cursor: pointer;
+}
+
+.reader-article .ures-more-button:hover {
+  color: oklch(0.551 0.027 264.364);
+}
+
+.reader-article .ures-more-button:focus-visible {
+  outline: 2px solid oklch(0.511 0.262 276.966);
+}
+
+.reader-article .ures-more-button svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .reader-article .ures-table th {
+    padding: 0.75rem 1.5rem;
+  }
+
+  .reader-article .ures-table td.ures-status {
+    padding-left: 1.5rem;
+  }
+
+  .reader-article .ures-title a {
+    padding-left: 1.5rem;
+  }
+
+  .reader-article .ures-title a.is-starred {
+    padding-left: 0.5rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .reader-article .ures-scroll {
+    margin: -0.5rem -1rem;
+    padding: 0.5rem 1rem;
+  }
+
+  .reader-article .ures-box {
+    border-radius: 0.5rem;
+  }
+
+  .reader-article .ures-table td.ures-more {
+    padding-right: 0.75rem;
+  }
+}
+
+@media (max-width: 767px) {
+  .reader-article .ures {
+    margin-left: -1rem;
+    margin-right: -1rem;
+  }
+}
+
+/* the popovers: tippy's light theme */
+.ures-pop {
+  position: absolute;
+  z-index: 9999;
+  border-radius: 4px;
+  background: #fff;
+  color: #26323d;
+  font-family: var(--font-reader);
+  box-shadow: 0 0 20px 4px rgba(154, 161, 177, 0.15), 0 4px 80px -8px rgba(36, 40, 47, 0.25),
+    0 4px 4px -2px rgba(91, 94, 105, 0.15);
+  animation: ures-fade 300ms;
+}
+
+.ures-pop[hidden] {
+  display: none;
+}
+
+@keyframes ures-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.ures-pop-arrow {
+  position: absolute;
+  top: -8px;
+  width: 16px;
+  height: 8px;
+}
+
+.ures-pop-arrow::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  border: 8px solid transparent;
+  border-top-width: 0;
+  border-bottom-color: #fff;
+}
+
+.ures-status-pop ul {
+  width: 14rem;
+  margin: 0;
+  padding: 0.25rem 0;
+  overflow: auto;
+  border-radius: 0.375rem;
+  list-style: none;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
   outline: none;
 }
 
-/* Wide screens fit the whole figure; phones show it at its size to pan. */
-@media (min-width: 900px) {
-  dialog.figure-zoom img {
-    max-width: 100%;
-    max-height: calc(100dvh / var(--page-zoom, 1) - 2rem);
-    width: auto !important;
-  }
+.ures-status-pop li {
+  position: relative;
+  margin: 0;
+  padding: 0.5rem 1rem 0.5rem 2.5rem;
+  color: oklch(0.21 0.034 264.665);
+  cursor: default;
+  user-select: none;
+}
+
+.ures-status-pop li.is-active {
+  background: oklch(0.511 0.262 276.966);
+  color: #fff;
+}
+
+.ures-option-label {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-weight: 400;
+}
+
+.ures-option-icon {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  padding-left: 0.75rem;
+}
+
+.ures-option-icon svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.ures-option-icon.is-reading { color: oklch(0.905 0.182 98.111); }
+.ures-option-icon.is-practicing { color: oklch(0.705 0.213 47.604); }
+.ures-option-icon.is-complete { color: oklch(0.792 0.209 151.711); }
+.ures-option-icon.is-skipped { color: oklch(0.707 0.165 254.624); }
+.ures-option-icon.is-reviewing { color: oklch(0.637 0.237 25.331); }
+.ures-option-icon.is-ignored { color: oklch(0.714 0.203 305.504); }
+
+.ures-status-pop li.is-active .ures-option-icon {
+  color: #fff;
+}
+
+.ures-more-pop {
+  padding: 5px 9px;
+}
+
+.ures-more-pop button {
+  display: block;
+  width: calc(100% + 1rem);
+  margin: 0 -0.5rem;
+  padding: 0.5rem 1rem;
+  border: 0;
+  background: transparent;
+  color: oklch(0.373 0.034 259.733);
+  font: inherit;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.ures-more-pop button:hover,
+.ures-more-pop button:focus-visible {
+  background: oklch(0.967 0.003 264.542);
+  color: oklch(0.21 0.034 264.665);
+  outline: none;
+}
+
+/* --- glossary ----------------------------------------------------------------
+   Terms as the site's resource cards, one panel per letter. */
+
+.glossary-tools .toolbar {
+  display: grid;
+  gap: 1rem;
+}
+
+.glossary-tools .filter-row .filter-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 38px;
+  padding: 0.4rem 0.7rem;
+  text-decoration: none;
+}
+
+.glossary-count {
+  margin: 0.9rem 0 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.glossary-list {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: 1.25rem;
+}
+
+.glossary-letter {
+  scroll-margin-top: calc(var(--header-h) + 16px);
+}
+
+.glossary-card {
+  scroll-margin-top: calc(var(--header-h) + 16px);
+}
+
+.glossary-card .glossary-aka {
+  margin-top: -0.45rem;
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 600;
+}
+
+.glossary-card:target {
+  border-color: var(--brand);
+  box-shadow: 0 0 0 4px var(--brand-ring);
 }

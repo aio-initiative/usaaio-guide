@@ -1,7 +1,7 @@
-// The glossary: B's 121 terms (verbatim, one corrected), A's definition-bank entries that B lacks, and MLP terms
-// taken from the MLP lesson. moduleId is an A module id, or null when A has no module for the term yet.
+// The glossary page's terms: { id, term, aka, definition, moduleId, tags }.
+// moduleId names the module that teaches the term. Rendered by src/glossary.js.
 (function () {
-  window.AIO_GLOSSARY = [
+  window.AIO_GLOSSARY_TERMS = [
     {
       "id": "activation-function",
       "term": "Activation Function",
@@ -31,7 +31,7 @@
       "term": "AdamW",
       "aka": null,
       "definition": "Adam with decoupled weight decay. In regular Adam, L2 regularization interacts weirdly with the LR-scaling term. AdamW applies weight decay as a separate step and is the default in modern transformer training.",
-      "moduleId": "advanced-optimization",
+      "moduleId": "optimization-adam-sgd",
       "tags": [
         "optimizer",
         "regularization",
@@ -43,7 +43,7 @@
       "term": "Adjusted Rand index",
       "aka": "ARI",
       "definition": "Compares two partitions of the same points pair by pair, asking whether they agree on putting each pair together or apart, and corrects for the agreement chance alone would give. It is 1 for identical partitions, about 0 for random ones, and negative when worse than random. Landmine: plain accuracy against cluster IDs can score a perfect clustering at zero, because the IDs are arbitrary, and ARI never looks at them.",
-      "moduleId": "clustering",
+      "moduleId": "k-means-clustering",
       "tags": [
         "clustering",
         "evaluation",
@@ -55,7 +55,7 @@
       "term": "Advantage",
       "aka": null,
       "definition": "How much better an action is than what the policy normally does in that state: A(s,a) = Q(s,a) - V(s). Subtracting V costs nothing in bias and collapses the variance, which is why raw returns are almost never used directly. Landmine: an advantage is defined against the current policy, so it goes stale the instant you update.",
-      "moduleId": null,
+      "moduleId": "policy-gradient-methods",
       "tags": [
         "reinforcement-learning",
         "advantage",
@@ -67,7 +67,7 @@
       "term": "Adversarial example",
       "aka": null,
       "definition": "An input perturbed by an amount too small to see that flips the model prediction, found by taking the gradient of the loss with respect to the INPUT and stepping along it. Landmine: an attack failing does not mean a model is robust, it often means the defence hid the gradient.",
-      "moduleId": null,
+      "moduleId": "computer-vision-classification-augmentation",
       "tags": [
         "adversarial",
         "robustness",
@@ -80,7 +80,7 @@
       "term": "ALiBi",
       "aka": "Attention with Linear Biases",
       "definition": "Adds -m(i - j) to the attention logit between query i and key j, with a fixed slope m per head and no learned parameters. Inside a softmax that is a multiplicative decay of e^(-m) per step of distance, which is why it carries over to linear attention as a decayed recurrence. Landmine: it works with a KV cache, since the bias for a new query is computed from offsets when the query arrives.",
-      "moduleId": "relative-position-rope-positional-methods",
+      "moduleId": "positional-encoding-rope",
       "tags": [
         "transformers",
         "positional-encoding",
@@ -115,7 +115,7 @@
       "term": "Autograd",
       "aka": null,
       "definition": "Automatic differentiation implemented by tracking every operation on tensors and replaying the reverse-mode chain rule on .backward(). PyTorch’s defining feature: no real model needs a hand-written gradient.",
-      "moduleId": "pytorch-tensors-autograd",
+      "moduleId": "pytorch-essentials",
       "tags": [
         "pytorch",
         "autodiff",
@@ -139,7 +139,7 @@
       "term": "Bagging",
       "aka": null,
       "definition": "Bootstrap AGGregatING: train many high-variance predictors (e.g. deep decision trees) on bootstrap resamples of the data and average their predictions. Reduces variance without changing bias. Random forests are bagging + random feature subsets.",
-      "moduleId": "tree-based-models-ensembles",
+      "moduleId": "ensembles-bagging-boosting",
       "tags": [
         "ensembles",
         "bagging",
@@ -152,7 +152,7 @@
       "term": "Batch Normalization",
       "aka": "BatchNorm",
       "definition": "Normalize each activation dimension over the mini-batch (subtract mean, divide by std), then scale/shift by learned parameters. Speeds up training, but leaks batch statistics: hence LayerNorm is preferred in Transformers.",
-      "moduleId": "neural-network-regularization-dropout-batchnorm",
+      "moduleId": "normalization",
       "tags": [
         "normalization",
         "batch-norm",
@@ -176,7 +176,7 @@
       "term": "Beam search",
       "aka": null,
       "definition": "Decoding that keeps the B most probable partial sequences by total log-probability at every step and extends all of them. It finds sequences greedy decoding misses when the best first token does not start the best sequence. Landmine: for open-ended text the most probable sequence is often dull and repetitive, which is why chat models sample instead.",
-      "moduleId": "gpt-causal-lm",
+      "moduleId": "transformer-architectures-gpt-autoregressive",
       "tags": [
         "decoding",
         "generation",
@@ -188,7 +188,7 @@
       "term": "Bellman equation",
       "aka": null,
       "definition": "Express a state’s value as immediate reward plus the discounted value of what follows. The inner sum averages over next states; the outer sum averages over the policy’s actions. Replacing the outer average with a maximum gives the optimality equation.",
-      "moduleId": "reinforcement-learning",
+      "moduleId": "markov-decision-processes",
       "tags": [
         "reinforcement-learning"
       ]
@@ -210,7 +210,7 @@
       "term": "Bias-Variance Tradeoff",
       "aka": null,
       "definition": "Expected test error decomposes into bias² (systematic error from a too-simple model) + variance (sensitivity to the training set) + irreducible noise. High-capacity models have low bias, high variance. Regularization trades one for the other.",
-      "moduleId": "bias-variance-cross-validation",
+      "moduleId": "bias-variance-model-selection",
       "tags": [
         "generalization",
         "overfitting",
@@ -222,7 +222,7 @@
       "term": "BPE",
       "aka": "Byte-Pair Encoding",
       "definition": "A subword tokenizer built by iteratively merging the most frequent adjacent symbol pair. Compresses vocabulary while keeping rare words representable. Modern LLMs use byte-level BPE variants (e.g. GPT-2’s tokenizer).",
-      "moduleId": "natural-language-processing-tokenization-embeddings",
+      "moduleId": "tokenization",
       "tags": [
         "tokenization",
         "nlp",
@@ -269,7 +269,7 @@
       "term": "Causal Mask",
       "aka": null,
       "definition": "A boolean/attention mask that zeroes out (or -∞-fills) attention weights from position i to positions j > i, so a token can only attend to the past. Turns bidirectional attention into an autoregressive model.",
-      "moduleId": "gpt-causal-lm",
+      "moduleId": "transformer-architectures-gpt-autoregressive",
       "tags": [
         "attention",
         "autoregression",
@@ -281,7 +281,7 @@
       "term": "CBOW",
       "aka": "Continuous Bag of Words",
       "definition": "The other word2vec architecture: average the context embeddings and predict the centre word, the mirror of skip-gram. Roughly 2W times cheaper, since it makes one training example per position rather than one per centre-context pair. Landmine: the correct gradient divides each context word update by 2W, and word2vec.c, Gensim and fastText all left that division out. With the correct update CBOW matches skip-gram (Irsoy et al., 2021), so the folklore that skip-gram wins on rare words owes more to that bug than to the method.",
-      "moduleId": "natural-language-processing-tokenization-embeddings",
+      "moduleId": "word-embeddings",
       "tags": [
         "nlp",
         "embeddings",
@@ -315,7 +315,7 @@
       "term": "Condition Number",
       "aka": null,
       "definition": "A measure of how sensitive the output of a function is to changes in the input. A high condition number indicates that small changes in the input can lead to large changes in the output (lower is better).",
-      "moduleId": "advanced-optimization",
+      "moduleId": "matrix-norms-conditioning",
       "tags": [
         "linear-algebra",
         "condition-number",
@@ -327,7 +327,7 @@
       "term": "Contraction mapping",
       "aka": "Banach fixed-point theorem",
       "definition": "A map that shrinks distances by a uniform factor smaller than one. On a nonempty complete metric space, a contraction mapping the space into itself has one fixed point, and repeated application converges to it. Discounted Bellman updates use this result to justify value iteration.",
-      "moduleId": "reinforcement-learning",
+      "moduleId": "markov-decision-processes",
       "tags": [
         "reinforcement-learning",
         "analysis"
@@ -338,7 +338,7 @@
       "term": "Convex Function",
       "aka": null,
       "definition": "f(λx + (1-λ)y) ≤ λf(x) + (1-λ)f(y) for all λ in [0,1]. Local minima is the global minima. MSE, logistic loss, and hinge loss are convex. Neural-net losses are not.",
-      "moduleId": "advanced-optimization",
+      "moduleId": "convex-optimization",
       "tags": [
         "optimization",
         "convexity"
@@ -372,7 +372,7 @@
       "term": "Cosine Similarity",
       "aka": null,
       "definition": "cos(θ) = u·v / (‖u‖ ‖v‖). Measures alignment (ignoring magnitude) of two vectors. The standard similarity metric for word/sentence embeddings.",
-      "moduleId": "natural-language-processing-tokenization-embeddings",
+      "moduleId": "word-embeddings",
       "tags": [
         "embeddings",
         "similarity",
@@ -396,7 +396,7 @@
       "term": "Cross-entropy loss",
       "aka": null,
       "definition": "The KL divergence between the label distribution and the model’s predicted distribution, plus a constant, the entropy of the labels. For one-hot labels, it’s -log(p_correct). The right loss for classification: gradients scale with 1 − p_correct, so confident wrong predictions are penalized heavily.",
-      "moduleId": "information-theory-core",
+      "moduleId": "entropy-kl-divergence",
       "tags": [
         "loss-functions",
         "classification",
@@ -408,7 +408,7 @@
       "term": "Cross-Validation",
       "aka": "CV",
       "definition": "Estimate generalization by rotating a slice of the data as the validation set. k-fold: split into k folds, train k times, take average. Low-cost preventative measure to picking a lucky train/test split.",
-      "moduleId": "bias-variance-cross-validation",
+      "moduleId": "bias-variance-model-selection",
       "tags": [
         "validation",
         "model-selection",
@@ -455,7 +455,7 @@
       "term": "Diffusion model",
       "aka": null,
       "definition": "A generative model that learns to denoise noisy data generated through the forward process. Forward process gradually adds Gaussian noise. The model learns to reverse it at random time steps. Stable Diffusion, DALL·E 2, Sora.",
-      "moduleId": "generative-adding-noise",
+      "moduleId": "diffusion-models",
       "tags": [
         "diffusion",
         "generative-models",
@@ -469,7 +469,7 @@
       "term": "Dropout",
       "aka": null,
       "definition": "During training, randomly zero out each activation with probability p, and scale surviving activations by 1/(1-p) (inverted dropout). At test time, no dropout. Prevents model from relying on specific neurons.",
-      "moduleId": "neural-network-regularization-dropout-batchnorm",
+      "moduleId": "neural-network-regularization",
       "tags": [
         "regularization",
         "dropout"
@@ -516,7 +516,7 @@
       "term": "Embedding",
       "aka": null,
       "definition": "A learned map from discrete IDs (tokens, users, items) to dense vectors. Similarity in the vector space captures semantic similarity. The lookup table is nn.Embedding in PyTorch.",
-      "moduleId": "natural-language-processing-tokenization-embeddings",
+      "moduleId": "word-embeddings",
       "tags": [
         "embeddings",
         "representation-learning"
@@ -527,7 +527,7 @@
       "term": "Ensemble",
       "aka": null,
       "definition": "A prediction combining multiple (usually low-complexity) models (average, majority vote, stacking). Almost always beats a single model, bagging reduces variance, boosting reduces bias. The logic is similar to the \"wisdom of the crowd:\" many weak predictors can combine to a strong predictor.",
-      "moduleId": "tree-based-models-ensembles",
+      "moduleId": "ensembles-bagging-boosting",
       "tags": [
         "ensembles",
         "bagging",
@@ -539,7 +539,7 @@
       "term": "Entropy",
       "aka": null,
       "definition": "Average surprise of a distribution, H(p) = -sum p log p, maximal for uniform and zero for deterministic. It is the floor on the cost of encoding samples from p, which is why cross-entropy can never beat it. Landmine: entropy is a property of the distribution, not of any one sample.",
-      "moduleId": "information-theory-core",
+      "moduleId": "entropy-kl-divergence",
       "tags": [
         "information-theory",
         "entropy",
@@ -551,7 +551,7 @@
       "term": "Epoch",
       "aka": null,
       "definition": "One full pass over the training set. Modern deep learning counts \"steps\" or \"tokens seen\" instead. Large models rarely finish even one epoch of their pretraining data.",
-      "moduleId": null,
+      "moduleId": "model-training",
       "tags": [
         "training",
         "terminology"
@@ -572,7 +572,7 @@
       "term": "Exposure bias",
       "aka": null,
       "definition": "The mismatch between training with teacher forcing, where every position sees the true prefix, and generation, where the model conditions on its own earlier outputs. An early mistake puts the model somewhere it never trained, and errors can compound.",
-      "moduleId": "sequence-models-transfer-learning",
+      "moduleId": "recurrent-neural-networks",
       "tags": [
         "language-models",
         "teacher-forcing",
@@ -584,7 +584,7 @@
       "term": "Fine-tuning",
       "aka": null,
       "definition": "Train a pretrained model further on task-specific data. Full fine-tuning updates all parameters. Parameter-efficient methods (LoRA, adapters) update only a small subset (freezing the other parameters).",
-      "moduleId": "sequence-models-transfer-learning",
+      "moduleId": "fine-tuning-adaptation",
       "tags": [
         "transfer-learning",
         "fine-tuning",
@@ -596,7 +596,7 @@
       "term": "FlashAttention",
       "aka": null,
       "definition": "An exact attention implementation that never writes the n-by-n score matrix to HBM, tiling the computation in SRAM and using the online-softmax rescaling identity. Landmine: it does not reduce FLOPs and is not an approximation, it reduces memory traffic, which is what actually costs you.",
-      "moduleId": "efficient-attention-long-context",
+      "moduleId": "flash-attention",
       "tags": [
         "attention",
         "flash-attention",
@@ -669,7 +669,7 @@
       "term": "GloVe",
       "aka": "Global Vectors",
       "definition": "Word embeddings fitted so that a word vector dotted with a context vector, plus two biases, approximates the log of the co-occurrence count, by least squares weighted with f(x) = min((x/100)^0.75, 1). Without the weights and biases it is exactly a truncated SVD of the log-count matrix. The published vectors are the sum of the word and context vectors.",
-      "moduleId": "natural-language-processing-tokenization-embeddings",
+      "moduleId": "word-embeddings",
       "tags": [
         "nlp",
         "embeddings",
@@ -681,7 +681,7 @@
       "term": "GQA",
       "aka": "Grouped-Query Attention",
       "definition": "Grouped-query attention: several query heads share one key/value head, shrinking the KV cache by the group factor. Sits between full multi-head and multi-query, and an existing MHA checkpoint can be uptrained into it cheaply. Landmine: it shrinks the cache, not the number of query heads.",
-      "moduleId": "efficient-kv-cache",
+      "moduleId": "gqa-mla-attention-complexity",
       "tags": [
         "attention",
         "gqa",
@@ -752,7 +752,7 @@
       "term": "Hungarian algorithm",
       "aka": null,
       "definition": "Solves the assignment problem exactly: given a table of scores, it finds the one-to-one matching of rows to columns with the best total, in polynomial time. SciPy ships it as linear_sum_assignment. It matches cluster IDs to classes before scoring, and predicted boxes to ground truth in DETR-style detectors.",
-      "moduleId": null,
+      "moduleId": "object-detection-fpn-yolo",
       "tags": [
         "clustering",
         "evaluation",
@@ -788,7 +788,7 @@
       "term": "Initialization",
       "aka": null,
       "definition": "The process of setting the initial values of the parameters in a machine learning model. Good initialization can lead to faster convergence and better performance. Common strategies include Xavier/Glorot initialization (for sigmoid and tanh activations) and He initialization (for ReLU networks).",
-      "moduleId": null,
+      "moduleId": "neural-networks-perceptrons-mlps-activations",
       "tags": [
         "initialization",
         "neural-networks",
@@ -823,7 +823,7 @@
       "term": "Jensen inequality",
       "aka": null,
       "definition": "For a convex f and weights summing to 1, f(E[X]) <= E[f(X)]. The convexity definition extended from two points to any number. Equality holds only when f is affine or every input is equal, so observing the bound met tells you the inputs were all equal. Three results in this guide are one line of Jensen each: AM-GM from log, Gibbs (KL >= 0) from -log, and the ELBO.",
-      "moduleId": "advanced-optimization",
+      "moduleId": "convex-optimization",
       "tags": [
         "optimization",
         "convexity",
@@ -835,7 +835,7 @@
       "term": "k-fold Cross-Validation",
       "aka": null,
       "definition": "Cross-validation (CV) with k folds. k=5 or 10 is standard. k=n is leave-one-subject-out (LOSO) CV, unbiased but high-variance and slow.",
-      "moduleId": "bias-variance-cross-validation",
+      "moduleId": "bias-variance-model-selection",
       "tags": [
         "cross-validation",
         "k-fold"
@@ -846,7 +846,7 @@
       "term": "k-means",
       "aka": null,
       "definition": "Cluster points by alternating: assign each point to the nearest centroid, then move each centroid to the mean of its assigned points. Lloyd’s algorithm. Monotone descent, no guarantee of global optimum: use k-means++ initialization.",
-      "moduleId": "clustering",
+      "moduleId": "k-means-clustering",
       "tags": [
         "clustering",
         "k-means",
@@ -870,7 +870,7 @@
       "term": "KL divergence",
       "aka": "Kullback-Leibler",
       "definition": "KL(p‖q) = Σ p log(p/q). \"How much information is lost using q to code samples from p.\" Not symmetric, not a metric. Cross-entropy = H(p) + KL(p‖q).",
-      "moduleId": "information-theory-core",
+      "moduleId": "entropy-kl-divergence",
       "tags": [
         "probability",
         "information-theory",
@@ -882,7 +882,7 @@
       "term": "kNN",
       "aka": "k-Nearest Neighbors",
       "definition": "Predict the majority label (or mean value) of the k closest training points. Zero training time, expensive at inference. Curse of dimensionality is brutal past ~20 features.",
-      "moduleId": "decision-trees-knn",
+      "moduleId": "k-nearest-neighbours",
       "tags": [
         "knn",
         "classification",
@@ -894,7 +894,7 @@
       "term": "KV cache",
       "aka": null,
       "definition": "The stored keys and values for every past token, so autoregressive decoding does not recompute them each step. Causal masking is what makes this valid: a key computed at step t cannot change later. Landmine: it grows linearly with both context length and batch size, and decoding is memory-bound, so cache size is latency.",
-      "moduleId": "efficient-attention-long-context",
+      "moduleId": "kv-caching",
       "tags": [
         "inference",
         "kv-cache",
@@ -907,7 +907,7 @@
       "term": "Label propagation",
       "aka": null,
       "definition": "Semi-supervised learning on a similarity graph: repeatedly replace every point with the weighted average of the label distributions of its neighbours, then reset the labeled points. The fixed point has a closed form, and its entry for class c is the probability that a random walk from the point reaches a class-c label first. Landmine: on images, raw-pixel distances make a poor graph, so propagate over a learned representation.",
-      "moduleId": null,
+      "moduleId": "semi-supervised-learning",
       "tags": [
         "semi-supervised",
         "graphs",
@@ -919,7 +919,7 @@
       "term": "Lasso",
       "aka": null,
       "definition": "Least squares with an L1 penalty, lambda times the sum of absolute weights. The corner of |w| at zero sets weights exactly to zero, so it selects features as it fits, and on a single coordinate it is soft-thresholding, sign(z) max(|z| - lambda, 0). Landmine: among correlated features it keeps one more or less arbitrarily, and scikit-learn scales its penalty differently from Ridge.",
-      "moduleId": "linear-logistic-regression",
+      "moduleId": "linear-regression",
       "tags": [
         "regression",
         "regularization",
@@ -965,7 +965,7 @@
       "term": "Layer normalization",
       "aka": "LayerNorm",
       "definition": "Normalize each token’s features (mean/std over the feature dim), then scale/shift by learned parameters. Doesn’t depend on batch statistics: the reason Transformers use it, not BatchNorm.",
-      "moduleId": "neural-network-regularization-dropout-batchnorm",
+      "moduleId": "normalization",
       "tags": [
         "normalization",
         "layernorm",
@@ -1011,7 +1011,7 @@
       "term": "Logistic regression",
       "aka": null,
       "definition": "A linear model with a sigmoid output, trained by minimizing binary cross-entropy. The negative log-likelihood is convex, so gradient descent finds the global minimum. The gateway ML model.",
-      "moduleId": "linear-logistic-regression",
+      "moduleId": "logistic-regression",
       "tags": [
         "classification",
         "logistic-regression",
@@ -1023,7 +1023,7 @@
       "term": "Logit",
       "aka": "score",
       "definition": "An unnormalized score before sigmoid or softmax; in binary probability, the log-odds. Sigmoid turns a binary logit back into a probability. In multiclass models, “logits” means the scores passed to softmax; their differences determine the class probability ratios.",
-      "moduleId": "linear-logistic-regression",
+      "moduleId": "logistic-regression",
       "tags": [
         "classification",
         "softmax",
@@ -1035,7 +1035,7 @@
       "term": "LoRA",
       "aka": "Low-Rank Adaptation",
       "definition": "A fine-tuning method: freeze the pretrained weights W and learn a low-rank update BA (with rank r much less than d). Tiny extra params, big quality wins vs. full fine-tuning at a fraction of the memory.",
-      "moduleId": null,
+      "moduleId": "fine-tuning-adaptation",
       "tags": [
         "fine-tuning",
         "peft",
@@ -1059,7 +1059,7 @@
       "term": "Markov property",
       "aka": null,
       "definition": "Given the current state, earlier history provides no extra information about the next state.",
-      "moduleId": "reinforcement-learning",
+      "moduleId": "markov-decision-processes",
       "tags": [
         "reinforcement-learning",
         "probability"
@@ -1070,7 +1070,7 @@
       "term": "Mixture of Experts",
       "aka": "MoE",
       "definition": "Replaces one FFN with N experts plus a router that sends each token to the top k, so parameters scale with N while per-token FLOPs scale with k. Landmine: memory scales with TOTAL parameters even though compute scales with active ones, and routing collapses onto a few experts unless it is explicitly balanced.",
-      "moduleId": null,
+      "moduleId": "transformer-block",
       "tags": [
         "moe",
         "sparsity",
@@ -1129,7 +1129,7 @@
       "term": "Mutual information",
       "aka": null,
       "definition": "How much learning one variable tells you about another, I(X, Y) = H(X) - H(X|Y), equivalently the KL divergence between the joint and the product of the marginals. Decision-tree information gain is exactly this quantity. Landmine: it is symmetric, despite the causal language people use around it.",
-      "moduleId": "information-theory-core",
+      "moduleId": "mutual-information",
       "tags": [
         "information-theory",
         "mutual-information",
@@ -1200,7 +1200,7 @@
       "term": "Overfitting",
       "aka": null,
       "definition": "Training loss keeps dropping while validation loss rises: the model is memorizing rather than generalizing. Counter with regularization, more data, less capacity, or early stopping.",
-      "moduleId": "bias-variance-cross-validation",
+      "moduleId": "bias-variance-model-selection",
       "tags": [
         "generalization",
         "overfitting",
@@ -1236,7 +1236,7 @@
       "term": "Perplexity",
       "aka": null,
       "definition": "Two raised to an entropy, which turns a distribution into an effective count. In t-SNE it is the target number of neighbours each point attends to, set instead of the per-point Gaussian bandwidth. Landmine: the same word means effective vocabulary size for a language model, so always check which sense is meant.",
-      "moduleId": "nonlinear-dimensionality-reduction",
+      "moduleId": "manifold-learning-tsne",
       "tags": [
         "t-sne",
         "perplexity",
@@ -1249,7 +1249,7 @@
       "term": "Policy gradient",
       "aka": null,
       "definition": "Optimising a policy directly by the identity grad E[R] = E[grad log pi times R], which turns an integral you cannot compute into an expectation you can sample. Every dynamics term drops out when you expand it, which is what makes the method model-free. Landmine: it is on-policy, so data is stale the moment you update.",
-      "moduleId": null,
+      "moduleId": "policy-gradient-methods",
       "tags": [
         "reinforcement-learning",
         "policy-gradient",
@@ -1262,7 +1262,7 @@
       "term": "Positional encoding",
       "aka": null,
       "definition": "Attention compares tokens by their contents only, and a weighted sum is the same in any order, so Transformers add per-position vectors to embed order. Options: fixed sinusoids (original), learned embeddings (BERT), RoPE (modern LLMs).",
-      "moduleId": "relative-position-rope-positional-methods",
+      "moduleId": "positional-encoding-rope",
       "tags": [
         "transformers",
         "positional-encoding"
@@ -1284,7 +1284,7 @@
       "term": "Pretraining",
       "aka": null,
       "definition": "Train a model on a large, generic dataset before fine-tuning on the downstream task. For LLMs: next-token prediction on trillions of tokens. Everything downstream is a rounding error in compute compared to this.",
-      "moduleId": "sequence-models-transfer-learning",
+      "moduleId": "pretraining-objectives",
       "tags": [
         "pretraining",
         "transfer-learning",
@@ -1296,7 +1296,7 @@
       "term": "PyTorch",
       "aka": null,
       "definition": "The dominant deep-learning framework. Dynamic (\"define-by-run\") graphs, first-class Python, autograd, and a huge ecosystem. What every notebook in this guide is written in.",
-      "moduleId": "pytorch-tensors-autograd",
+      "moduleId": "pytorch-essentials",
       "tags": [
         "pytorch",
         "framework"
@@ -1307,7 +1307,7 @@
       "term": "Q-learning",
       "aka": null,
       "definition": "Learns the optimal action-value function by bootstrapping off the max over next actions, regardless of the policy actually generating the data. Off-policy, so it learns the optimal policy while behaving exploratorily. Landmine: SARSA looks almost identical but bootstraps off the action actually taken, and converges somewhere different.",
-      "moduleId": "reinforcement-learning",
+      "moduleId": "temporal-difference-learning",
       "tags": [
         "reinforcement-learning",
         "q-learning",
@@ -1332,7 +1332,7 @@
       "term": "R-squared",
       "aka": "Coefficient of determination",
       "definition": "One minus the squared error divided by the squared error of predicting the mean of the data being scored. It is 1 for a perfect fit and 0 for that constant, and on test data it can be any negative number. Landmine: a constant fitted on training data scores below zero whenever the target drifts, by exactly the squared drift over the test variance.",
-      "moduleId": "linear-logistic-regression",
+      "moduleId": "linear-regression",
       "tags": [
         "regression",
         "metrics",
@@ -1356,7 +1356,7 @@
       "term": "Regularization",
       "aka": null,
       "definition": "Any technique that shrinks the effective hypothesis space to fight overfitting. L2 (weight decay), L1 (sparsity), dropout, early stopping, data augmentation: all count.",
-      "moduleId": "neural-network-regularization-dropout-batchnorm",
+      "moduleId": "neural-network-regularization",
       "tags": [
         "regularization",
         "generalization"
@@ -1391,7 +1391,7 @@
       "term": "Ridge regression",
       "aka": null,
       "definition": "Least squares with an L2 penalty: min ‖Aᴅ-b‖² + λ‖ᴅ‖². Closed form: (AᵀA + λI)⁻¹Aᵀb. Always invertible for λ > 0.",
-      "moduleId": "linear-logistic-regression",
+      "moduleId": "linear-regression",
       "tags": [
         "regression",
         "regularization",
@@ -1403,7 +1403,7 @@
       "term": "RMSE",
       "aka": "Root mean squared error",
       "definition": "The square root of the mean squared error, in the units of the target. It ranks models exactly as MSE does and weights large errors heavily. Landmine: pooled over several targets it is dominated by whichever target has the largest scale.",
-      "moduleId": "linear-logistic-regression",
+      "moduleId": "linear-regression",
       "tags": [
         "regression",
         "metrics",
@@ -1415,7 +1415,7 @@
       "term": "RMSNorm",
       "aka": null,
       "definition": "LayerNorm with the mean subtraction removed, keeping only the rescaling by the root mean square. Cheaper and empirically as good, which is why most current large language models use it. Landmine: it is exactly LayerNorm when the input is already zero-mean, and differs precisely by giving up shift-invariance.",
-      "moduleId": null,
+      "moduleId": "normalization",
       "tags": [
         "normalization",
         "rmsnorm",
@@ -1440,24 +1440,12 @@
       "term": "RoPE",
       "aka": "Rotary Position Embedding",
       "definition": "Rotary position embedding: rotate q and k by an angle proportional to position, so that because rotations are orthogonal and additive the attention score depends only on the offset. Applied absolutely, consumed relatively, and cache-compatible because keys are rotated once. Landmine: it is applied to q and k only, never to v.",
-      "moduleId": "relative-position-rope-positional-methods",
+      "moduleId": "positional-encoding-rope",
       "tags": [
         "positional-encoding",
         "rope",
         "attention",
         "long-context"
-      ]
-    },
-    {
-      "id": "seasonal-naive-forecast",
-      "term": "Seasonal naive forecast",
-      "aka": null,
-      "definition": "Predict each future value with the value one season earlier, such as the same weekday last week. It needs no training, and it is the baseline a forecasting model must beat before it has learned anything.",
-      "moduleId": null,
-      "tags": [
-        "time-series",
-        "forecasting",
-        "baselines"
       ]
     },
     {
@@ -1513,7 +1501,7 @@
       "term": "Spectral radius",
       "aka": null,
       "definition": "The largest absolute value among the eigenvalues of a square matrix. It sets how fast long products grow or shrink, since the k-th root of the norm of A^k tends to it (Gelfand). Landmine: for a matrix that is not symmetric it can sit far below the largest singular value, so a bound in the largest singular value can be off by many orders of magnitude over many steps.",
-      "moduleId": "sequence-models-transfer-learning",
+      "moduleId": "recurrent-neural-networks",
       "tags": [
         "linear-algebra",
         "eigenvalues",
@@ -1559,7 +1547,7 @@
       "term": "t-SNE",
       "aka": null,
       "definition": "A neighbour-preserving embedding that matches a Gaussian neighbour distribution in high dimensions to a heavy-tailed Student-t one in two, minimising forward KL. Landmine: because forward KL barely penalises distant pairs, cluster sizes and between-cluster distances in the plot carry no information.",
-      "moduleId": "nonlinear-dimensionality-reduction",
+      "moduleId": "manifold-learning-tsne",
       "tags": [
         "t-sne",
         "dimensionality-reduction",
@@ -1595,7 +1583,7 @@
       "term": "Teacher forcing",
       "aka": null,
       "definition": "Training a sequence model on the true prefix at every position rather than on its own predictions, which together with a causal mask gives all predictions in one pass. In code it is a one-token shift, inputs tokens[:-1] and targets tokens[1:]. Landmine: forget the shift and the model learns to copy its input, with a training loss that looks superb.",
-      "moduleId": "sequence-models-transfer-learning",
+      "moduleId": "recurrent-neural-networks",
       "tags": [
         "language-models",
         "training",
@@ -1607,7 +1595,7 @@
       "term": "Temperature",
       "aka": null,
       "definition": "Divide logits by T > 0 before softmax. T < 1 sharpens (peaky), T > 1 flattens (uniform). Used for calibration, sampling, and controlling exploration in RL / LLM inference.",
-      "moduleId": "gpt-causal-lm",
+      "moduleId": "transformer-architectures-gpt-autoregressive",
       "tags": [
         "softmax",
         "temperature",
@@ -1631,7 +1619,7 @@
       "term": "Timestep embedding",
       "aka": null,
       "definition": "How a diffusion denoiser is told the noise level: map t to sinusoids, pass them through a small MLP, and add the result per channel in every residual block, or use it to scale and shift the features. It is needed because the best noise prediction for the same input differs from one noise level to another.",
-      "moduleId": "generative-adding-noise",
+      "moduleId": "diffusion-models",
       "tags": [
         "diffusion",
         "conditioning",
@@ -1643,7 +1631,7 @@
       "term": "Top-p sampling",
       "aka": "Nucleus sampling",
       "definition": "Sample only from the smallest set of most probable tokens whose total probability reaches p, renormalized. Unlike top-k it adapts: many tokens survive when the model is unsure, few when it is confident.",
-      "moduleId": "gpt-causal-lm",
+      "moduleId": "transformer-architectures-gpt-autoregressive",
       "tags": [
         "decoding",
         "sampling",
@@ -1666,7 +1654,7 @@
       "term": "UMAP",
       "aka": null,
       "definition": "A neighbour-preserving embedding like t-SNE but faster, able to transform unseen points, and retaining somewhat more global structure. Its knobs are n_neighbors and min_dist. Landmine: more global structure than t-SNE still does not mean between-cluster distances are measurable.",
-      "moduleId": "nonlinear-dimensionality-reduction",
+      "moduleId": "manifold-learning-tsne",
       "tags": [
         "umap",
         "dimensionality-reduction",
@@ -1749,7 +1737,7 @@
       "term": "Weight decay",
       "aka": null,
       "definition": "L2 regularization implemented as a shrinkage step in the optimizer: w ← w - η∇L(w) - ηλw. Equivalent to L2 penalty for vanilla SGD, not equivalent for Adam (hence AdamW).",
-      "moduleId": "advanced-optimization",
+      "moduleId": "neural-network-regularization",
       "tags": [
         "regularization",
         "weight-decay",
@@ -1761,7 +1749,7 @@
       "term": "Word2Vec",
       "aka": null,
       "definition": "A pair of shallow neural models (skip-gram and CBOW) that learn word embeddings by predicting neighboring words. Landmark of \"vector space semantics\", king - man + woman ≈ queen.",
-      "moduleId": "natural-language-processing-tokenization-embeddings",
+      "moduleId": "word-embeddings",
       "tags": [
         "embeddings",
         "nlp",

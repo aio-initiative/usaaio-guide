@@ -1,0 +1,20 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{xcolor}
+\usetikzlibrary{arrows.meta,calc,positioning,shapes.geometric}
+\definecolor{ink}{HTML}{2E2E2E}
+\definecolor{clay}{HTML}{B84E30}
+\definecolor{teal}{HTML}{257A78}
+\definecolor{gold}{HTML}{D97706}
+\definecolor{paper}{HTML}{F7F2EA}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,line cap=round,line join=round]
+  \fill[paper,rounded corners=5pt] (0,0) rectangle (5,3.25);
+
+  % A long paper telescope peers through a small ring
+  \draw[ink,fill=white,line width=.9pt] (.9,1.14) -- (3.44,1.64) -- (3.28,2.18) -- (.74,1.68) -- cycle;
+  \draw[clay,line width=.9pt] (1.28,1.1) -- (1.62,1.88); \draw[teal,line width=.9pt] (2.04,1.25) -- (2.4,2.03); \draw[gold,line width=.9pt] (2.8,1.42) -- (3.16,2.1);
+  \draw[ink,fill=white,line width=.9pt] (3.58,1.62) circle (.68); \draw[teal,line width=1.1pt] (3.58,1.62) circle (.4);
+  \draw[ink,line width=.8pt] (3.2,1.12) -- (4.12,.6); \draw[ink,line width=.8pt] (3.88,1.18) -- (4.48,.74);
+  \fill[gold] (3.58,1.62) circle (.12);
+\end{tikzpicture}
+\end{document}

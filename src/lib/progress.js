@@ -6,14 +6,110 @@
   const DEFAULT_STATE = {
     moduleStatus: {},
     problemStatus: {},
-    // Where a reader is with each module resource, keyed by the resource's
-    // URL: reading, practicing, complete and so on, as on usaco.guide.
+    // Where a reader is with each module resource, keyed by the resource's URL.
     resourceStatus: {},
     scratchpad: "",
     plan: [],
     activityLog: [],
     lastModuleId: null,
   };
+
+  // Module ids from the USAAIO Guide before it merged into this site. Progress
+  // saved under an old id moves to the module(s) that now hold that material,
+  // and old links redirect to the first one.
+  const MODULE_ALIASES = {
+    "why-pytorch-not-tensorflow": ["pytorch-essentials"],
+    "pytorch-tensors-autograd": ["pytorch-essentials"],
+    "training-loop-in-pytorch": ["pytorch-essentials"],
+    "linear-logistic-regression": ["linear-regression", "logistic-regression"],
+    "decision-trees-knn": ["decision-trees", "k-nearest-neighbours"],
+    "tree-based-models-ensembles": ["ensembles-bagging-boosting"],
+    clustering: ["k-means-clustering"],
+    "clustering-methods": ["hierarchical-clustering", "gaussian-mixture-models", "density-based-clustering"],
+    "neural-network-regularization-dropout-batchnorm": ["neural-network-regularization", "normalization"],
+    "forward-propagation": ["neural-networks-perceptrons-mlps-activations"],
+    "bias-variance-cross-validation": ["bias-variance-model-selection"],
+    "nonlinear-dimensionality-reduction": ["manifold-learning-tsne"],
+    "advanced-optimization": ["convex-optimization"],
+    "advanced-optimization-methods": ["stochastic-nonconvex-optimization"],
+    "vision-setup": ["convolutional-neural-networks"],
+    "vision-convolution": ["convolutional-neural-networks"],
+    "vision-classify": ["computer-vision-classification-augmentation", "transfer-learning"],
+    "hierarchical-vision-models": ["hierarchical-vision-architectures"],
+    "modern-vision-architectures-resnet-efficientnet-transfer": ["residual-networks", "transfer-learning"],
+    "transformer-setup": ["transformer-fundamentals"],
+    "transformer-qkv": ["transformer-fundamentals"],
+    "transformer-weighted-sum": ["transformer-fundamentals"],
+    "transformer-residual-and-layernorm": ["transformer-block"],
+    "transformer-predict": ["transformer-architectures-gpt-autoregressive"],
+    "gpt-causal-lm": ["transformer-architectures-gpt-autoregressive"],
+    "information-theory-core": ["entropy-kl-divergence"],
+    "natural-language-processing-tokenization-embeddings": ["tokenization", "word-embeddings"],
+    "pre-training-fine-tuning": ["pretraining-objectives", "fine-tuning-adaptation"],
+    "sequence-models-transfer-learning": ["recurrent-neural-networks", "lstm-gru"],
+    "relative-position-rope-positional-methods": ["positional-encoding-rope"],
+    "autoregressive-generative-models": ["generative-model-families"],
+    "generative-setup": ["generative-model-families"],
+    "generative-adding-noise": ["diffusion-models", "diffusion-sampling-guidance"],
+    "sciml-setup": ["physics-informed-neural-networks"],
+    "sciml-derivatives": ["physics-informed-neural-networks"],
+    "sciml-training-and-checking": ["physics-informed-neural-networks"],
+    "efficient-attention-long-context": ["sparse-long-context-attention", "low-rank-hashing-attention"],
+    "efficient-setup": ["kv-caching"],
+    "efficient-kv-cache": ["kv-caching", "gqa-mla-attention-complexity"],
+    "efficient-flashattention": ["flash-attention", "linear-attention"],
+    "sparse-attention-sinks-and-eviction": ["sparse-long-context-attention"],
+    "reinforcement-learning": ["markov-decision-processes", "temporal-difference-learning"],
+    "policy-gradients": ["policy-gradient-methods"],
+    "preference-optimization-rlhf-and-dpo": ["rlhf-preference-optimization"],
+  };
+
+  // Old modules with no counterpart here. Links still land somewhere close,
+  // but their progress does not stand in for a module that teaches other things.
+  const MODULE_REDIRECTS = {
+    "loss-functions": "logistic-regression",
+    "time-series": "data-processing-features",
+    "evaluating-generative-models": "generative-model-families",
+    "mixture-of-experts": "transformer-block",
+  };
+
+  function resolveModuleId(id) {
+    if (!id) return id;
+    if (MODULE_ALIASES[id]) return MODULE_ALIASES[id][0];
+    return MODULE_REDIRECTS[id] || id;
+  }
+
+  // A module several old ones folded into counts as complete only when all of
+  // them were, and as in progress when any of them was started. A status the
+  // reader has already set on the new id always wins.
+  function migrateModuleIds(state) {
+    const sourcesByTarget = {};
+    Object.entries(MODULE_ALIASES).forEach(([oldId, targets]) => {
+      targets.forEach((target) => {
+        (sourcesByTarget[target] = sourcesByTarget[target] || []).push(oldId);
+      });
+    });
+    const statuses = state.moduleStatus;
+    Object.entries(sourcesByTarget).forEach(([target, sources]) => {
+      const seen = sources.map((id) => statuses[id]).filter(Boolean);
+      if (!seen.length || statuses[target]) return;
+      const all = sources.map((id) => statuses[id] || "not-started");
+      if (all.every((status) => status === "complete")) statuses[target] = "complete";
+      else if (all.every((status) => status === "skipped")) statuses[target] = "skipped";
+      else if (seen.some((status) => status === "complete" || status === "in-progress")) statuses[target] = "in-progress";
+    });
+    Object.keys(MODULE_ALIASES).forEach((oldId) => delete statuses[oldId]);
+    state.lastModuleId = resolveModuleId(state.lastModuleId);
+    const planned = new Set();
+    state.plan = state.plan
+      .map((item) => (item.type === "module" ? { ...item, id: resolveModuleId(item.id) } : item))
+      .filter((item) => {
+        const key = `${item.type}:${item.id}`;
+        if (planned.has(key)) return false;
+        planned.add(key);
+        return true;
+      });
+  }
 
   function cloneDefaultState() {
     return JSON.parse(JSON.stringify(DEFAULT_STATE));
@@ -23,7 +119,8 @@
     const state = { ...cloneDefaultState(), ...(rawState || {}) };
     state.moduleStatus = state.moduleStatus || {};
     state.problemStatus = state.problemStatus || {};
-    state.resourceStatus = state.resourceStatus && typeof state.resourceStatus === "object" ? state.resourceStatus : {};
+    state.resourceStatus =
+      state.resourceStatus && typeof state.resourceStatus === "object" ? state.resourceStatus : {};
     state.plan = Array.isArray(state.plan)
       ? state.plan.filter(
           (item) => item && (item.type === "module" || item.type === "problem") && typeof item.id === "string",
@@ -31,6 +128,7 @@
       : [];
     state.activityLog = Array.isArray(state.activityLog) ? state.activityLog : [];
     state.lastModuleId = state.lastModuleId || null;
+    migrateModuleIds(state);
     return state;
   }
 
@@ -249,5 +347,6 @@
     setPlan,
     saveScratchpad,
     syncWithSession,
+    resolveModuleId,
   };
 })();

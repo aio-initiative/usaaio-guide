@@ -9,8 +9,6 @@ if (!from || !to || from === to) {
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 let changed = 0;
-// ui.css imports the per-area stylesheets with the same version string, so they refresh with the pages.
-const uiStyles = path.join(root, "src", "styles", "ui.css");
 
 function visit(directory) {
   for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
@@ -18,7 +16,7 @@ function visit(directory) {
     const target = path.join(directory, entry.name);
     if (entry.isDirectory()) {
       visit(target);
-    } else if (entry.name.endsWith(".html") || target === uiStyles) {
+    } else if (entry.name.endsWith(".html")) {
       const source = fs.readFileSync(target, "utf8");
       const updated = source.replaceAll(from, to);
       if (updated !== source) {
@@ -30,5 +28,5 @@ function visit(directory) {
 }
 
 visit(root);
-if (!changed) throw new Error(`No HTML or ui.css files contained ${from}`);
-console.log(`Updated ${changed} HTML and CSS files from ${from} to ${to}.`);
+if (!changed) throw new Error(`No HTML files contained ${from}`);
+console.log(`Updated ${changed} HTML files from ${from} to ${to}.`);

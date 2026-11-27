@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-AIO Initiative: a content-first, dependency-free static site for USA AI Olympiad prep, structured like USACO Guide / USAMO Guide. No framework, no bundler, no build step — plain HTML pages loading plain browser-global scripts via `<script src>` tags.
+USAAIO Guide, made by AIO Initiative: a content-first, dependency-free static site for USA AI Olympiad prep, structured like USACO Guide / USAMO Guide. No framework, no bundler, no build step — plain HTML pages loading plain browser-global scripts via `<script src>` tags.
 
 ## Commands
 
@@ -13,7 +13,7 @@ npm run dev            # serve on http://127.0.0.1:4173 via python3 -m http.serv
 npm run build:content  # regenerate ordering.js/catalog.js/lessons.js from the module Markdown
 npm run validate       # run scripts/validate-content.mjs (alias: npm run check)
 ```
-     
+
 There is no install step, no bundler, and no test suite beyond `validate-content.mjs`. You can also just open `index.html` directly in a browser, but route-relative links work more reliably through the local server.
 
 Always run `npm run build:content` after editing a module's Markdown, then `npm run validate` after touching anything under `content/` — validation is the only automated check in this repo and it catches the most common mistakes (mismatched IDs, missing files, orphaned references).
@@ -39,7 +39,7 @@ There is no module system — later scripts depend on globals set by earlier one
 
 `content/lessons.js` is the exception: it holds every lesson body (~2 MB) and is loaded **only** by `module/index.html` and `search/index.html`, the two pages that read it. `app.js` therefore treats `window.AIO_LESSONS` as optional. Do not add it back to the other pages. `src/app.js` is a single large IIFE that queries `document.body.dataset` (`page`, `root`, `section`) to decide what to render and wires up one delegated `click`/`change`/`submit` listener for the whole app rather than per-element handlers.
 
-All `<script>`/`<link>` tags across every HTML page share one cache-busting query string (currently `?v=20260830-usaco-type`). When editing any JS/CSS asset, bump this string consistently across **all** HTML files (all files under the route folders plus `index.html`), or browsers/CDNs may serve stale cached versions.
+All `<script>`/`<link>` tags across every HTML page share one cache-busting query string (currently `?v=20261101-site-audit`). When editing any JS/CSS asset, bump this string consistently across **all** HTML files (all files under the route folders plus `index.html`), or browsers/CDNs may serve stale cached versions.
 
 ### Route pages, not client-side routing
 
@@ -64,6 +64,8 @@ Hand-maintained alongside them:
 
 - **`content/problems.js`** — the practice-problem bank and contest presets used by `problems/` and `contests/`. Each entry's `moduleId` must name a module in the catalog, and its stage tag (`Round 1`/`Round 2`/`Camp`/`Advanced`) must match that module's stage.
 - **`content/problemBank/*.problems.json`** — optional structured practice metadata per module (`MODULE_ID` + `practice[]`), validated against `problemBank/problems.schema.json`.
+- **`content/resources.json`**: the resources table at the top of each module, keyed by module id. Each entry is `{ source, title, url, note?, starred? }`. The build copies each module's list into `lessons.js` and gives every entry a `key` (its URL, or URL plus title when several entries share a URL), which is what a reader's resource status is stored under.
+- **`content/glossary.js`**: the terms on `/glossary/` (`window.AIO_GLOSSARY_TERMS`), each linked to a module by `moduleId`. Rendered by `src/glossary.js`, which only `glossary/index.html` loads.
 
 ### Two kinds of problems: Coding and Theory
 

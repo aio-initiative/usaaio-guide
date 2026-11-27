@@ -1,0 +1,19 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{xcolor}
+\usetikzlibrary{arrows.meta,calc,positioning,shapes.geometric}
+\definecolor{ink}{HTML}{2E2E2E}
+\definecolor{clay}{HTML}{B84E30}
+\definecolor{teal}{HTML}{257A78}
+\definecolor{gold}{HTML}{D97706}
+\definecolor{paper}{HTML}{F7F2EA}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,line cap=round,line join=round]
+  \fill[paper,rounded corners=5pt] (0,0) rectangle (5,3.25);
+
+  % A puzzle card has a few friendly missing tiles
+  \draw[ink,fill=white,line width=.9pt,rounded corners=2pt] (.76,.78) rectangle (4.24,2.46);
+  \foreach \x/\y/\c in {1.12/1.84/teal,1.68/1.84/clay,2.24/1.84/gold,2.8/1.84/teal,3.36/1.84/clay,1.12/1.26/gold,1.68/1.26/teal,2.8/1.26/clay,3.36/1.26/gold} {\draw[\c!85!ink,fill=\c!15,line width=.7pt] (\x,\y) rectangle ++(.35,.3);}
+  \draw[gold!85!ink,line width=.85pt,dashed] (2.24,1.26) rectangle (2.59,1.56); \draw[gold,line width=.8pt] (2.24,1.26) -- (2.59,1.56); \draw[gold,line width=.8pt] (2.59,1.26) -- (2.24,1.56);
+  \draw[clay!85!ink,line width=.8pt] (1.15,2.73) -- (3.85,2.73);
+\end{tikzpicture}
+\end{document}

@@ -6,6 +6,8 @@ This folder mirrors the content-first structure used by guide projects like USAC
 - `ordering.js`, `catalog.js`, and `lessons.js` are **generated** from those Markdown files by `npm run build:content`. Do not edit them by hand.
 - `problems.js` and `theory.js` are hand-maintained: the practice bank and the written-problem bank.
 - `problemBank` stores structured practice problem metadata.
+- `resources.json` holds the resources table shown at the top of each module, keyed by module id.
+- `glossary.js` holds the glossary page's terms, each linked to the module that teaches it.
 
 ## Writing a module
 
@@ -41,7 +43,7 @@ A typical module therefore looks like:
 ```markdown
 ## Prerequisites
 
-- [Supervised Learning Basics](1.14-ML2-supervised-learning-foundations.md)
+- [Linear Regression](1.14-ML2-linear-regression.md)
 
 ## Overview
 
@@ -66,7 +68,7 @@ The numbers, then the code that reproduces them.
 
 Inside a section you can use paragraphs, `###`/`####` sub-headings, bullet and numbered lists, tables, blockquotes, fenced code, images, `$inline$` and `$$display$$` math, and `<details><summary>Answer</summary>...</details>` for hidden solutions. Each becomes one block in `lessons.js`; the reader renders blocks in order and typesets the math with KaTeX.
 
-Links to other modules are written as ordinary relative Markdown links and are rewritten to site routes at build time. **Use the target module's title as the link text**, not its number and subject code — `[Supervised Learning Basics](1.14-ML2-supervised-learning-foundations.md)`, never `[1.14 ML2](...)`.
+Links to other modules are written as ordinary relative Markdown links and are rewritten to site routes at build time. **Use the target module's title as the link text**, not its number and subject code — `[Linear Regression](1.14-ML2-linear-regression.md)`, never `[1.14 ML2](...)`.
 
 Diagrams live in `assets/module-media/` and are referenced with a normal image link: `![Confusion matrix layout](assets/module-media/ml6-04-confusion-matrix-layout.svg)`.
 

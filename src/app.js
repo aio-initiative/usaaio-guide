@@ -13,14 +13,19 @@
   const root = document.body.dataset.root || "";
   const sectionId = document.body.dataset.section || "";
   const params = new URLSearchParams(window.location.search);
+  // Links from the old USAAIO Guide carry module ids that were merged or
+  // renamed; send them to the module that holds that material now.
+  if (page === "module" && params.get("id")) {
+    const resolvedId = storage.resolveModuleId(params.get("id"));
+    if (resolvedId !== params.get("id")) {
+      params.set("id", resolvedId);
+      window.history.replaceState(null, "", `${window.location.pathname}?${params}${window.location.hash}`);
+    }
+  }
   const SUPABASE_URL = "https://tjrkhyvfrqeuasmgaerg.supabase.co";
   const SUPABASE_ANON_KEY =
     "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRqcmtoeXZmcnFldWFzbWdhZXJnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODcyMzgxMDcsImV4cCI6MjEwMjgxNDEwN30._RPC-2UkJsDS70Sc-nWsVjhalShLHgH7qjrz-PnUvnI";
-  // Pinned to the exact version the site was built against (read off the page's own network
-  // request): jsdelivr resolves the floating "@2" to 2.117.3 today. A floating major means a
-  // release we never tested can replace the auth library at any time. The cost of pinning is that
-  // security fixes no longer arrive on their own: bump this deliberately and re-test sign-in.
-  const SUPABASE_CDN = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.3";
+  const SUPABASE_CDN = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2";
   const AUTH_PROVIDERS = ["google", "github"];
 
   let authIdentitiesUserId = "";
@@ -32,12 +37,11 @@
     filter: sectionId || "all",
     problemFilter: "all",
     problemPage: 1,
-    problemTypeFilter: problemTypeParam(params.get("type")),
+    problemTypeFilter: params.get("type") || "all",
     problemStatusFilter: params.get("status") || "all",
-    problemModuleFilter: params.get("module") || "all",
+    problemModuleFilter: storage.resolveModuleId(params.get("module")) || "all",
     problemSectionFilter: params.get("section") || "all",
     problemSort: "relevance",
-    problemSortDir: "asc",
     problemShuffle: null,
     search: "",
     problemSearch: params.get("q") || "",
@@ -67,8 +71,6 @@
     filterRow: document.querySelector("#filterRow"),
     sectionProgressCards: document.querySelector("#sectionProgressCards"),
     sectionRoadmap: document.querySelector("#sectionRoadmap"),
-    homeStageCards: document.querySelector("#homeStageCards"),
-    homeGlanceTable: document.querySelector("#homeGlanceTable"),
     moduleReader: document.querySelector("#moduleReader"),
     problemSearch: document.querySelector("#problemSearch"),
     problemTypeFilter: document.querySelector("#problemTypeFilter"),
@@ -81,8 +83,6 @@
     problemPager: document.querySelector("#problemPager"),
     problemPageInfo: document.querySelector("#problemPageInfo"),
     problemEmptyState: document.querySelector("#problemEmptyState"),
-    problemStats: document.querySelector("#problemStats"),
-    problemTypeTabs: document.querySelector("#problemTypeTabs"),
     globalSearch: document.querySelector("#globalSearch"),
     searchFilterRow: document.querySelector("#searchFilterRow"),
     searchResults: document.querySelector("#searchResults"),
@@ -112,20 +112,15 @@
     return `${root}${path}`;
   }
 
-  // aria-current marks the page the reader is on, not just a colour change.
-  // A page that lives under a link (a problem under Problems) gets "true".
-  function navLink(path, label, pageId, within = false) {
-    const exact = page === pageId;
-    const active = exact || within ? "active" : "";
-    const current = exact ? ` aria-current="page"` : within ? ` aria-current="true"` : "";
-    return `<a class="${active}"${current} href="${localPath(path)}">${label}</a>`;
+  function navLink(path, label, pageId) {
+    const active = page === pageId ? "active" : "";
+    return `<a class="${active}" href="${localPath(path)}">${label}</a>`;
   }
 
   function navSearchLink() {
     const active = page === "search" ? "active" : "";
-    const current = active ? ` aria-current="page"` : "";
     return `
-      <a class="nav-search ${active}"${current} href="${localPath("search/")}">
+      <a class="nav-search ${active}" href="${localPath("search/")}">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 21-4.35-4.35M10.8 18a7.2 7.2 0 1 1 0-14.4 7.2 7.2 0 0 1 0 14.4Z" /></svg>
         <span>Search</span>
       </a>
@@ -139,12 +134,11 @@
   function renderTopNav() {
     if (!els.navLinks) return;
     const guideActive = page === "planner" || page === "section";
-    const resourcesActive = page === "resources" || page === "mock" || page === "mock-run" || page === "official" || page === "glossary";
-    const contactActive = page === "contact";
+    const resourcesActive = page === "resources" || page === "mock" || page === "official" || page === "glossary";
     els.navLinks.innerHTML = `
       ${SHOW_DASHBOARD ? navLink("dashboard/", "Dashboard", "dashboard") : ""}
       <details class="nav-menu ${guideActive ? "active" : ""}">
-        <summary aria-haspopup="true">Sections</summary>
+        <summary>Sections</summary>
         <div class="nav-menu-panel">
           ${SHOW_PLANNER ? navLink("planner/", "Planner", "planner") : ""}
           ${navLink("round1/", "Round 1", sectionId === "round1" ? "section" : "round1")}
@@ -153,27 +147,22 @@
           ${navLink("advanced/", "Advanced", sectionId === "advanced" ? "section" : "advanced")}
         </div>
       </details>
-      ${navLink("problems/", "Problems", "problems", page === "editor" || page === "theory")}
+      ${navLink("problems/", "Problems", "problems")}
       <details class="nav-menu ${resourcesActive ? "active" : ""}">
-        <summary aria-haspopup="true">Resources</summary>
+        <summary>Resources</summary>
         <div class="nav-menu-panel">
           ${navLink("mock/", "Timed Mock", "mock")}
           ${navLink("resources/", "Resource Shelf", "resources")}
-          ${navLink("glossary/", "Glossary", "glossary")}
           ${navLink("official/", "USAAIO Links", "official")}
+          ${navLink("glossary/", "Glossary", "glossary")}
           ${SHOW_PLANNER ? navLink("planner/", "Planner", "planner") : ""}
         </div>
       </details>
       ${navLink("about/", "About", "about")}
-      <details class="nav-menu ${contactActive ? "active" : ""}">
-        <summary aria-haspopup="true">Contact Us</summary>
-        <div class="nav-menu-panel">
-          ${navLink("contact/", "Contact Us", "contact")}
-          <a href="${localPath("contact/#sponsors")}">Sponsors</a>
-        </div>
-      </details>
+      ${navLink("contact/", "Contact Us", "contact")}
+      <span class="nav-divider" aria-hidden="true"></span>
       ${navSearchLink()}
-      <span class="nav-auth" id="authNavSlot" aria-live="polite">
+      <span class="nav-auth" id="authNavSlot">
         <button class="nav-login-button" type="button" data-auth-open>Login</button>
       </span>
     `;
@@ -315,9 +304,9 @@
             Connect the other provider if its email is different. Once connected, either sign-in will open this same account.
           </p>
           <div class="auth-link-actions" data-auth-link-actions></div>
-          <button class="button button-secondary dark-text" type="button" data-auth-logout>Log Out</button>
+          <button class="button button-secondary dark-text" type="button" data-auth-logout>Log out</button>
         </div>
-        <p class="auth-status" data-auth-status aria-live="polite">Checking sign-in status...</p>
+        <p class="auth-status" data-auth-status>Checking sign-in status...</p>
       </div>
     `;
     document.body.appendChild(modal);
@@ -485,56 +474,32 @@
     });
   }
 
-  const DIFFICULTY_ORDER = ["Easy", "Medium", "Hard", "Very Hard", "Mixed"];
-
-  // The three problem UIs: Code, MCQ and Text. The rule lives in renderers.js
-  // so the index table, the module lists and this filter always agree.
-  const problemType = renderers.problemType;
-  const PROBLEM_TYPES = ["Code", "MCQ", "Text"];
-
-  // Reads the ?type= link parameter. Older links used the Coding tag name.
-  function problemTypeParam(value) {
-    const wanted = String(value || "").toLowerCase();
-    if (wanted === "coding") return "Code";
-    return ["Code", "MCQ", "Text"].find((type) => type.toLowerCase() === wanted) || "all";
-  }
-
-  // Completed first when the Status column sorts ascending.
-  const STATUS_RANK = { complete: 0, "in-progress": 1, "not-started": 2 };
-
-  function difficultyRank(difficulty) {
-    const wanted = String(difficulty || "").toLowerCase();
-    const index = DIFFICULTY_ORDER.findIndex((name) => name.toLowerCase() === wanted);
-    return index === -1 ? DIFFICULTY_ORDER.length : index;
-  }
-
-  // Every filter except Type. The type tabs count with this, so each tab shows
-  // how many problems it would list under the other filters.
-  function matchesProblemFilters(problem, query) {
-    const module = moduleLookup.get(problem.moduleId);
-    // Compared without case, so a stray "Very hard" still lands under Very Hard.
-    const matchesDifficulty =
-      state.problemFilter === "all" || difficultyRank(problem.difficulty) === difficultyRank(state.problemFilter);
-    const matchesModule = state.problemModuleFilter === "all" || problem.moduleId === state.problemModuleFilter;
-    const matchesSection =
-      state.problemSectionFilter === "all" || (module && module.section === state.problemSectionFilter);
-    const status = state.appState.problemStatus[problem.id] || "not-started";
-    const matchesStatus = state.problemStatusFilter === "all" || status === state.problemStatusFilter;
-    if (!(matchesDifficulty && matchesModule && matchesSection && matchesStatus)) return false;
-    if (!query) return true;
-    const haystack = `${problem.title} ${problem.prompt} ${problem.source} ${problem.difficulty} ${problem.tags.join(" ")} ${
-      module ? module.title : ""
-    }`.toLowerCase();
-    return haystack.includes(query);
-  }
+  const DIFFICULTY_ORDER = ["Example", "Easy", "Medium", "Hard", "Very Hard", "Mixed"];
 
   function filteredProblems() {
     const query = state.problemSearch.trim().toLowerCase();
-    const visible = problemData.problems.filter(
-      (problem) =>
-        (state.problemTypeFilter === "all" || problemType(problem) === state.problemTypeFilter) &&
-        matchesProblemFilters(problem, query),
-    );
+    const visible = problemData.problems.filter((problem) => {
+      const module = moduleLookup.get(problem.moduleId);
+      const matchesDifficulty = state.problemFilter === "all" || problem.difficulty === state.problemFilter;
+      // "Coding" / "Theory" are the two exclusive type tags every problem carries.
+      const matchesType = state.problemTypeFilter === "all" || problem.tags.includes(state.problemTypeFilter);
+      const matchesModule = state.problemModuleFilter === "all" || problem.moduleId === state.problemModuleFilter;
+      const matchesSection =
+        state.problemSectionFilter === "all" || (module && module.section === state.problemSectionFilter);
+      const status = state.appState.problemStatus[problem.id] || "not-started";
+      const matchesStatus = state.problemStatusFilter === "all" || status === state.problemStatusFilter;
+      const haystack = `${problem.title} ${problem.prompt} ${problem.source} ${problem.difficulty} ${problem.tags.join(" ")} ${
+        module ? module.title : ""
+      }`.toLowerCase();
+      return (
+        matchesDifficulty &&
+        matchesType &&
+        matchesModule &&
+        matchesSection &&
+        matchesStatus &&
+        (!query || haystack.includes(query))
+      );
+    });
     return sortProblems(visible);
   }
 
@@ -544,45 +509,22 @@
       const order = state.problemShuffle;
       return [...problems].sort((a, b) => (order.get(a.id) ?? 0) - (order.get(b.id) ?? 0));
     }
-    if (!state.problemSort || state.problemSort === "relevance") return problems;
-    const direction = state.problemSortDir === "desc" ? -1 : 1;
-    return [...problems].sort((a, b) => {
-      const rankA = problemRank(a);
-      const rankB = problemRank(b);
-      if (typeof rankA === "string" || typeof rankB === "string") {
-        return String(rankA).localeCompare(String(rankB)) * direction;
-      }
-      return (rankA - rankB) * direction;
-    });
-  }
-
-  // Where each module sits in the guide. The Module and Section columns sort
-  // in this order, so a sorted list reads Round 1 to Advanced like the rest of
-  // the site.
-  const moduleRank = new Map(moduleOrder.map((module, index) => [module.id, index]));
-
-  // The value one row sorts on for the column the reader picked. Strings
-  // compare with localeCompare, numbers with a plain subtraction.
-  function problemRank(problem) {
-    const module = moduleLookup.get(problem.moduleId);
-    switch (state.problemSort) {
-      case "title":
-        return problem.title;
-      case "type":
-        return problemType(problem);
-      case "difficulty":
-        return difficultyRank(problem.difficulty);
-      case "module":
-        return moduleRank.get(problem.moduleId) ?? moduleRank.size;
-      case "section": {
-        const index = module ? ordering.sections.indexOf(module.section) : -1;
-        return index === -1 ? ordering.sections.length : index;
-      }
-      case "status":
-        return STATUS_RANK[state.appState.problemStatus[problem.id]] ?? STATUS_RANK["not-started"];
-      default:
-        return 0;
+    if (state.problemSort === "title") {
+      return [...problems].sort((a, b) => a.title.localeCompare(b.title));
     }
+    if (state.problemSort === "difficulty") {
+      return [...problems].sort(
+        (a, b) => DIFFICULTY_ORDER.indexOf(a.difficulty) - DIFFICULTY_ORDER.indexOf(b.difficulty),
+      );
+    }
+    if (state.problemSort === "module") {
+      return [...problems].sort((a, b) => {
+        const titleA = moduleLookup.get(a.moduleId)?.title || a.moduleId;
+        const titleB = moduleLookup.get(b.moduleId)?.title || b.moduleId;
+        return titleA.localeCompare(titleB);
+      });
+    }
+    return problems;
   }
 
   function scoreSearchResult(query, title, body) {
@@ -612,10 +554,6 @@
     }
     if (block.code) return Array.isArray(block.code.lines) ? block.code.lines.join(" ") : "";
     if (block.details) return block.details.blocks.map(blockText).join(" ");
-    if (block.optional) return `${block.optional.title || ""} ${block.optional.blocks.map(blockText).join(" ")}`;
-    if (block.figure) return block.figure.caption || block.figure.alt || "";
-    if (Array.isArray(block.resources)) return block.resources.map((entry) => `${entry.title} ${entry.source || ""}`).join(" ");
-    if (block.notebookCard) return `${block.notebookCard.title || ""} ${block.notebookCard.description || ""}`;
     return "";
   }
 
@@ -645,7 +583,7 @@
 
   function lessonSectionExcerpt(section) {
     const firstParagraph = (section.blocks || []).find((block) => block && block.p);
-    if (firstParagraph) return plainText(firstParagraph.p);
+    if (firstParagraph) return firstParagraph.p;
     return Array.isArray(section.body) ? section.body[0] || "" : section.body || "";
   }
 
@@ -661,7 +599,7 @@
         results.push({
           type: "module",
           title: module.title,
-          meta: searchMeta(section.label, module.level),
+          meta: `${section.label} - ${module.level}`,
           body: module.summary,
           href: `${localPath("module/")}?id=${encodeURIComponent(module.id)}`,
           score,
@@ -698,7 +636,7 @@
         results.push({
           type: "problem",
           title: problem.title,
-          meta: searchMeta(problem.difficulty, problem.source),
+          meta: `${problem.difficulty} - ${problem.source}`,
           body: problem.prompt,
           href: `${localPath("problems/")}?q=${encodeURIComponent(problem.title)}`,
           score,
@@ -726,12 +664,6 @@
       .filter((result) => state.searchFilter === "all" || result.type === state.searchFilter)
       .sort((left, right) => right.score - left.score || left.title.localeCompare(right.title))
       .slice(0, 40);
-  }
-
-  // The meta line under a search result. An Advanced module has the level
-  // "Advanced" too, so a repeated part is shown once.
-  function searchMeta(...parts) {
-    return [...new Set(parts.filter(Boolean))].join(" · ");
   }
 
   function findNeighbors(moduleId) {
@@ -764,11 +696,11 @@
       els.problemTypeFilter.value = state.problemTypeFilter;
     }
     if (els.problemDifficultyFilter) {
-      // One option per difficulty the bank uses, in the order of DIFFICULTY_ORDER.
-      const used = new Set(problemData.problems.map((problem) => difficultyRank(problem.difficulty)));
-      const difficulties = DIFFICULTY_ORDER.filter((name, index) => used.has(index));
+      const difficulties = [...new Set(problemData.problems.map((problem) => problem.difficulty))].sort(
+        (a, b) => DIFFICULTY_ORDER.indexOf(a) - DIFFICULTY_ORDER.indexOf(b),
+      );
       els.problemDifficultyFilter.innerHTML =
-        `<option value="all">All Difficulties</option>` +
+        `<option value="all">All difficulties</option>` +
         difficulties.map((item) => optionTag(item, item, state.problemFilter)).join("");
     }
     if (els.problemModuleFilter) {
@@ -777,12 +709,12 @@
         .map((id) => ({ id, title: moduleLookup.get(id)?.title || id }))
         .sort((a, b) => a.title.localeCompare(b.title));
       els.problemModuleFilter.innerHTML =
-        `<option value="all">All Modules</option>` +
+        `<option value="all">All modules</option>` +
         options.map((item) => optionTag(item.id, item.title, state.problemModuleFilter)).join("");
     }
     if (els.problemSectionFilter) {
       els.problemSectionFilter.innerHTML =
-        `<option value="all">All Sections</option>` +
+        `<option value="all">All sections</option>` +
         ordering.sections
           .map((id) => optionTag(id, ordering.sectionOrdering[id].label, state.problemSectionFilter))
           .join("");
@@ -812,12 +744,9 @@
         moduleLookup,
         problemLookup,
         moduleOrder,
-        ordering,
         root,
       },
     );
-    const activityScroll = els.dashboardGrid.querySelector(".activity-scroll");
-    if (activityScroll) activityScroll.scrollLeft = activityScroll.scrollWidth;
   }
 
   function renderModules() {
@@ -844,35 +773,12 @@
         moduleLookup,
         problemData.problems,
         state.appState,
-        root,
       );
     }
     if (els.sectionRoadmap) {
       els.sectionRoadmap.innerHTML = renderers.renderSectionTimeline(sectionId, ordering, moduleLookup, state.appState, root);
     }
     renderModules();
-  }
-
-  function renderHomePage() {
-    if (page !== "home") return;
-    if (els.homeStageCards) {
-      els.homeStageCards.innerHTML = renderers.renderStageCards(
-        ordering,
-        moduleLookup,
-        problemData.problems,
-        state.appState,
-        root,
-      );
-    }
-    if (els.homeGlanceTable) {
-      els.homeGlanceTable.innerHTML = renderers.renderGlanceTable(
-        ordering,
-        moduleLookup,
-        problemData.problems,
-        state.appState,
-        root,
-      );
-    }
   }
 
   function plannerContext() {
@@ -910,9 +816,6 @@
   const READER_NAV_KEY = "usaaio-reader-nav-collapsed";
 
   function readerNavCollapsed() {
-    // On a phone the sidebar stacks above the lesson, so open it would put a
-    // screen of links before the title. There it starts closed every time.
-    if (window.matchMedia && window.matchMedia("(max-width: 760px)").matches) return true;
     try {
       return localStorage.getItem(READER_NAV_KEY) === "1";
     } catch (error) {
@@ -920,10 +823,10 @@
     }
   }
 
-  function renderReaderMath() {
-    if (!window.katex || !els.moduleReader) return;
+  function typesetMath(container) {
+    if (!window.katex || !container) return;
     const typeset = (selector, displayMode) => {
-      els.moduleReader.querySelectorAll(selector).forEach((element) => {
+      container.querySelectorAll(selector).forEach((element) => {
         window.katex.render(element.getAttribute("data-tex"), element, {
           displayMode,
           throwOnError: false,
@@ -934,150 +837,45 @@
     typeset(".reader-math-inline[data-tex]", false);
   }
 
-  // The reader is re-rendered whole when sign-in or progress sync finishes,
-  // often while the page is being read. These two keep what the reader had
-  // open or answered: every <details> by position, each question's pick, and
-  // focus on a question's option.
-  function captureReaderUi() {
-    if (!els.moduleReader || !els.moduleReader.firstElementChild) return null;
-    const picks = {};
-    els.moduleReader.querySelectorAll("[data-mcq]").forEach((card) => {
-      const picked = [...card.querySelectorAll(".mcq-option")].findIndex((option) => option.classList.contains("is-picked"));
-      if (picked >= 0) picks[card.dataset.mcq] = picked;
-    });
-    const active = document.activeElement;
-    const choice = active && els.moduleReader.contains(active) ? active.closest("[data-mcq-choice]") : null;
-    const navScroll = document.querySelector(".reader-nav-scroll");
-    return {
-      open: [...els.moduleReader.querySelectorAll("details")].map((details) => details.open),
-      picks,
-      focus: choice ? { card: choice.closest("[data-mcq]").dataset.mcq, index: choice.dataset.mcqChoice } : null,
-      navScroll: navScroll ? navScroll.scrollTop : 0,
-    };
+  function renderReaderMath() {
+    typesetMath(els.moduleReader);
   }
 
-  function restoreReaderUi(saved) {
-    if (!saved) return;
-    const all = els.moduleReader.querySelectorAll("details");
-    if (all.length === saved.open.length) all.forEach((details, index) => { details.open = saved.open[index]; });
-    els.moduleReader.querySelectorAll("[data-mcq]").forEach((card) => {
-      const option = card.querySelectorAll(".mcq-option")[saved.picks[card.dataset.mcq]];
-      if (option) showPick(card, option);
-    });
-    if (saved.focus) {
-      const card = els.moduleReader.querySelector(`[data-mcq="${CSS.escape(saved.focus.card)}"]`);
-      const choice = card && card.querySelector(`[data-mcq-choice="${CSS.escape(saved.focus.index)}"]`);
-      if (choice) choice.focus({ preventScroll: true });
+  /**
+   * The sidebar is rebuilt from scratch on every render, and following a module
+   * link is a real navigation, so without this the nav scrolls back to the top
+   * on every click and you lose your place in a long chapter list. Remember the
+   * offset per stage, since each stage's list is a different length.
+   */
+  const NAV_SCROLL_KEY = "aio-nav-scroll";
+
+  function keepNavScroll(sectionId) {
+    const nav = els.moduleReader?.querySelector(".reader-nav-scroll");
+    if (!nav) return;
+    const key = `${NAV_SCROLL_KEY}:${sectionId}`;
+    try {
+      const saved = Number(sessionStorage.getItem(key));
+      if (saved > 0) nav.scrollTop = saved;
+    } catch (error) {
+      /* private browsing and blocked site data both throw here */
     }
-    const navScroll = document.querySelector(".reader-nav-scroll");
-    if (navScroll && saved.navScroll != null) navScroll.scrollTop = saved.navScroll;
-  }
-
-  /* ----------------------------- figure zoom ------------------------------
-     A lesson figure drawn smaller than its own size (a phone, a narrow
-     window) opens at that size over the page when tapped or clicked. Nothing
-     is added to the page: the figure only gains a zoom-in cursor, a tab stop
-     and its role. Tap, Escape or Back closes it, and focus returns to it. */
-  let figureDialog = null;
-  let figureTrigger = null;
-  let figureSrc = "";
-  let panStart = null;
-
-  function markZoomableFigures() {
-    if (!els.moduleReader) return;
-    els.moduleReader.querySelectorAll(".lesson-figure img").forEach((img) => {
-      const drawn = Number(img.getAttribute("width")) || img.naturalWidth;
-      const zoomable = Boolean(drawn) && img.clientWidth > 0 && img.clientWidth < drawn - 1;
-      img.closest(".lesson-figure").classList.toggle("is-zoomable", zoomable);
-      if (zoomable) {
-        img.tabIndex = 0;
-        img.setAttribute("role", "button");
-        img.setAttribute("aria-label", `Enlarge: ${img.alt}`);
-      } else if (img.hasAttribute("role")) {
-        img.removeAttribute("tabindex");
-        img.removeAttribute("role");
-        img.removeAttribute("aria-label");
-      }
-    });
-  }
-
-  function closeFigure(fromHistory) {
-    if (!figureDialog || !figureDialog.open) return;
-    figureDialog.close();
-    if (!fromHistory && window.history.state && window.history.state.figureZoom) window.history.back();
-  }
-
-  function openFigure(img) {
-    if (!figureDialog) {
-      figureDialog = document.createElement("dialog");
-      figureDialog.className = "figure-zoom";
-      figureDialog.setAttribute("aria-label", "Enlarged figure");
-      // A tap that pans the enlarged image scrolls the dialog, so it is not a
-      // tap on the backdrop: the click a drag dispatches must not close it.
-      figureDialog.addEventListener("pointerdown", () => {
-        panStart = { x: figureDialog.scrollLeft, y: figureDialog.scrollTop };
+    let queued = false;
+    nav.addEventListener("scroll", () => {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(() => {
+        queued = false;
+        try {
+          sessionStorage.setItem(key, String(nav.scrollTop));
+        } catch (error) {
+          /* nothing to do: the scroll position is a convenience, not state */
+        }
       });
-      figureDialog.addEventListener("click", () => {
-        // panStart is only set by a pointerdown, so a click that came from the
-        // keyboard would otherwise be judged by a pan that has already ended.
-        const moved = panStart && (figureDialog.scrollLeft !== panStart.x || figureDialog.scrollTop !== panStart.y);
-        panStart = null;
-        if (moved) return;
-        closeFigure(false);
-      });
-      figureDialog.addEventListener("cancel", (event) => {
-        event.preventDefault();
-        closeFigure(false);
-      });
-      figureDialog.addEventListener("close", () => {
-        // A re-render while the overlay was open detached the trigger img, so
-        // fall back to the same figure in the new DOM to keep the reader's place.
-        const target =
-          figureTrigger && figureTrigger.isConnected
-            ? figureTrigger
-            : els.moduleReader && els.moduleReader.querySelector(`.lesson-figure.is-zoomable img[src="${CSS.escape(figureSrc)}"]`);
-        if (target) target.focus({ preventScroll: true });
-      });
-      window.addEventListener("popstate", () => closeFigure(true));
-      document.body.appendChild(figureDialog);
-    }
-    figureTrigger = img;
-    figureSrc = img.currentSrc || img.src;
-    const width = Number(img.getAttribute("width")) || img.naturalWidth;
-    const height = Number(img.getAttribute("height")) || 0;
-    figureDialog.innerHTML = `<img src="${renderers.escapeHtml(figureSrc)}" alt="${renderers.escapeHtml(img.alt)}" style="width: ${Math.round(width)}px"${height ? ` width="${Math.round(width)}" height="${Math.round(height)}"` : ""} />`;
-    figureDialog.showModal();
-    figureDialog.scrollLeft = (figureDialog.scrollWidth - figureDialog.clientWidth) / 2;
-    window.history.pushState({ figureZoom: true }, "");
-  }
-
-  if (page === "module" && els.moduleReader) {
-    // A figure inside a collapsed <Optional> has no width until the box opens,
-    // so the zoomable mark is taken again when one does.
-    els.moduleReader.addEventListener(
-      "toggle",
-      (event) => {
-        if (event.target.matches("details")) markZoomableFigures();
-      },
-      true,
-    );
-    let resizeTimer = null;
-    window.addEventListener("resize", () => {
-      window.clearTimeout(resizeTimer);
-      resizeTimer = window.setTimeout(markZoomableFigures, 150);
-    });
-    document.addEventListener("keydown", (event) => {
-      const img = event.target.closest && event.target.closest(".lesson-figure.is-zoomable img");
-      if (img && (event.key === "Enter" || event.key === " ")) {
-        event.preventDefault();
-        openFigure(img);
-      }
     });
   }
 
   function renderReader() {
     if (!els.moduleReader) return;
-    const savedUi = captureReaderUi();
     const module = moduleLookup.get(state.selectedModuleId) || moduleOrder[0];
     state.selectedModuleId = module.id;
     const currentStatus = state.appState.moduleStatus[module.id] || "not-started";
@@ -1098,51 +896,21 @@
       root,
     });
     renderReaderMath();
-    restoreReaderUi(savedUi);
-    markZoomableFigures();
-    scrollSidebarToActive();
-    window.AIO_DEFINITION_LINKS?.annotate(els.moduleReader.querySelector('.reader-article'));
+    keepNavScroll(module.section);
+    window.AIO_GLOSSARY?.annotate(els.moduleReader.querySelector('.reader-article'));
     setPageMeta(`${module.title} | USAAIO Guide`, module.summary);
-    scrollToHashOnce();
+    if (typeof closeResourcePops === "function") closeResourcePops();
+    scrollToResourceOnce();
   }
 
-  // The lesson is drawn by script after the page loads, so the browser's own
-  // jump to "#lesson-..." finds nothing. Do it once, after the first render;
-  // later re-renders (sign-in, progress sync) must not yank the reader back.
-  let hashScrolled = false;
-  function scrollToHashOnce() {
-    if (hashScrolled || !location.hash) return;
-    hashScrolled = true;
-    let target = null;
-    try {
-      target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
-    } catch (error) {
-      return;
-    }
-    if (!target) return;
-    target.scrollIntoView({ block: "start" });
-    // Figures load after the text and push the section down, so settle once
-    // more when they are in.
-    if (document.readyState !== "complete") {
-      window.addEventListener("load", () => target.scrollIntoView({ block: "start" }), { once: true });
-    }
-  }
-
-  /**
-   * A step chapter can carry 13 or more modules, and the sidebar starts scrolled
-   * to the top on every page load. Without this, a reader deep in the chapter
-   * sees the top of the list instead of their own module. Only the sidebar's own
-   * scroll container moves, and only when the item is actually out of view.
-   */
-  function scrollSidebarToActive() {
-    const scroll = document.querySelector(".reader-nav-scroll");
-    const item = scroll && scroll.querySelector("li.active");
-    if (!scroll || !item) return;
-    const box = scroll.getBoundingClientRect();
-    const rect = item.getBoundingClientRect();
-    if (rect.bottom <= box.bottom - 8 && rect.top >= box.top + 8) return;
-    const zoom = parseFloat(getComputedStyle(document.documentElement).zoom) || 1;
-    scroll.scrollTop += (rect.top + rect.height / 2 - (box.top + box.height / 2)) / zoom;
+  // A copied resource permalink points into content this page renders after
+  // load, so the browser's own jump to the fragment can miss it.
+  let resourceHashHandled = false;
+  function scrollToResourceOnce() {
+    if (resourceHashHandled || !window.location.hash.startsWith("#resource-")) return;
+    resourceHashHandled = true;
+    const row = document.getElementById(window.location.hash.slice(1));
+    if (row) row.scrollIntoView({ block: "center" });
   }
 
   /**
@@ -1161,8 +929,8 @@
     // The markup's canonical points at /module/ with no query, which would tell
     // search engines all 55 modules are the same page. Point it at this one.
     const canonical = document.head.querySelector('link[rel="canonical"]');
-    if (canonical) canonical.setAttribute("href", `https://www.aioinitiative.com${window.location.pathname}${window.location.search}`);
-    set('meta[property="og:url"]', `https://www.aioinitiative.com${window.location.pathname}${window.location.search}`);
+    if (canonical) canonical.setAttribute("href", `https://usaaio.guide${window.location.pathname}${window.location.search}`);
+    set('meta[property="og:url"]', `https://usaaio.guide${window.location.pathname}${window.location.search}`);
     set('meta[property="og:title"]', title);
     set('meta[property="og:description"]', description);
     set('meta[name="twitter:title"]', title);
@@ -1249,7 +1017,7 @@
     window.setTimeout(() => URL.revokeObjectURL(link.href), 0);
   }
 
-  const PROBLEM_PAGE_SIZE = 20;
+  const PROBLEM_PAGE_SIZE = 12;
 
   function renderProblems() {
     if (!els.problemTable) return;
@@ -1258,91 +1026,17 @@
     state.problemPage = Math.min(Math.max(1, state.problemPage), totalPages);
     const start = (state.problemPage - 1) * PROBLEM_PAGE_SIZE;
     const pageItems = visible.slice(start, start + PROBLEM_PAGE_SIZE);
-    els.problemTable.innerHTML = renderers.renderProblemCards(
-      pageItems,
-      moduleLookup,
-      state.appState,
-      root,
-      ordering.sectionOrdering,
-      // A shuffle overrides the sort, so no header shows as the sorted one.
-      state.problemShuffle ? {} : { key: state.problemSort, dir: state.problemSortDir },
-    );
+    els.problemTable.innerHTML = renderers.renderProblemCards(pageItems, moduleLookup, state.appState, root);
     if (els.problemPager) {
       els.problemPager.innerHTML = renderers.renderPager(state.problemPage, totalPages);
       els.problemPager.hidden = visible.length === 0;
     }
     if (els.problemPageInfo) {
       els.problemPageInfo.textContent = visible.length
-        ? `Showing ${start + 1} to ${Math.min(start + PROBLEM_PAGE_SIZE, visible.length)} of ${visible.length} problems`
+        ? `Showing ${start + 1}–${Math.min(start + PROBLEM_PAGE_SIZE, visible.length)} of ${visible.length} problems`
         : "";
     }
     if (els.problemEmptyState) els.problemEmptyState.hidden = visible.length > 0;
-    // With nothing to list, the box shows the tabs and the empty note only.
-    els.problemTable.hidden = visible.length === 0;
-    els.problemTable.closest(".problem-table-wrap")?.toggleAttribute("data-empty", visible.length === 0);
-    if (els.problemStats) renderProblemStats();
-    if (els.problemTypeTabs) renderProblemTypeTabs();
-  }
-
-  // Progress under the lede, as bars: everything completed out of the whole
-  // bank, then each type out of its own count. The counts come from the bank,
-  // so they follow it as problems are added.
-  function renderProblemStats() {
-    const tally = { all: { done: 0, total: 0 } };
-    PROBLEM_TYPES.forEach((type) => {
-      tally[type] = { done: 0, total: 0 };
-    });
-    problemData.problems.forEach((problem) => {
-      const done = state.appState.problemStatus[problem.id] === "complete";
-      [tally.all, tally[problemType(problem)]].forEach((entry) => {
-        entry.total += 1;
-        if (done) entry.done += 1;
-      });
-    });
-    const share = (entry) => (entry.total ? (entry.done / entry.total) * 100 : 0);
-    const bar = (entry, label) => `
-      <span class="pprog-track" role="progressbar" aria-label="${label}" aria-valuemin="0" aria-valuemax="${entry.total}" aria-valuenow="${entry.done}">
-        <span class="pprog-fill" style="width: ${share(entry).toFixed(2)}%"></span>
-      </span>`;
-    const typeRow = (type) => `
-      <div class="pprog-type pprog-type--${type.toLowerCase()}">
-        <div class="pprog-line">
-          <span class="pprog-label">${type}</span>
-          <span class="pprog-count"><strong>${tally[type].done}</strong>/${tally[type].total}</span>
-        </div>
-        ${bar(tally[type], `${type} problems completed`)}
-      </div>`;
-    els.problemStats.innerHTML = `
-      <div class="pprog-total">
-        <div class="pprog-line">
-          <span class="pprog-label">Completed</span>
-          <span class="pprog-count"><strong>${tally.all.done}</strong> of ${tally.all.total}</span>
-          <span class="pprog-pct">${tally.all.done && share(tally.all) < 1 ? "&lt;1" : Math.round(share(tally.all))}%</span>
-        </div>
-        ${bar(tally.all, "Problems completed")}
-      </div>
-      <div class="pprog-types">${PROBLEM_TYPES.map(typeRow).join("")}</div>`;
-  }
-
-  // The split by type, as tabs on top of the table. Each count is what the tab
-  // would list under the other filters and the search.
-  function renderProblemTypeTabs() {
-    const query = state.problemSearch.trim().toLowerCase();
-    const counts = { all: 0, Code: 0, MCQ: 0, Text: 0 };
-    problemData.problems.forEach((problem) => {
-      if (!matchesProblemFilters(problem, query)) return;
-      counts.all += 1;
-      counts[problemType(problem)] += 1;
-    });
-    const tab = (value, label) => {
-      const active = state.problemTypeFilter === value;
-      return `
-        <button class="ptabs-tab${active ? " active" : ""}" type="button" data-problem-type="${value}" aria-pressed="${active ? "true" : "false"}">
-          <span class="ptabs-label">${label}</span>
-          <span class="ptabs-count">${counts[value]}</span>
-        </button>`;
-    };
-    els.problemTypeTabs.innerHTML = tab("all", "All") + PROBLEM_TYPES.map((type) => tab(type, type)).join("");
   }
 
   // Jumps to the page holding a problem and flashes its card (used by "Random"
@@ -1362,7 +1056,8 @@
   function renderSearch() {
     if (!els.searchResults) return;
     const results = buildSearchResults();
-    els.searchResults.innerHTML = renderers.renderSearchResults(results);
+    els.searchResults.innerHTML = renderers.renderSearchResults(results, root);
+    typesetMath(els.searchResults);
     if (els.searchEmptyState) els.searchEmptyState.hidden = results.length > 0;
   }
 
@@ -1371,60 +1066,6 @@
     if (els.seasonTimeline) els.seasonTimeline.innerHTML = renderers.renderSeason(siteData.seasonPhases);
     if (els.checklist) els.checklist.innerHTML = renderers.renderChecklist(siteData.checklistItems);
     if (els.scratchpadInput) els.scratchpadInput.value = state.appState.scratchpad || "";
-    renderTheoryIndex();
-  }
-
-  // The theory index lists every problem in window.AIO_THEORY, in module order.
-  // That file is deferred after app.js, so the first pass sees no data and the
-  // table is filled from the DOMContentLoaded call at the bottom of this file.
-  // While a problem is open the index stays hidden, so it is not built.
-  function renderTheoryIndex() {
-    const rows = document.querySelector("#theoryIndexRows");
-    const wrap = document.querySelector("#theoryEmptyState");
-    if (!rows || !window.AIO_THEORY || (wrap && wrap.hidden)) return;
-    const position = new Map(moduleOrder.map((module, index) => [module.id, index]));
-    const problems = (window.AIO_THEORY.problems || [])
-      .map((problem, index) => ({ problem, index, at: position.has(problem.moduleId) ? position.get(problem.moduleId) : Infinity }))
-      .sort((left, right) => left.at - right.at || left.index - right.index)
-      .map((entry) => entry.problem);
-    rows.innerHTML = problems
-      .map((problem) => {
-        const module = moduleLookup.get(problem.moduleId);
-        const section = module ? ordering.sectionOrdering[module.section] : null;
-        const moduleTitle = module ? module.title : problem.moduleId;
-        const sectionLabel = section ? section.label : "";
-        return `
-          <tr data-theory-filter="${escapeHtml(`${problem.title} ${moduleTitle} ${sectionLabel} ${problem.difficulty}`.toLowerCase())}">
-            <th scope="row" data-label="Problem">
-              <a href="${localPath("theory/")}?id=${encodeURIComponent(problem.id)}">${escapeHtml(problem.title)}</a>
-            </th>
-            <td data-label="Module">${escapeHtml(moduleTitle)}</td>
-            <td data-label="Section">${escapeHtml(sectionLabel)}</td>
-            <td data-label="Parts">${problem.parts.length}</td>
-            <td data-label="Difficulty"><span class="theory-difficulty">${escapeHtml(problem.difficulty)}</span></td>
-          </tr>
-        `;
-      })
-      .join("");
-    filterTheoryIndex();
-  }
-
-  // Hides the index rows that do not contain every word typed in the filter box.
-  function filterTheoryIndex() {
-    const input = document.querySelector("#theoryIndexSearch");
-    const rows = document.querySelectorAll("#theoryIndexRows tr");
-    const words = (input ? input.value : "").toLowerCase().split(/\s+/).filter(Boolean);
-    let shown = 0;
-    rows.forEach((row) => {
-      const text = row.dataset.theoryFilter || "";
-      const match = words.every((word) => text.includes(word));
-      row.hidden = !match;
-      if (match) shown += 1;
-    });
-    const count = document.querySelector("#theoryIndexCount");
-    if (count) count.textContent = `${shown} of ${rows.length} problems`;
-    const empty = document.querySelector("#theoryIndexEmpty");
-    if (empty) empty.hidden = shown > 0 || rows.length === 0;
   }
 
   function renderAll() {
@@ -1439,7 +1080,6 @@
     renderModules();
     renderProblems();
     renderSearch();
-    renderHomePage();
   }
 
   function syncAppState(newState) {
@@ -1450,408 +1090,12 @@
   document.addEventListener("aio-progress-sync", (event) => {
     state.appState = event.detail?.state || storage.loadState();
     renderAll();
-    // The problem pages draw their own status circle, outside renderAll.
-    if (page === "theory" || page === "editor") patchAllStatus();
   });
 
   function revealProblem(problemId) {
     const answer = document.querySelector(`#answer-${problemId}`);
     if (answer) answer.hidden = !answer.hidden;
   }
-
-  // A circle that has just turned done pops once. The class comes off when
-  // the animation ends, so the next toggle can play it again.
-  function popStatus(dot) {
-    dot.classList.remove("is-popping");
-    // Reading the width restarts the animation when the class goes back on.
-    void dot.offsetWidth;
-    dot.classList.add("is-popping");
-    dot.addEventListener("animationend", () => dot.classList.remove("is-popping"), { once: true });
-  }
-
-  // ---- the shared status dropdown -----------------------------------------
-  // One menu serves every status button on the page, so a 700-row problem
-  // table carries 700 buttons and a single menu rather than 700 menus. It is
-  // moved under whichever button is open and closed on Escape, an outside
-  // click, a scroll or a resize.
-  // Problems and resources each get one menu; statusMenuEl is whichever is
-  // open (or was last opened).
-  const statusMenus = {};
-  let statusMenuEl = null;
-  let statusMenuOwner = null;
-  // Focusing the first item can scroll the page, which would otherwise close
-  // the menu through the scroll handler below the moment it opened.
-  let statusMenuOpenedAt = 0;
-
-  function ensureStatusMenu(kind) {
-    if (!statusMenus[kind]) {
-      const host = document.createElement("div");
-      host.innerHTML = kind === "resource" ? renderers.resourceStatusMenu() : renderers.statusMenu();
-      statusMenus[kind] = host.firstElementChild;
-      document.body.appendChild(statusMenus[kind]);
-    }
-    return statusMenus[kind];
-  }
-
-  // The page is zoomed on desktop (main.css). Measurements come back in screen
-  // pixels, but a position written to style is scaled by the zoom again, so
-  // writes divide by it.
-  function pageZoom() {
-    return parseFloat(getComputedStyle(document.documentElement).zoom) || 1;
-  }
-
-  function placeStatusMenu(trigger) {
-    const menu = statusMenuEl;
-    const box = trigger.getBoundingClientRect();
-    menu.hidden = false;
-    const size = menu.getBoundingClientRect();
-    const width = size.width;
-    const height = size.height;
-    const margin = 8;
-    // Below the button by default, above it when the bottom is close.
-    let top = box.bottom + 6;
-    if (top + height > window.innerHeight - margin) top = Math.max(margin, box.top - height - 6);
-    // Left-aligned with the button, pulled in when it would run off the side.
-    let left = box.left;
-    if (left + width > window.innerWidth - margin) left = window.innerWidth - width - margin;
-    if (left < margin) left = margin;
-    // The menu is fixed, so these are viewport coordinates and no page or
-    // inner-container scroll offset comes into it.
-    top = Math.min(Math.max(top, margin), Math.max(margin, window.innerHeight - height - margin));
-    const zoom = pageZoom();
-    menu.style.top = `${Math.round(top / zoom)}px`;
-    menu.style.left = `${Math.round(left / zoom)}px`;
-  }
-
-  function openStatusMenu(trigger) {
-    const kind = trigger.dataset.resourceStatus !== undefined ? "resource" : "problem";
-    if (statusMenuEl && statusMenuEl !== statusMenus[kind]) closeStatusMenu();
-    const menu = ensureStatusMenu(kind);
-    statusMenuEl = menu;
-    let current;
-    if (kind === "resource") {
-      menu.dataset.resourceUrl = trigger.dataset.resourceStatus;
-      current = (state.appState.resourceStatus || {})[trigger.dataset.resourceStatus] || "not-started";
-    } else {
-      menu.dataset.problemId = trigger.dataset.cycleProblemStatus;
-      current = state.appState.problemStatus[trigger.dataset.cycleProblemStatus] || "not-started";
-    }
-    menu.querySelectorAll("[data-status-item]").forEach((item) => {
-      const value = item.dataset.setProblemStatus || item.dataset.setResourceStatus;
-      const mine = value === current;
-      item.setAttribute("aria-checked", mine ? "true" : "false");
-      item.classList.toggle("is-current", mine);
-      item.dataset.status = value;
-    });
-    if (statusMenuOwner && statusMenuOwner !== trigger) statusMenuOwner.setAttribute("aria-expanded", "false");
-    statusMenuOwner = trigger;
-    trigger.setAttribute("aria-expanded", "true");
-    placeStatusMenu(trigger);
-    statusMenuOpenedAt = Date.now();
-    const checked = menu.querySelector('[aria-checked="true"]') || menu.querySelector("[data-status-item]");
-    if (checked) checked.focus({ preventScroll: true });
-  }
-
-  function closeStatusMenu(returnFocus) {
-    if (!statusMenuEl || statusMenuEl.hidden) return;
-    statusMenuEl.hidden = true;
-    if (statusMenuOwner) {
-      statusMenuOwner.setAttribute("aria-expanded", "false");
-      if (returnFocus) statusMenuOwner.focus();
-    }
-    statusMenuOwner = null;
-  }
-
-  function setProblemStatusFromMenu(next) {
-    const problemId = statusMenuEl && statusMenuEl.dataset.problemId;
-    if (!problemId) return;
-    closeStatusMenu(true);
-    // A lesson or problem page holds open answers and folded boxes that a
-    // full re-render would close, so there the change is patched in place.
-    if (PATCH_STATUS_PAGES.includes(page)) {
-      state.appState = storage.setProblemStatus(problemId, next);
-      patchProblemStatus(problemId);
-    } else {
-      syncAppState(storage.setProblemStatus(problemId, next));
-      // The table drew new buttons, so the pop plays on the new one.
-      if (next === "complete") {
-        document.querySelectorAll(`[data-cycle-problem-status="${CSS.escape(problemId)}"]`).forEach(popStatus);
-      }
-    }
-  }
-
-  // A resource's status lives only in its own row's square, so the change is
-  // patched there and nothing else re-renders.
-  function setResourceStatusFromMenu(next) {
-    const url = statusMenuEl && statusMenuEl.dataset.resourceUrl;
-    if (!url) return;
-    closeStatusMenu(true);
-    state.appState = storage.setResourceStatus(url, next);
-    document.querySelectorAll(`[data-resource-status="${CSS.escape(url)}"]`).forEach((button) => {
-      const host = document.createElement("div");
-      host.innerHTML = renderers.resourceStatusButton(url, button.dataset.resourceTitle || "", next);
-      const fresh = host.firstElementChild;
-      const hadFocus = document.activeElement === button;
-      button.replaceWith(fresh);
-      if (hadFocus) fresh.focus();
-    });
-  }
-
-  // Arrow keys walk the menu, Escape closes it, and Enter or Space picks.
-  document.addEventListener("keydown", (event) => {
-    if (!statusMenuEl || statusMenuEl.hidden) return;
-    if (event.key === "Escape") {
-      event.preventDefault();
-      closeStatusMenu(true);
-      return;
-    }
-    if (event.key !== "ArrowDown" && event.key !== "ArrowUp" && event.key !== "Home" && event.key !== "End") return;
-    const items = Array.from(statusMenuEl.querySelectorAll("[data-status-item]"));
-    if (!items.length) return;
-    event.preventDefault();
-    const here = items.indexOf(document.activeElement);
-    let next = 0;
-    if (event.key === "ArrowDown") next = here < 0 ? 0 : (here + 1) % items.length;
-    else if (event.key === "ArrowUp") next = here < 0 ? items.length - 1 : (here - 1 + items.length) % items.length;
-    else if (event.key === "End") next = items.length - 1;
-    items[next].focus();
-  });
-
-  document.addEventListener("pointerdown", (event) => {
-    if (!statusMenuEl || statusMenuEl.hidden) return;
-    if (event.target.closest(".pstatus-menu") || event.target.closest("[data-cycle-problem-status], [data-resource-status]")) return;
-    closeStatusMenu();
-  });
-
-  window.addEventListener("resize", () => closeStatusMenu());
-  window.addEventListener("scroll", () => {
-    if (Date.now() - statusMenuOpenedAt < 250) return;
-    closeStatusMenu();
-  }, true);
-
-  // Brings every control showing a problem's status up to date without
-  // re-rendering the page: the status circles, the module's solved meter, and
-  // (through the event) the problem pages.
-  function patchProblemStatus(problemId) {
-    const status = state.appState.problemStatus[problemId] || "not-started";
-    const complete = status === "complete";
-    const label = renderers.statusTitle(status);
-    document.querySelectorAll(`[data-cycle-problem-status="${CSS.escape(problemId)}"]`).forEach((dot) => {
-      const turnedDone = complete && dot.dataset.status !== "complete";
-      dot.dataset.status = renderers.PROBLEM_STATUS_LABELS[status] ? status : "not-started";
-      dot.setAttribute("aria-pressed", renderers.problemStatusPressed(status));
-      dot.setAttribute("aria-label", `${label}: ${dot.dataset.problemTitle || ""}. Change status`);
-      dot.title = label;
-      if (turnedDone) popStatus(dot);
-    });
-    // A question whose problem is no longer solved can be answered again.
-    if (!complete) {
-      document.querySelectorAll(`[data-mcq-problem="${CSS.escape(problemId)}"]`).forEach((card) => {
-        if (card.dataset.mcqMode === "submit") {
-          if (card.classList.contains("is-solved")) resetSubmitCard(card);
-          return;
-        }
-        // A first wrong pick marks the problem in progress and keeps its verdict.
-        if (status === "in-progress" && !card.classList.contains("is-solved")) return;
-        delete card.dataset.locked;
-        card.classList.remove("is-solved");
-        card.querySelectorAll(".mcq-option").forEach((option) => {
-          option.classList.remove("is-picked", "is-correct", "is-wrong");
-          const body = option.querySelector(".mcq-verdict-body");
-          if (body) body.hidden = true;
-        });
-        card.querySelectorAll("[data-mcq-choice]").forEach((choice) => choice.removeAttribute("aria-disabled"));
-      });
-    }
-    const module = moduleLookup.get(state.selectedModuleId);
-    const meter = document.querySelector(".reader-progress");
-    if (page === "module" && module && meter) {
-      const mine = problemData.problems.filter((problem) => problem.moduleId === module.id);
-      const solved = mine.filter((problem) => state.appState.problemStatus[problem.id] === "complete").length;
-      const fill = meter.querySelector(".reader-progress-fill");
-      const count = meter.querySelector(".reader-progress-count");
-      if (fill) fill.style.width = `${mine.length ? Math.round((solved / mine.length) * 100) : 0}%`;
-      if (count) {
-        count.innerHTML = `<b>${solved}</b>/${mine.length} <span>solved</span>`;
-        count.classList.toggle("is-done", mine.length > 0 && solved === mine.length);
-        count.classList.toggle("is-started", solved > 0 && solved < mine.length);
-      }
-    }
-    document.dispatchEvent(new CustomEvent("aio-problem-status", { detail: { id: problemId, status } }));
-  }
-
-  // A problem page (the editor's passed checks) changed a status behind app.js.
-  document.addEventListener("aio-problem-status-set", (event) => {
-    if (!event.detail || !event.detail.id) return;
-    state.appState = storage.loadState();
-    patchProblemStatus(event.detail.id);
-  });
-
-  // Pages that hold open answers, folded boxes or a running notebook, where a
-  // status change is patched in place rather than re-rendered.
-  const PATCH_STATUS_PAGES = ["module", "theory", "editor"];
-
-  // Storage changed under the page: another tab, or a page restored from the
-  // back-forward cache after the reader ticked a problem elsewhere.
-  function patchAllStatus() {
-    const ids = new Set();
-    document.querySelectorAll("[data-cycle-problem-status]").forEach((dot) => ids.add(dot.dataset.cycleProblemStatus));
-    ids.forEach((id) => patchProblemStatus(id));
-  }
-
-  function refreshFromStorage() {
-    state.appState = storage.loadState();
-    if (PATCH_STATUS_PAGES.includes(page)) patchAllStatus();
-    else renderAll();
-  }
-
-  window.addEventListener("pageshow", (event) => {
-    if (event.persisted) refreshFromStorage();
-  });
-  window.addEventListener("storage", (event) => {
-    if (event.key === null || String(event.key).startsWith("usaaio-guide-state")) refreshFromStorage();
-  });
-
-  // One option of a multiple-choice question was picked. Its verdict and
-  // explanation show; a wrong pick can be retried, and the right one locks the
-  // question and, when the question is a whole problem, marks it solved.
-  // Draws a pick on a question card; returns whether it was the right one.
-  function showPick(card, option) {
-    const correct = option.dataset.correct === "true";
-    card.querySelectorAll(".mcq-option").forEach((entry) => {
-      const picked = entry === option;
-      entry.classList.toggle("is-picked", picked);
-      entry.classList.toggle("is-correct", picked && correct);
-      entry.classList.toggle("is-wrong", picked && !correct);
-      const body = entry.querySelector(".mcq-verdict-body");
-      if (body) body.hidden = !picked;
-    });
-    if (correct) {
-      card.dataset.locked = "true";
-      card.classList.add("is-solved");
-      card.querySelectorAll("[data-mcq-choice]").forEach((choice) => choice.setAttribute("aria-disabled", "true"));
-    }
-    return correct;
-  }
-
-  // A first attempt that is not yet right marks a problem in progress. A
-  // problem already in progress or done stays as it is.
-  function markInProgress(problemId) {
-    if (!problemId || (state.appState.problemStatus[problemId] || "not-started") !== "not-started") return;
-    state.appState = storage.setProblemStatus(problemId, "in-progress");
-    patchProblemStatus(problemId);
-  }
-
-  function judgeChoice(button) {
-    const card = button.closest("[data-mcq]");
-    const option = button.closest(".mcq-option");
-    if (!card || !option || card.dataset.locked === "true") return;
-    const problemId = card.dataset.mcqProblem;
-    if (!showPick(card, option)) {
-      if (card.dataset.mcqSolves === "true") markInProgress(problemId);
-      return;
-    }
-    if (card.dataset.mcqSolves === "true" && problemId && state.appState.problemStatus[problemId] !== "complete") {
-      state.appState = storage.setProblemStatus(problemId, "complete");
-      patchProblemStatus(problemId);
-    }
-  }
-
-  // The problem page's question card (renderSubmitQuestion): a pick only
-  // selects, Submit judges it and opens the result card, Try again clears it.
-  const choiceLetter = (index) => "ABCDEFGHIJ"[index] || String(index + 1);
-
-  function pickChoice(radio) {
-    const card = radio.closest('[data-mcq-mode="submit"]');
-    if (!card || card.classList.contains("is-submitted")) return;
-    card.querySelectorAll(".mcq-option").forEach((option) => {
-      option.classList.toggle("is-selected", option.contains(radio));
-    });
-    const submit = card.querySelector(".mcq-submit");
-    if (submit) submit.disabled = false;
-    const hint = card.querySelector("[data-mcq-hint]");
-    if (hint) hint.textContent = `You picked ${choiceLetter(Number(radio.value))}. Submit when you are ready.`;
-  }
-
-  function submitChoice(form) {
-    const card = form.closest('[data-mcq-mode="submit"]');
-    const radio = form.querySelector(".mcq-radio:checked");
-    if (!card || !radio || card.classList.contains("is-submitted")) return;
-    const index = Number(radio.value);
-    const option = radio.closest(".mcq-option");
-    const correct = option.dataset.correct === "true";
-    card.classList.add("is-submitted");
-    card.classList.toggle("is-solved", correct);
-    card.classList.toggle("is-missed", !correct);
-    card.querySelectorAll(".mcq-option").forEach((entry) => {
-      const picked = entry === option;
-      const right = entry.dataset.correct === "true";
-      entry.classList.toggle("is-picked", picked);
-      entry.classList.toggle("is-correct", right);
-      entry.classList.toggle("is-wrong", picked && !right);
-      const tag = entry.querySelector(".mcq-tag");
-      if (tag) tag.textContent = right ? "Answer" : picked ? "Your pick" : "";
-    });
-    form.querySelector(".mcq-fieldset").disabled = true;
-    form.querySelector(".mcq-actions").hidden = true;
-    const result = card.querySelector("[data-mcq-result]");
-    result.hidden = false;
-    result.querySelector("[data-mcq-verdict]").textContent = correct ? "Correct." : "Not quite.";
-    result.querySelector("[data-mcq-picked]").textContent = `You picked ${choiceLetter(index)}.`;
-    result.querySelectorAll("[data-explain]").forEach((entry) => {
-      entry.hidden = Number(entry.dataset.explain) !== index;
-    });
-    const answer = result.querySelector(".mcq-answer");
-    if (answer) answer.hidden = correct;
-    const next = result.querySelector(".mcq-next");
-    if (next) next.hidden = !correct;
-    const review = result.querySelector(".mcq-review");
-    if (review) review.hidden = correct;
-    result.focus({ preventScroll: true });
-    if (result.getBoundingClientRect().bottom > window.innerHeight) {
-      result.scrollIntoView({ behavior: "smooth", block: "nearest" });
-    }
-    const problemId = card.dataset.mcqProblem;
-    if (!correct && card.dataset.mcqSolves === "true") markInProgress(problemId);
-    if (correct && card.dataset.mcqSolves === "true" && problemId && state.appState.problemStatus[problemId] !== "complete") {
-      state.appState = storage.setProblemStatus(problemId, "complete");
-      patchProblemStatus(problemId);
-    }
-  }
-
-  function resetSubmitCard(card) {
-    card.classList.remove("is-submitted", "is-solved", "is-missed");
-    card.querySelectorAll(".mcq-option").forEach((option) => {
-      option.classList.remove("is-selected", "is-picked", "is-correct", "is-wrong");
-      const tag = option.querySelector(".mcq-tag");
-      if (tag) tag.textContent = "";
-    });
-    card.querySelectorAll(".mcq-radio").forEach((radio) => {
-      radio.checked = false;
-    });
-    const fieldset = card.querySelector(".mcq-fieldset");
-    if (fieldset) fieldset.disabled = false;
-    const actions = card.querySelector(".mcq-actions");
-    if (actions) actions.hidden = false;
-    const submit = card.querySelector(".mcq-submit");
-    if (submit) submit.disabled = true;
-    const hint = card.querySelector("[data-mcq-hint]");
-    if (hint) hint.textContent = "Pick an answer, then submit.";
-    const result = card.querySelector("[data-mcq-result]");
-    if (result) result.hidden = true;
-  }
-
-  document.addEventListener("change", (event) => {
-    const radio = event.target.closest && event.target.closest(".mcq-radio");
-    if (radio) pickChoice(radio);
-  });
-
-  document.addEventListener("submit", (event) => {
-    const form = event.target.closest && event.target.closest("[data-mcq-form]");
-    if (!form) return;
-    event.preventDefault();
-    submitChoice(form);
-  });
 
   // Opens the problem itself. Falls back to the filtered problem bank only when a
   // problem has no URL of its own.
@@ -1970,9 +1214,6 @@
       } catch (error) {
         /* private browsing */
       }
-      // The column width changed without a window resize, so a figure that
-      // fitted now may be drawn smaller than its own size (or the reverse).
-      markZoomableFigures();
       return;
     }
 
@@ -2046,52 +1287,11 @@
       return;
     }
 
-    const zoomFigure = event.target.closest(".lesson-figure.is-zoomable img");
-    if (zoomFigure) {
-      openFigure(zoomFigure);
-      return;
-    }
-
-    const mcqChoice = event.target.closest("[data-mcq-choice]");
-    if (mcqChoice) {
-      judgeChoice(mcqChoice);
-      return;
-    }
-
-    const mcqRetry = event.target.closest("[data-mcq-retry]");
-    if (mcqRetry) {
-      const card = mcqRetry.closest('[data-mcq-mode="submit"]');
-      if (card) {
-        resetSubmitCard(card);
-        const first = card.querySelector(".mcq-radio");
-        if (first) first.focus();
-      }
-      return;
-    }
-
-    const resourceItem = event.target.closest("[data-set-resource-status]");
-    if (resourceItem) {
-      setResourceStatusFromMenu(resourceItem.dataset.setResourceStatus);
-      return;
-    }
-
-    const resourceSquare = event.target.closest("[data-resource-status]");
-    if (resourceSquare) {
-      if (statusMenuOwner === resourceSquare) closeStatusMenu();
-      else openStatusMenu(resourceSquare);
-      return;
-    }
-
-    const statusItem = event.target.closest("[data-set-problem-status]");
-    if (statusItem) {
-      setProblemStatusFromMenu(statusItem.dataset.setProblemStatus);
-      return;
-    }
-
     const statusDot = event.target.closest("[data-cycle-problem-status]");
     if (statusDot) {
-      if (statusMenuOwner === statusDot) closeStatusMenu();
-      else openStatusMenu(statusDot);
+      // Problems are either done (green) or not (empty) -- no intermediate states.
+      const next = statusDot.dataset.status === "complete" ? "not-started" : "complete";
+      syncAppState(storage.setProblemStatus(statusDot.dataset.cycleProblemStatus, next));
       return;
     }
 
@@ -2100,51 +1300,6 @@
       filteredProblems().forEach((problem) => order.set(problem.id, Math.random()));
       state.problemShuffle = order;
       state.problemPage = 1;
-      renderProblems();
-      return;
-    }
-
-    // A column header click sorts by that column, and a second click flips the
-    // direction. The sort dropdown stays in sync because both write the same key.
-    const sortHeader = event.target.closest("[data-sort]");
-    if (sortHeader) {
-      const key = sortHeader.dataset.sort;
-      if (state.problemSort === key) {
-        state.problemSortDir = state.problemSortDir === "asc" ? "desc" : "asc";
-      } else {
-        state.problemSort = key;
-        state.problemSortDir = "asc";
-      }
-      state.problemShuffle = null;
-      state.problemPage = 1;
-      renderProblems();
-      renderFilters();
-      return;
-    }
-
-    // A type tab and the Type dropdown write the same filter.
-    const typeTab = event.target.closest("[data-problem-type]");
-    if (typeTab) {
-      state.problemTypeFilter = typeTab.dataset.problemType;
-      state.problemPage = 1;
-      if (els.problemTypeFilter) els.problemTypeFilter.value = state.problemTypeFilter;
-      renderProblems();
-      return;
-    }
-
-    if (event.target.closest("#problemReset")) {
-      state.problemFilter = "all";
-      state.problemTypeFilter = "all";
-      state.problemStatusFilter = "all";
-      state.problemModuleFilter = "all";
-      state.problemSectionFilter = "all";
-      state.problemSort = "relevance";
-      state.problemSortDir = "asc";
-      state.problemShuffle = null;
-      state.problemSearch = "";
-      state.problemPage = 1;
-      if (els.problemSearch) els.problemSearch.value = "";
-      renderFilters();
       renderProblems();
       return;
     }
@@ -2231,9 +1386,150 @@
     if (event.key === "Escape") closeAuthModal();
   });
 
+  /* ------------------------- module resources table ------------------------- */
+  // The status list and the ⋮ menu are single popovers on <body>, moved under
+  // whichever button opened them, the way usaco.guide's tooltips behave.
+  const resourcePops = { status: null, more: null, anchor: null };
+
+  function resourcePop(kind) {
+    if (!resourcePops[kind]) {
+      const holder = document.createElement("div");
+      holder.innerHTML = kind === "status" ? renderers.renderResourceStatusMenu() : renderers.renderResourceMoreMenu();
+      resourcePops[kind] = holder.firstElementChild;
+      document.body.appendChild(resourcePops[kind]);
+    }
+    return resourcePops[kind];
+  }
+
+  function closeResourcePops() {
+    ["status", "more"].forEach((kind) => {
+      const pop = resourcePops[kind];
+      if (pop && !pop.hidden) pop.hidden = true;
+    });
+    if (resourcePops.anchor) resourcePops.anchor.setAttribute("aria-expanded", "false");
+    resourcePops.anchor = null;
+  }
+
+  function placeResourcePop(pop, anchor, align) {
+    pop.hidden = false;
+    const box = anchor.getBoundingClientRect();
+    const width = pop.offsetWidth;
+    const gutter = 8;
+    let left = align === "end" ? box.right - width : box.left;
+    left = Math.max(gutter, Math.min(left, document.documentElement.clientWidth - width - gutter));
+    pop.style.top = `${box.bottom + window.scrollY + 10}px`;
+    pop.style.left = `${left + window.scrollX}px`;
+    const arrow = pop.querySelector(".ures-pop-arrow");
+    if (arrow) arrow.style.left = `${box.left + box.width / 2 - left - 8}px`;
+  }
+
+  function highlightResourceOption(pop, option) {
+    pop.querySelectorAll("[data-resource-status-option]").forEach((item) => item.classList.toggle("is-active", item === option));
+  }
+
+  function openResourceStatus(button) {
+    const pop = resourcePop("status");
+    closeResourcePops();
+    const current = button.dataset.current || "not-started";
+    pop.querySelectorAll("[data-resource-status-option]").forEach((item) => {
+      item.setAttribute("aria-selected", String(item.dataset.resourceStatusOption === current));
+    });
+    highlightResourceOption(pop, pop.querySelector(`[data-resource-status-option="${current}"]`));
+    resourcePops.anchor = button;
+    button.setAttribute("aria-expanded", "true");
+    placeResourcePop(pop, button, "start");
+    pop.querySelector("ul").focus({ preventScroll: true });
+  }
+
+  function chooseResourceStatus(status) {
+    const button = resourcePops.anchor;
+    if (!button) return;
+    const url = button.dataset.resourceStatus;
+    state.appState = storage.setResourceStatus(url, status);
+    const labels = renderers.RESOURCE_STATUS_LABELS;
+    button.className = `ures-check is-${status}`;
+    button.dataset.current = status;
+    const title = button.closest("tr")?.querySelector(".ures-title a")?.textContent || "";
+    button.setAttribute("aria-label", `${title}: ${labels[status]}`);
+    closeResourcePops();
+    button.focus({ preventScroll: true });
+  }
+
+  document.addEventListener("click", (event) => {
+    const statusButton = event.target.closest("[data-resource-status]");
+    if (statusButton) {
+      event.preventDefault();
+      if (resourcePops.anchor === statusButton) closeResourcePops();
+      else openResourceStatus(statusButton);
+      return;
+    }
+    const option = event.target.closest("[data-resource-status-option]");
+    if (option) {
+      chooseResourceStatus(option.dataset.resourceStatusOption);
+      return;
+    }
+    const moreButton = event.target.closest("[data-resource-menu]");
+    if (moreButton) {
+      event.preventDefault();
+      if (resourcePops.anchor === moreButton) {
+        closeResourcePops();
+        return;
+      }
+      const pop = resourcePop("more");
+      closeResourcePops();
+      pop.dataset.resourceId = moreButton.dataset.resourceMenu;
+      resourcePops.anchor = moreButton;
+      moreButton.setAttribute("aria-expanded", "true");
+      placeResourcePop(pop, moreButton, "end");
+      return;
+    }
+    const permalink = event.target.closest("[data-resource-permalink]");
+    if (permalink) {
+      const id = permalink.closest(".ures-more-pop").dataset.resourceId;
+      const link = `${window.location.origin}${window.location.pathname}${window.location.search}#resource-${id}`;
+      if (navigator.clipboard) navigator.clipboard.writeText(link).catch(() => {});
+      closeResourcePops();
+      return;
+    }
+    if (!event.target.closest(".ures-pop")) closeResourcePops();
+  });
+
+  document.addEventListener("mouseover", (event) => {
+    const option = event.target.closest("[data-resource-status-option]");
+    if (option) highlightResourceOption(option.closest(".ures-pop"), option);
+  });
+
+  document.addEventListener("keydown", (event) => {
+    const pop = resourcePops.status;
+    if (!resourcePops.anchor) return;
+    if (event.key === "Escape") {
+      const anchor = resourcePops.anchor;
+      closeResourcePops();
+      anchor.focus({ preventScroll: true });
+      return;
+    }
+    if (!pop || pop.hidden) return;
+    const options = [...pop.querySelectorAll("[data-resource-status-option]")];
+    const index = options.findIndex((item) => item.classList.contains("is-active"));
+    const moves = { ArrowDown: index + 1, ArrowUp: index - 1, Home: 0, End: options.length - 1 };
+    if (event.key in moves) {
+      event.preventDefault();
+      highlightResourceOption(pop, options[Math.max(0, Math.min(options.length - 1, moves[event.key]))]);
+    } else if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      if (options[index]) chooseResourceStatus(options[index].dataset.resourceStatusOption);
+    }
+  });
+
+  window.addEventListener("resize", closeResourcePops);
+
   document.addEventListener("change", (event) => {
     if (event.target.matches("[data-module-status]")) {
       syncAppState(storage.setModuleStatus(event.target.dataset.moduleStatus, event.target.value));
+      return;
+    }
+    if (event.target.matches("[data-problem-status]")) {
+      syncAppState(storage.setProblemStatus(event.target.dataset.problemStatus, event.target.value));
       return;
     }
     if (event.target.matches("#problemStatusFilter")) {
@@ -2259,9 +1555,6 @@
       state[problemSelects[matched]] = event.target.value;
       // Any explicit sort or filter change clears a pending shuffle.
       state.problemShuffle = null;
-      // The dropdown lists each column ascending, so a pick from it restarts
-      // the direction. The arrow on the header follows.
-      if (matched === "#problemSort") state.problemSortDir = "asc";
       state.problemPage = 1;
       renderProblems();
     }
@@ -2326,13 +1619,6 @@
         els.navToggle.setAttribute("aria-expanded", "false");
       }
     });
-    // Crossing back to a wide viewport closes the sheet and resets the toggle.
-    window.addEventListener("resize", () => {
-      if (window.innerWidth > 1024 && els.navLinks.classList.contains("open")) {
-        els.navLinks.classList.remove("open");
-        els.navToggle.setAttribute("aria-expanded", "false");
-      }
-    });
   }
 
   document.addEventListener("click", (event) => {
@@ -2349,22 +1635,6 @@
       if (els.navToggle) els.navToggle.setAttribute("aria-expanded", "false");
     }
   });
-
-  // On a problem page the left and right arrow keys follow the header's
-  // previous and next buttons, unless the reader is typing or a dialog is open.
-  if (page === "theory" || page === "editor") {
-    document.addEventListener("keydown", (event) => {
-      if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
-      if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
-      const target = event.target;
-      if (target && target.closest && target.closest("input, textarea, select, [contenteditable]:not([contenteditable='false'])")) return;
-      if (document.querySelector("dialog[open]")) return;
-      const link = document.querySelector(`[data-problem-step="${event.key === "ArrowLeft" ? "prev" : "next"}"]`);
-      if (!link) return;
-      event.preventDefault();
-      window.location.href = link.href;
-    });
-  }
 
   if (els.plannerSearch) {
     els.plannerSearch.addEventListener("input", (event) => {
@@ -2570,228 +1840,8 @@
     });
   }
 
-  /* --------------------------- embedded py editors -------------------------- */
-
-  // <EmbeddedPyEditor> cells share one Python worker per page, like the notebook
-  // editor: the runtime is large and loads once, on the first Run. The protocol
-  // is the one src/notebook-worker.js documents, and the worker loads any package
-  // the code imports, so there is nothing to configure but Run and Reset.
-  const PY_STATUS_LABELS = {
-    off: "Python: not started",
-    loading: "Python: downloading runtime (~30-60s on first use)...",
-    ready: "Python: ready",
-    running: "Python: running",
-    failed: "Python: failed to start",
-  };
-
-  const pyVersion = (() => {
-    try {
-      return new URL(document.currentScript.src).search;
-    } catch (error) {
-      return "";
-    }
-  })();
-
-  const pySession = {
-    worker: null,
-    status: "off",
-    nextRunId: 1,
-    pending: new Map(),
-
-    setStatus(status) {
-      this.status = status;
-      document.querySelectorAll(".lesson-py-editor-status").forEach((el) => {
-        el.textContent = PY_STATUS_LABELS[status] || status;
-      });
-    },
-
-    ensure() {
-      if (this.worker) return this.worker;
-      const worker = new Worker(`${root}src/notebook-worker.js${pyVersion}`);
-      this.worker = worker;
-      worker.onmessage = (event) => {
-        if (worker !== this.worker) return;
-        this.receive(event.data || {});
-      };
-      worker.onerror = () => {
-        if (worker !== this.worker) return;
-        this.fail("Python could not be loaded.");
-      };
-      this.setStatus("loading");
-      return worker;
-    },
-
-    receive(message) {
-      if (message.type === "status") {
-        if (message.status === "ready") {
-          if (this.pending.size) this.setStatus("running");
-          else this.setStatus("ready");
-        } else if (message.status === "failed") {
-          this.fail(message.message || "Python could not be loaded.");
-        }
-        return;
-      }
-      const run = this.pending.get(message.runId);
-      if (!run) return;
-      if (message.type === "stdout") {
-        run.output += message.text;
-        run.render();
-        return;
-      }
-      if (message.type === "figure") {
-        run.figures.push(message.png);
-        run.render();
-        return;
-      }
-      if (message.type === "done") {
-        this.pending.delete(message.runId);
-        run.error = message.error || null;
-        run.finish();
-        if (!this.pending.size && this.status !== "failed") this.setStatus("ready");
-      }
-    },
-
-    fail(message) {
-      if (this.worker) {
-        this.worker.terminate();
-        this.worker = null;
-      }
-      const waiting = [...this.pending.values()];
-      this.pending.clear();
-      waiting.forEach((run) => {
-        run.error = message;
-        run.finish();
-      });
-      this.setStatus("failed");
-    },
-
-    run(code, editor) {
-      const worker = this.ensure();
-      const runId = this.nextRunId;
-      this.nextRunId += 1;
-      const run = {
-        output: "",
-        figures: [],
-        error: null,
-        render() { editor.renderOutput(this); },
-        finish() { editor.renderOutput(this); editor.setRunning(false); },
-      };
-      this.pending.set(runId, run);
-      if (this.status === "ready") this.setStatus("running");
-      worker.postMessage({
-        type: "run",
-        runId,
-        code,
-        assetBase: new URL(`${root}public/pyodide/`, window.location.href).href,
-      });
-    },
-  };
-
-  function initEmbeddedEditors() {
-    const editors = [...document.querySelectorAll(".lesson-py-editor")];
-    if (!editors.length) return;
-
-    editors.forEach((wrap) => {
-      const codeEl = wrap.querySelector(".lesson-py-editor-code");
-      const outEl = wrap.querySelector(".lesson-py-editor-output");
-      const runBtn = wrap.querySelector(".lesson-py-editor-run");
-      const resetBtn = wrap.querySelector(".lesson-py-editor-reset");
-      const initial = codeEl.value;
-      let running = false;
-      // Grow the code box to fit its code, so a block shows whole instead of four lines and a scrollbar.
-      // Once the reader drags the resize handle, their size wins until Reset: refitting during a drag
-      // snapped the box back to the code's height on every frame, which made dragging stutter.
-      let sizedByHand = false;
-      let dragging = false;
-      let lastWidth = 0;
-      const fitCode = () => {
-        if (sizedByHand) return;
-        codeEl.style.height = "auto";
-        codeEl.style.height = `${codeEl.scrollHeight + 2}px`;
-      };
-      fitCode();
-      codeEl.addEventListener("input", fitCode);
-      codeEl.addEventListener("pointerdown", (event) => {
-        const box = codeEl.getBoundingClientRect();
-        if (event.clientX > box.right - 24 && event.clientY > box.bottom - 24) dragging = true;
-      });
-      window.addEventListener("pointerup", () => {
-        if (!dragging) return;
-        dragging = false;
-        sizedByHand = true;
-      });
-      // Refit when the width changes (first layout, window resize, split view), since wrapping changes height.
-      // Height changes are the reader's own drag or this function's own fit, so they are ignored.
-      // A fit before the stylesheet and fonts load measures the wrong box, so refit once they have loaded too.
-      if (window.ResizeObserver) {
-        new ResizeObserver((entries) => {
-          const width = entries[0].contentRect.width;
-          if (dragging || Math.abs(width - lastWidth) < 1) return;
-          lastWidth = width;
-          fitCode();
-        }).observe(codeEl);
-      }
-      window.addEventListener("resize", fitCode);
-      window.addEventListener("load", fitCode);
-      if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitCode);
-
-      const editor = {
-        renderOutput(run) {
-          const text = run.output.replace(/\s+$/, "");
-          const parts = [];
-          if (text) parts.push(`<pre class="lesson-py-editor-output-text">${escapeHtml(text)}</pre>`);
-          run.figures.forEach((png, n) => {
-            parts.push(`<img class="lesson-py-editor-output-figure" src="data:image/png;base64,${escapeHtml(png)}" alt="Figure ${n + 1} drawn by this cell" />`);
-          });
-          if (run.error) {
-            const line = String(run.error).trim().split("\n").filter(Boolean).pop() || run.error;
-            parts.push(`<p class="lesson-py-editor-output-error">${escapeHtml(line)}</p>`);
-          }
-          outEl.innerHTML = parts.join("");
-          outEl.hidden = !parts.length;
-        },
-        setRunning(next) {
-          running = next;
-          runBtn.disabled = next;
-          wrap.classList.toggle("is-running", next);
-        },
-      };
-
-      runBtn.addEventListener("click", () => {
-        if (running) return;
-        editor.setRunning(true);
-        pySession.run(codeEl.value, editor);
-      });
-      resetBtn.addEventListener("click", () => {
-        codeEl.value = initial;
-        sizedByHand = false;
-        fitCode();
-        outEl.innerHTML = "";
-        outEl.hidden = true;
-      });
-    });
-  }
-
-  // A module id that has been retired points at its replacement, so old links
-  // and bookmarks still land somewhere. It only fires when the requested id is
-  // not itself a module: while both are on the site, the old module still
-  // renders, and its retirement is what arms the redirect.
-  if (page === "module" && window.AIO_REDIRECTS) {
-    const requestedId = params.get("id");
-    const replacement = requestedId && window.AIO_REDIRECTS[requestedId];
-    if (replacement && !moduleLookup.has(requestedId)) {
-      location.replace(`${localPath("module/")}?id=${encodeURIComponent(replacement)}`);
-      return;
-    }
-  }
-
   renderAll();
   initAuth();
-  initEmbeddedEditors();
   initHeroCanvas();
   initScrollReveal();
-  // content/theory.js runs after this deferred script, so the theory index
-  // table is filled once window.AIO_THEORY is available.
-  document.addEventListener("DOMContentLoaded", renderTheoryIndex);
-  document.querySelector("#theoryIndexSearch")?.addEventListener("input", filterTheoryIndex);
 })();

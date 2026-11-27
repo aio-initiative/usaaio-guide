@@ -1,0 +1,23 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{xcolor}
+\usetikzlibrary{arrows.meta,calc,positioning,shapes.geometric}
+\definecolor{ink}{HTML}{2E2E2E}
+\definecolor{clay}{HTML}{B84E30}
+\definecolor{teal}{HTML}{257A78}
+\definecolor{gold}{HTML}{D97706}
+\definecolor{paper}{HTML}{F7F2EA}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,line cap=round,line join=round]
+  \fill[paper,rounded corners=5pt] (0,0) rectangle (5,3.25);
+
+  % A hiker follows a winding contour toward a flag
+  \draw[ink!65,line width=.8pt] (.72,.72) .. controls (1.38,1.08) and (1.42,.42) .. (2.05,.8)
+    .. controls (2.72,1.28) and (2.56,1.88) .. (3.26,1.92) .. controls (3.76,1.96) and (3.88,2.35) .. (4.36,2.5);
+  \draw[teal!65,line width=.7pt] (.72,1.06) .. controls (1.6,1.42) and (1.62,.9) .. (2.32,1.28)
+    .. controls (2.9,1.62) and (3.18,2.23) .. (4.36,2.84);
+\draw[clay,line width=1.15pt] (2.05,.78) -- (2.7,1.43);
+  \draw[ink,fill=white,line width=.8pt] (3.58,2.5) circle (.13); \draw[ink,line width=.8pt] (3.58,2.37) -- (3.58,1.98);
+  \draw[ink,line width=.8pt] (3.58,2.2) -- (3.4,2.02); \draw[ink,line width=.8pt] (3.58,2.2) -- (3.77,2.06);
+  \draw[gold,line width=.8pt] (4.24,2.3) -- (4.24,2.95); \draw[gold,fill=gold!25,line width=.65pt] (4.24,2.94) -- (4.72,2.8) -- (4.24,2.66) -- cycle;
+\end{tikzpicture}
+\end{document}

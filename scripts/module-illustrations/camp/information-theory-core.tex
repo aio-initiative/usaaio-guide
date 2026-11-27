@@ -1,0 +1,20 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{xcolor}
+\usetikzlibrary{arrows.meta,calc,positioning,shapes.geometric}
+\definecolor{ink}{HTML}{2E2E2E}
+\definecolor{clay}{HTML}{B84E30}
+\definecolor{teal}{HTML}{257A78}
+\definecolor{gold}{HTML}{D97706}
+\definecolor{paper}{HTML}{F7F2EA}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,line cap=round,line join=round]
+  \fill[paper,rounded corners=5pt] (0,0) rectangle (5,3.25);
+
+  % A sealed envelope hides a scatter of tiny beads
+  \draw[ink,fill=white,line width=.9pt] (.82,1.04) rectangle (3.36,2.44);
+  \draw[clay,line width=.85pt] (.82,2.44) -- (2.08,1.62) -- (3.36,2.44); \draw[teal,line width=.85pt] (.82,1.04) -- (2.08,1.86) -- (3.36,1.04);
+  \foreach \x/\y/\c in {2.66/1.52/gold,2.9/1.72/teal,2.62/1.94/clay,3.0/2.12/gold} {\fill[\c] (\x,\y) circle (.08);}
+  \draw[gold!85!ink,line width=.8pt] (3.82,.78) -- (4.4,2.72); \draw[gold!85!ink,line width=.8pt] (4.08,.78) -- (4.66,2.72);
+  \draw[teal,line width=.75pt] (3.86,1.2) -- (4.34,1.2); \draw[teal,line width=.75pt] (4.0,1.7) -- (4.48,1.7); \draw[teal,line width=.75pt] (4.16,2.2) -- (4.62,2.2);
+\end{tikzpicture}
+\end{document}

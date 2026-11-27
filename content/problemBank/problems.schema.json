@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "USAAIO Guide Problem Bank",
+  "title": "AIO Initiative Problem Bank",
   "type": "object",
   "required": ["MODULE_ID", "practice"],
   "properties": {
