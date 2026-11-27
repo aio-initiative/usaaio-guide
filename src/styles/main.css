@@ -7921,8 +7921,8 @@ body.mock-fs-active .site-header {
 .reader-article .ures-table th {
   padding: 0.75rem 1rem;
   border-bottom: 1px solid oklch(0.928 0.006 264.531);
-  background: oklch(0.977 0.014 308.299);
-  color: oklch(0.627 0.265 303.9);
+  background: color-mix(in srgb, var(--brand) 8%, #fff);
+  color: var(--brand);
   font-weight: 500;
   letter-spacing: normal;
   text-transform: uppercase;
