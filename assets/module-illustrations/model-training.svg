@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 64" width="96" height="64">
+  <!-- a constant rate, for comparison -->
+  <line x1="10" y1="14" x2="88" y2="14" stroke="#c9cdd2" stroke-width="1" stroke-dasharray="2.2 1.8"/>
+  <path d="M10 8 V56 H88" fill="none" stroke="#a9adb2" stroke-width="1"/>
+  <!-- learning rate over a run: linear warmup, then cosine decay -->
+  <path d="M10 56 L20 14 C44 14 62 54.5 86 54.5" fill="none" stroke="#b84e30" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

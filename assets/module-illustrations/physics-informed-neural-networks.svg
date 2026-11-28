@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 64" width="96" height="64">
+  <path d="M6 10 V56 H90" fill="none" stroke="#a9adb2" stroke-width="1"/>
+  <!-- the network's output u(x), a damped oscillation -->
+  <path d="M10 32 C13.1 25.55 16.34 19.4 19.5 19.4 C22.66 19.4 25.9 25.55 29 32 C32.1 36.02 35.34 39.85 38.5 39.85 C41.66 39.85 44.9 36.02 48 32 C51.1 29.5 54.34 27.12 57.5 27.12 C60.66 27.12 63.9 29.5 67 32 C70.1 33.55 73.34 35.03 76.5 35.03 C79.66 35.03 82.9 33.55 86 32" fill="none" stroke="#3a3f45" stroke-width="1.5" stroke-linecap="round"/>
+  <!-- collocation points, where the differential equation's residual is pushed to zero -->
+  <g fill="#b84e30">
+    <circle cx="19.5" cy="19.4" r="2"/>
+    <circle cx="29" cy="32" r="2"/>
+    <circle cx="38.5" cy="39.85" r="2"/>
+    <circle cx="48" cy="32" r="2"/>
+    <circle cx="57.5" cy="27.12" r="2"/>
+    <circle cx="67" cy="32" r="2"/>
+    <circle cx="76.5" cy="35.03" r="2"/>
+  </g>
+  <!-- boundary conditions -->
+  <rect x="7.6" y="29.6" width="4.8" height="4.8" fill="#3a3f45"/>
+  <rect x="83.6" y="29.6" width="4.8" height="4.8" fill="#3a3f45"/>
+</svg>

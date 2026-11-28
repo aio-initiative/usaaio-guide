@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 64" width="96" height="64">
+  <!-- three layers and the loss -->
+  <g fill="#ffffff" stroke="#3a3f45" stroke-width="1.2">
+    <rect x="8" y="22" width="13" height="20" rx="2.5"/>
+    <rect x="33" y="22" width="13" height="20" rx="2.5"/>
+    <rect x="58" y="22" width="13" height="20" rx="2.5"/>
+  </g>
+  <circle cx="84" cy="32" r="5" fill="#3a3f45"/>
+  <!-- forward pass: values move right -->
+  <g stroke="#3a3f45" stroke-width="1.2">
+    <line x1="21" y1="27.5" x2="29.4" y2="27.5"/>
+    <line x1="46" y1="27.5" x2="54.4" y2="27.5"/>
+    <line x1="71" y1="27.5" x2="76.2" y2="27.5"/>
+  </g>
+  <g fill="#3a3f45">
+    <polygon points="33,27.5 29.2,25.6 29.2,29.4"/>
+    <polygon points="58,27.5 54.2,25.6 54.2,29.4"/>
+    <polygon points="79.8,27.5 76,25.6 76,29.4"/>
+  </g>
+  <!-- backward pass: gradients move left, each layer multiplying in its local derivative -->
+  <g stroke="#b84e30" stroke-width="1.4">
+    <line x1="79.6" y1="36.5" x2="74.6" y2="36.5"/>
+    <line x1="58" y1="36.5" x2="49.6" y2="36.5"/>
+    <line x1="33" y1="36.5" x2="24.6" y2="36.5"/>
+  </g>
+  <g fill="#b84e30">
+    <polygon points="71,36.5 74.8,34.6 74.8,38.4"/>
+    <polygon points="46,36.5 49.8,34.6 49.8,38.4"/>
+    <polygon points="21,36.5 24.8,34.6 24.8,38.4"/>
+  </g>
+</svg>

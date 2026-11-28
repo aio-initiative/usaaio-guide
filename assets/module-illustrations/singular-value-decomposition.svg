@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 64" width="96" height="64">
+  <!-- input space: the unit circle and the right singular vectors v1, v2 -->
+  <circle cx="22" cy="32" r="13" fill="none" stroke="#3a3f45" stroke-width="1.2"/>
+  <line x1="22" y1="32" x2="26.6" y2="24.03" stroke="#b84e30" stroke-width="1.7"/>
+  <polygon points="28.5,20.74 28.25,24.98 24.95,23.08" fill="#b84e30"/>
+  <line x1="22" y1="32" x2="14.04" y2="27.4" stroke="#3a3f45" stroke-width="1.4"/>
+  <polygon points="10.74,25.5 14.99,25.75 13.09,29.05" fill="#3a3f45"/>
+  <!-- A -->
+  <line x1="38" y1="32" x2="43.4" y2="32" stroke="#9a9ea4" stroke-width="1.1"/>
+  <polygon points="47,32 43.2,30.1 43.2,33.9" fill="#9a9ea4"/>
+  <!-- output space: an ellipse with axes sigma1 u1 and sigma2 u2 -->
+  <ellipse cx="69" cy="32" rx="19" ry="7" transform="rotate(-20 69 32)" fill="none" stroke="#3a3f45" stroke-width="1.2"/>
+  <line x1="69" y1="32" x2="82.71" y2="27.01" stroke="#b84e30" stroke-width="1.7"/>
+  <polygon points="86.85,25.5 83.36,28.92 82.06,25.1" fill="#b84e30"/>
+  <line x1="69" y1="32" x2="70.09" y2="28.99" stroke="#3a3f45" stroke-width="1.4"/>
+  <polygon points="71.39,25.42 71.88,29.64 68.3,28.34" fill="#3a3f45"/>
+</svg>

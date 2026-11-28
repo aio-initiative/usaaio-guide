@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 64" width="96" height="64">
+  <!-- skip connections carry the fine detail across the U -->
+  <g stroke="#b84e30" stroke-width="1.2" stroke-dasharray="2.2 1.6">
+    <line x1="18" y1="16" x2="73.6" y2="16"/>
+    <line x1="30" y1="37" x2="61.6" y2="37"/>
+  </g>
+  <g fill="#b84e30">
+    <polygon points="77.4,16 73.4,14 73.4,18"/>
+    <polygon points="65.4,37 61.4,35 61.4,39"/>
+  </g>
+  <!-- down the encoder, through the bottleneck, up the decoder -->
+  <path d="M15 26.4 L20.6 30.4 M30 44.4 L37.6 48.4 M58.4 48.4 L66 44.4 M75.4 30.4 L81 26.4" stroke="#8b9096" stroke-width="1.1"/>
+  <g stroke="#3a3f45" stroke-width="1.1">
+    <rect x="10" y="6" width="8" height="20" fill="#e3e5e8"/>
+    <rect x="20.5" y="30.5" width="9.5" height="13" fill="#d0d4d8"/>
+    <rect x="37.5" y="47.5" width="21" height="8" fill="#a9adb2"/>
+    <rect x="66" y="30.5" width="9.5" height="13" fill="#d0d4d8"/>
+    <rect x="78" y="6" width="8" height="20" fill="#e3e5e8"/>
+  </g>
+</svg>

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 64" width="96" height="64">
+  <!-- a corpus split into chunks -->
+  <g fill="#ffffff" stroke="#a9adb2" stroke-width="0.9">
+    <rect x="8" y="9" width="26" height="7" rx="1.5"/>
+    <rect x="8" y="29" width="26" height="7" rx="1.5"/>
+    <rect x="8" y="49" width="26" height="7" rx="1.5"/>
+  </g>
+  <g fill="#d4d8dd">
+    <rect x="11" y="11.2" width="18" height="1.4" rx="0.6"/><rect x="11" y="13.6" width="12" height="1.4" rx="0.6"/>
+    <rect x="11" y="31.2" width="16" height="1.4" rx="0.6"/><rect x="11" y="33.6" width="13" height="1.4" rx="0.6"/>
+    <rect x="11" y="51.2" width="19" height="1.4" rx="0.6"/><rect x="11" y="53.6" width="10" height="1.4" rx="0.6"/>
+  </g>
+  <!-- the chunks closest to the query in embedding space are retrieved -->
+  <g fill="#fbefea" stroke="#b84e30" stroke-width="1.2">
+    <rect x="8" y="19" width="26" height="7" rx="1.5"/>
+    <rect x="8" y="39" width="26" height="7" rx="1.5"/>
+  </g>
+  <g fill="#e3b9aa">
+    <rect x="11" y="21.2" width="17" height="1.4" rx="0.6"/><rect x="11" y="23.6" width="11" height="1.4" rx="0.6"/>
+    <rect x="11" y="41.2" width="18" height="1.4" rx="0.6"/><rect x="11" y="43.6" width="14" height="1.4" rx="0.6"/>
+  </g>
+  <path d="M34 22.5 H41 V42.5 H34 M41 34 H44.4" fill="none" stroke="#b84e30" stroke-width="1.1"/>
+  <polygon points="48,34 44.2,32.1 44.2,35.9" fill="#b84e30"/>
+  <!-- the query -->
+  <rect x="48" y="9" width="26" height="6" rx="1.5" fill="#3a3f45"/>
+  <line x1="61" y1="15" x2="61" y2="21.4" stroke="#3a3f45" stroke-width="1.1"/>
+  <polygon points="61,25 59.1,21.2 62.9,21.2" fill="#3a3f45"/>
+  <!-- the model answers from the query plus the retrieved evidence -->
+  <rect x="48" y="25" width="26" height="18" rx="3" fill="#ffffff" stroke="#3a3f45" stroke-width="1.2"/>
+  <line x1="74" y1="34" x2="84.4" y2="34" stroke="#3a3f45" stroke-width="1.1"/>
+  <polygon points="88,34 84.2,32.1 84.2,35.9" fill="#3a3f45"/>
+</svg>

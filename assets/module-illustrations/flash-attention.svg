@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 64" width="96" height="64">
+  <!-- blocks of K along the top, blocks of Q down the side, blocks of the output on the right -->
+  <g fill="#d6d9dd">
+    <rect x="30" y="9" width="40" height="5"/>
+    <rect x="21" y="18" width="5" height="40"/>
+    <rect x="74" y="18" width="5" height="40" fill="#eceef1"/>
+  </g>
+  <path d="M40 9 V14 M50 9 V14 M60 9 V14 M21 28 H26 M21 38 H26 M21 48 H26 M74 28 H79 M74 38 H79 M74 48 H79" stroke="#ffffff" stroke-width="1"/>
+  <!-- the n x n score matrix is never written out in full -->
+  <g fill="none" stroke="#c9cdd2" stroke-width="0.8" stroke-dasharray="1.6 1.4">
+    <path d="M40 18 V58 M50 18 V58 M60 18 V58 M30 28 H70 M30 38 H70 M30 48 H70"/>
+    <rect x="30" y="18" width="40" height="40"/>
+  </g>
+  <!-- one tile at a time is computed in fast on-chip memory and folded into the output -->
+  <rect x="50" y="28" width="10" height="10" fill="#b84e30"/>
+  <g fill="#f4dfd7" stroke="#b84e30" stroke-width="1.1">
+    <rect x="50" y="9" width="10" height="5"/>
+    <rect x="21" y="28" width="5" height="10"/>
+    <rect x="74" y="28" width="5" height="10"/>
+  </g>
+</svg>

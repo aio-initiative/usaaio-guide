@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 64" width="96" height="64">
+  <!-- on the line, no single threshold separates the classes -->
+  <line x1="10" y1="57" x2="86" y2="57" stroke="#a9adb2" stroke-width="1"/>
+  <g stroke="#e3e5e8" stroke-width="0.8">
+    <line x1="16" y1="57" x2="16" y2="15.3"/>
+    <line x1="24" y1="57" x2="24" y2="27.9"/>
+    <line x1="40" y1="57" x2="40" y2="42.2"/>
+    <line x1="46" y1="57" x2="46" y2="43.9"/>
+    <line x1="52" y1="57" x2="52" y2="43.6"/>
+    <line x1="58" y1="57" x2="58" y2="41.2"/>
+    <line x1="72" y1="57" x2="72" y2="27.9"/>
+    <line x1="80" y1="57" x2="80" y2="15.3"/>
+  </g>
+  <!-- map x to (x, x squared) -->
+  <path d="M12 7.71 Q48 80.29 84 7.71" fill="none" stroke="#c9cdd2" stroke-width="1"/>
+  <!-- now a straight line separates them -->
+  <line x1="8" y1="34.5" x2="88" y2="34.5" stroke="#b84e30" stroke-width="1.5"/>
+  <g fill="#3a3f45">
+    <circle cx="40" cy="42.2" r="2.1"/>
+    <circle cx="46" cy="43.9" r="2.1"/>
+    <circle cx="52" cy="43.6" r="2.1"/>
+    <circle cx="58" cy="41.2" r="2.1"/>
+    <circle cx="40" cy="57" r="1.6"/>
+    <circle cx="46" cy="57" r="1.6"/>
+    <circle cx="52" cy="57" r="1.6"/>
+    <circle cx="58" cy="57" r="1.6"/>
+  </g>
+  <g fill="#ffffff" stroke="#3a3f45" stroke-width="1.1">
+    <circle cx="16" cy="15.3" r="2.1"/>
+    <circle cx="24" cy="27.9" r="2.1"/>
+    <circle cx="72" cy="27.9" r="2.1"/>
+    <circle cx="80" cy="15.3" r="2.1"/>
+    <circle cx="16" cy="57" r="1.6"/>
+    <circle cx="24" cy="57" r="1.6"/>
+    <circle cx="72" cy="57" r="1.6"/>
+    <circle cx="80" cy="57" r="1.6"/>
+  </g>
+</svg>

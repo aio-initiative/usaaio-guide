@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 64" width="96" height="64">
+  <!-- p-value: the chance, under the null, of a result at least this extreme -->
+  <polygon points="62,52 62,40.31 66,45.29 70,48.56 74,50.42 80,51.6 88,51.9 88,52" fill="#b84e30"/>
+  <!-- sampling distribution of the statistic if the null hypothesis is true -->
+  <line x1="44" y1="52" x2="44" y2="16" stroke="#d4d8dd" stroke-width="1" stroke-dasharray="2 1.8"/>
+  <path d="M8 51.6 C27.2 51.6 34.4 16 44 16 C53.6 16 60.8 51.6 80 51.6 L88 51.9" fill="none" stroke="#3a3f45" stroke-width="1.5" stroke-linejoin="round"/>
+  <line x1="6" y1="52" x2="90" y2="52" stroke="#a9adb2" stroke-width="1"/>
+  <!-- the observed statistic -->
+  <line x1="62" y1="52" x2="62" y2="26" stroke="#b84e30" stroke-width="1.5"/>
+</svg>

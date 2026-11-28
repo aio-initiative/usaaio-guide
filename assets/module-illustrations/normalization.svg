@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 64" width="96" height="64">
+  <!-- rows are examples in the batch, columns are features -->
+  <!-- batch norm: statistics of one feature, down the batch -->
+  <rect x="13.6" y="18" width="5.6" height="28" fill="#f4dfd7"/>
+  <g stroke="#d4d8dd" stroke-width="0.6">
+    <path d="M13.6 18 V46 M19.2 18 V46 M24.8 18 V46 M30.4 18 V46 M36 18 V46"/>
+    <path d="M8 23.6 H41.6 M8 29.2 H41.6 M8 34.8 H41.6 M8 40.4 H41.6"/>
+  </g>
+  <rect x="8" y="18" width="33.6" height="28" fill="none" stroke="#3a3f45" stroke-width="1.1"/>
+  <rect x="13.6" y="18" width="5.6" height="28" fill="none" stroke="#b84e30" stroke-width="1.5"/>
+  <!-- layer norm: statistics of one example, across its features -->
+  <rect x="54.4" y="23.6" width="33.6" height="5.6" fill="#f4dfd7"/>
+  <g stroke="#d4d8dd" stroke-width="0.6">
+    <path d="M60 18 V46 M65.6 18 V46 M71.2 18 V46 M76.8 18 V46 M82.4 18 V46"/>
+    <path d="M54.4 23.6 H88 M54.4 29.2 H88 M54.4 34.8 H88 M54.4 40.4 H88"/>
+  </g>
+  <rect x="54.4" y="18" width="33.6" height="28" fill="none" stroke="#3a3f45" stroke-width="1.1"/>
+  <rect x="54.4" y="23.6" width="33.6" height="5.6" fill="none" stroke="#b84e30" stroke-width="1.5"/>
+</svg>

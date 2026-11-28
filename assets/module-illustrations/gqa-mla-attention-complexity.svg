@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 64" width="96" height="64">
+  <!-- grouped-query attention: eight query heads share two key/value heads -->
+  <g stroke="#b84e30" stroke-width="1">
+    <line x1="17" y1="18" x2="30.5" y2="44"/>
+    <line x1="26" y1="18" x2="30.5" y2="44"/>
+    <line x1="35" y1="18" x2="30.5" y2="44"/>
+    <line x1="44" y1="18" x2="30.5" y2="44"/>
+  </g>
+  <g stroke="#9a9ea4" stroke-width="1">
+    <line x1="53" y1="18" x2="66.5" y2="44"/>
+    <line x1="62" y1="18" x2="66.5" y2="44"/>
+    <line x1="71" y1="18" x2="66.5" y2="44"/>
+    <line x1="80" y1="18" x2="66.5" y2="44"/>
+  </g>
+  <!-- query heads -->
+  <g fill="#fbefea" stroke="#b84e30" stroke-width="1.1">
+    <rect x="14" y="12" width="6" height="6" rx="1"/>
+    <rect x="23" y="12" width="6" height="6" rx="1"/>
+    <rect x="32" y="12" width="6" height="6" rx="1"/>
+    <rect x="41" y="12" width="6" height="6" rx="1"/>
+  </g>
+  <g fill="#ffffff" stroke="#3a3f45" stroke-width="1.1">
+    <rect x="50" y="12" width="6" height="6" rx="1"/>
+    <rect x="59" y="12" width="6" height="6" rx="1"/>
+    <rect x="68" y="12" width="6" height="6" rx="1"/>
+    <rect x="77" y="12" width="6" height="6" rx="1"/>
+  </g>
+  <!-- the shared key/value heads -->
+  <rect x="24.5" y="44" width="12" height="8" rx="1.5" fill="#b84e30"/>
+  <rect x="60.5" y="44" width="12" height="8" rx="1.5" fill="#3a3f45"/>
+</svg>

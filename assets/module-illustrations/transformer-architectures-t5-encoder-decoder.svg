@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 64" width="96" height="64">
+  <!-- source tokens across the top, output tokens down the side -->
+  <g fill="#b4b8bd">
+    <rect x="33.7" y="9" width="2" height="4" rx="0.6"/>
+    <rect x="39.1" y="9" width="2" height="4" rx="0.6"/>
+    <rect x="44.5" y="9" width="2" height="4" rx="0.6"/>
+    <rect x="49.9" y="9" width="2" height="4" rx="0.6"/>
+    <rect x="55.3" y="9" width="2" height="4" rx="0.6"/>
+    <rect x="60.7" y="9" width="2" height="4" rx="0.6"/>
+    <rect x="66.1" y="9" width="2" height="4" rx="0.6"/>
+    <rect x="25" y="17.7" width="4" height="2" rx="0.6"/>
+    <rect x="25" y="23.1" width="4" height="2" rx="0.6"/>
+    <rect x="25" y="28.5" width="4" height="2" rx="0.6"/>
+    <rect x="25" y="33.9" width="4" height="2" rx="0.6"/>
+    <rect x="25" y="39.3" width="4" height="2" rx="0.6"/>
+    <rect x="25" y="44.7" width="4" height="2" rx="0.6"/>
+    <rect x="25" y="50.1" width="4" height="2" rx="0.6"/>
+  </g>
+  <!-- cross-attention weights: each output token looks back at the source words it translates; two are swapped -->
+  <g fill="#f3d9cf">
+    <rect x="37.4" y="16" width="5.4" height="5.4"/>
+    <rect x="42.8" y="26.8" width="5.4" height="5.4"/>
+    <rect x="48.2" y="32.2" width="5.4" height="5.4"/>
+    <rect x="48.2" y="37.6" width="5.4" height="5.4"/>
+    <rect x="64.4" y="43" width="5.4" height="5.4"/>
+    <rect x="59" y="48.4" width="5.4" height="5.4"/>
+  </g>
+  <g fill="#b84e30">
+    <rect x="32" y="16" width="5.4" height="5.4"/>
+    <rect x="37.4" y="21.4" width="5.4" height="5.4"/>
+    <rect x="48.2" y="26.8" width="5.4" height="5.4"/>
+    <rect x="42.8" y="32.2" width="5.4" height="5.4"/>
+    <rect x="53.6" y="37.6" width="5.4" height="5.4"/>
+    <rect x="59" y="43" width="5.4" height="5.4"/>
+    <rect x="64.4" y="48.4" width="5.4" height="5.4"/>
+  </g>
+  <g stroke="#e6e8eb" stroke-width="0.6">
+    <path d="M37.4 16 V53.8 M42.8 16 V53.8 M48.2 16 V53.8 M53.6 16 V53.8 M59 16 V53.8 M64.4 16 V53.8"/>
+    <path d="M32 21.4 H69.8 M32 26.8 H69.8 M32 32.2 H69.8 M32 37.6 H69.8 M32 43 H69.8 M32 48.4 H69.8"/>
+  </g>
+  <rect x="32" y="16" width="37.8" height="37.8" fill="none" stroke="#3a3f45" stroke-width="1.1"/>
+</svg>

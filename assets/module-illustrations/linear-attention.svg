@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 64" width="96" height="64">
+  <!-- softmax attention forms Q K^T: an n x n matrix, one entry per pair of tokens -->
+  <rect x="16" y="9" width="30" height="5" rx="1" fill="#c9cdd2"/>
+  <rect x="8" y="17" width="5" height="30" rx="1" fill="#c9cdd2"/>
+  <rect x="16" y="17" width="30" height="30" fill="#f1f2f4" stroke="#9a9ea4" stroke-width="1" stroke-dasharray="2.2 1.8"/>
+  <line x1="51" y1="32" x2="54.4" y2="32" stroke="#9a9ea4" stroke-width="1.1"/>
+  <polygon points="58,32 54.2,30.1 54.2,33.9" fill="#9a9ea4"/>
+  <!-- linear attention multiplies the other way round: Q (K^T V), and K^T V is only d x d -->
+  <rect x="62" y="17" width="5" height="30" rx="1" fill="#c9cdd2"/>
+  <rect x="71" y="27.5" width="9" height="9" fill="#b84e30"/>
+</svg>

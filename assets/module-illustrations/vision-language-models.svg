@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 96 64" width="96" height="64">
+  <defs>
+    <g id="photo">
+      <rect x="0" y="0" width="24" height="24" fill="#ffffff"/>
+      <polygon points="1.5,24 9,11 13,16.5 16.5,12.5 22.5,24" fill="#a9adb2"/>
+      <circle cx="18" cy="6.5" r="2.8" fill="#8b9096"/>
+    </g>
+  </defs>
+  <!-- the image passes through a vision encoder and a small connector -->
+  <use xlink:href="#photo" transform="translate(10 7) scale(0.8333)"/>
+  <rect x="10" y="7" width="20" height="20" fill="none" stroke="#3a3f45" stroke-width="1.1"/>
+  <line x1="20" y1="27" x2="20" y2="31" stroke="#8b9096" stroke-width="1"/>
+  <polygon points="11,31 29,31 25,36 15,36" fill="#b84e30"/>
+  <line x1="20" y1="36" x2="20" y2="42" stroke="#8b9096" stroke-width="1"/>
+  <!-- the prompt -->
+  <g fill="#a9adb2">
+    <rect x="42" y="12" width="34" height="2.2" rx="1"/>
+    <rect x="42" y="17" width="28" height="2.2" rx="1"/>
+    <rect x="42" y="22" width="20" height="2.2" rx="1"/>
+  </g>
+  <line x1="58" y1="27" x2="58" y2="42" stroke="#8b9096" stroke-width="1"/>
+  <!-- one sequence for the language model: image tokens, then text tokens, then the answer it writes -->
+  <g fill="#b84e30">
+    <rect x="8" y="43" width="7" height="7" rx="1.2"/>
+    <rect x="16.5" y="43" width="7" height="7" rx="1.2"/>
+    <rect x="25" y="43" width="7" height="7" rx="1.2"/>
+  </g>
+  <g fill="#c9cdd2">
+    <rect x="36" y="43" width="7" height="7" rx="1.2"/>
+    <rect x="44.5" y="43" width="7" height="7" rx="1.2"/>
+    <rect x="53" y="43" width="7" height="7" rx="1.2"/>
+    <rect x="61.5" y="43" width="7" height="7" rx="1.2"/>
+    <rect x="70" y="43" width="7" height="7" rx="1.2"/>
+  </g>
+  <rect x="80.6" y="43.6" width="5.8" height="5.8" rx="1" fill="none" stroke="#3a3f45" stroke-width="1.1" stroke-dasharray="1.6 1.2"/>
+  <path d="M8 54.5 V56 H86.4 V54.5" fill="none" stroke="#c9cdd2" stroke-width="1"/>
+</svg>

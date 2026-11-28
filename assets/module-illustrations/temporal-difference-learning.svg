@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 64" width="96" height="64">
+  <!-- current value estimates of a chain of states -->
+  <g fill="#d0d4d8">
+    <rect x="10.5" y="32" width="7" height="6"/>
+    <rect x="27.5" y="28" width="7" height="10"/>
+    <rect x="61.5" y="17" width="7" height="21"/>
+  </g>
+  <!-- TD: move V(s) toward r + gamma V(s'), an estimate built from the next estimate -->
+  <rect x="44.5" y="25" width="7" height="13" fill="#f4dfd7" stroke="#b84e30" stroke-width="1"/>
+  <line x1="42.5" y1="19.5" x2="53.5" y2="19.5" stroke="#b84e30" stroke-width="1.3" stroke-dasharray="2 1.4"/>
+  <path d="M63 15.4 Q59 9.5 53.6 15.6" fill="none" stroke="#b84e30" stroke-width="1.2"/>
+  <polygon points="51.9,18.4 52.27,14.47 55.13,16.53" fill="#b84e30"/>
+  <!-- the chain itself; the last state pays the reward -->
+  <g stroke="#9a9ea4" stroke-width="1">
+    <line x1="18.2" y1="48" x2="23.2" y2="48"/>
+    <line x1="35.2" y1="48" x2="40.2" y2="48"/>
+    <line x1="52.2" y1="48" x2="57.2" y2="48"/>
+    <line x1="69.2" y1="48" x2="74.2" y2="48"/>
+  </g>
+  <g fill="#9a9ea4">
+    <polygon points="26.8,48 23,46.2 23,49.8"/>
+    <polygon points="43.8,48 40,46.2 40,49.8"/>
+    <polygon points="60.8,48 57,46.2 57,49.8"/>
+    <polygon points="77.8,48 74,46.2 74,49.8"/>
+  </g>
+  <g fill="#ffffff" stroke="#3a3f45" stroke-width="1.1">
+    <circle cx="14" cy="48" r="4.2"/>
+    <circle cx="31" cy="48" r="4.2"/>
+    <circle cx="65" cy="48" r="4.2"/>
+    <circle cx="82" cy="48" r="4.2"/>
+  </g>
+  <circle cx="48" cy="48" r="4.2" fill="#ffffff" stroke="#b84e30" stroke-width="1.4"/>
+  <rect x="79.6" y="45.6" width="4.8" height="4.8" fill="#3a3f45"/>
+</svg>

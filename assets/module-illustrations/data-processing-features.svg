@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 64" width="96" height="64">
+  <!-- raw: one feature in large units, far from the origin -->
+  <path d="M8 14 V54 H42" fill="none" stroke="#a9adb2" stroke-width="1"/>
+  <g fill="#3a3f45">
+    <circle cx="16" cy="33" r="1.8"/>
+    <circle cx="19" cy="30" r="1.8"/>
+    <circle cx="23" cy="34" r="1.8"/>
+    <circle cx="26" cy="31" r="1.8"/>
+    <circle cx="29" cy="35" r="1.8"/>
+    <circle cx="32" cy="30.5" r="1.8"/>
+    <circle cx="35" cy="33.5" r="1.8"/>
+    <circle cx="38" cy="31" r="1.8"/>
+  </g>
+  <!-- standardize -->
+  <line x1="45" y1="34" x2="50" y2="34" stroke="#3a3f45" stroke-width="1.1"/>
+  <polygon points="53.6,34 49.8,32.1 49.8,35.9" fill="#3a3f45"/>
+  <!-- scaled: centred on zero, both features on one scale -->
+  <path d="M57 34 H89 M73 16 V52" fill="none" stroke="#a9adb2" stroke-width="1"/>
+  <g fill="#b84e30">
+    <circle cx="63.9" cy="36" r="1.8"/>
+    <circle cx="66.3" cy="25.8" r="1.8"/>
+    <circle cx="69.6" cy="39.4" r="1.8"/>
+    <circle cx="72.1" cy="29.2" r="1.8"/>
+    <circle cx="74.5" cy="42.8" r="1.8"/>
+    <circle cx="77" cy="27.5" r="1.8"/>
+    <circle cx="79.5" cy="37.7" r="1.8"/>
+    <circle cx="81.9" cy="29.2" r="1.8"/>
+  </g>
+</svg>

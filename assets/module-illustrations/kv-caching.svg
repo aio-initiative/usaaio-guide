@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 64" width="96" height="64">
+  <!-- keys (top) and values (bottom) of every earlier token stay in memory -->
+  <rect x="9.5" y="13.5" width="54.5" height="37" rx="3" fill="none" stroke="#9a9ea4" stroke-width="1" stroke-dasharray="2.2 1.8"/>
+  <g fill="#cdd1d6">
+    <rect x="12" y="16" width="7" height="8" rx="1.2"/>
+    <rect x="20.5" y="16" width="7" height="8" rx="1.2"/>
+    <rect x="29" y="16" width="7" height="8" rx="1.2"/>
+    <rect x="37.5" y="16" width="7" height="8" rx="1.2"/>
+    <rect x="46" y="16" width="7" height="8" rx="1.2"/>
+    <rect x="54.5" y="16" width="7" height="8" rx="1.2"/>
+  </g>
+  <g fill="#a9adb2">
+    <rect x="12" y="40" width="7" height="8" rx="1.2"/>
+    <rect x="20.5" y="40" width="7" height="8" rx="1.2"/>
+    <rect x="29" y="40" width="7" height="8" rx="1.2"/>
+    <rect x="37.5" y="40" width="7" height="8" rx="1.2"/>
+    <rect x="46" y="40" width="7" height="8" rx="1.2"/>
+    <rect x="54.5" y="40" width="7" height="8" rx="1.2"/>
+  </g>
+  <!-- the new token computes only its own key and value, and appends them -->
+  <g fill="#b84e30">
+    <rect x="66.5" y="16" width="7" height="8" rx="1.2"/>
+    <rect x="66.5" y="40" width="7" height="8" rx="1.2"/>
+  </g>
+  <path d="M80.4 32 H78 M78 20 V44 M78 20 H77.4 M78 44 H77.4" fill="none" stroke="#b84e30" stroke-width="1.2"/>
+  <polygon points="74.2,20 77.8,18.2 77.8,21.8" fill="#b84e30"/>
+  <polygon points="74.2,44 77.8,42.2 77.8,45.8" fill="#b84e30"/>
+  <circle cx="84" cy="32" r="3.6" fill="#b84e30"/>
+</svg>

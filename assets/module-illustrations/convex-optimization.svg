@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 64" width="96" height="64">
+  <!-- every chord lies on or above the graph -->
+  <path d="M20 30.05 Q45 69.25 70 38.45 Z" fill="#f8e9e3"/>
+  <path d="M12 15.71 Q48 88.29 84 15.71" fill="none" stroke="#3a3f45" stroke-width="1.6" stroke-linecap="round"/>
+  <line x1="20" y1="30.05" x2="70" y2="38.45" stroke="#b84e30" stroke-width="1.7"/>
+  <circle cx="20" cy="30.05" r="2.3" fill="#b84e30"/>
+  <circle cx="70" cy="38.45" r="2.3" fill="#b84e30"/>
+</svg>

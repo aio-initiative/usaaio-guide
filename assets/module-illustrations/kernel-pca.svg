@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 64" width="96" height="64">
+  <!-- ordinary PCA can only find a straight direction -->
+  <line x1="12" y1="30" x2="84" y2="30" stroke="#8b9096" stroke-width="1.3" stroke-dasharray="2.4 1.8"/>
+  <!-- kernel PCA follows the curve the data actually lies on -->
+  <path d="M20.27 44.1 A28 28 0 0 1 74.92 40.28" fill="none" stroke="#b84e30" stroke-width="1.7"/>
+  <polygon points="75.73,44.1 76.88,39.86 72.96,40.7" fill="#b84e30"/>
+  <g fill="#3a3f45">
+    <circle cx="76.36" cy="43" r="1.7"/>
+    <circle cx="73.56" cy="38.7" r="1.7"/>
+    <circle cx="72.68" cy="33.75" r="1.7"/>
+    <circle cx="69.14" cy="30.26" r="1.7"/>
+    <circle cx="66.64" cy="25.79" r="1.7"/>
+    <circle cx="61.7" cy="24.27" r="1.7"/>
+    <circle cx="57.68" cy="21.41" r="1.7"/>
+    <circle cx="52.83" cy="20.62" r="1.7"/>
+    <circle cx="48" cy="19.1" r="1.7"/>
+    <circle cx="43.26" cy="21.12" r="1.7"/>
+    <circle cx="38.29" cy="21.31" r="1.7"/>
+    <circle cx="34.15" cy="24.01" r="1.7"/>
+    <circle cx="29.29" cy="25.71" r="1.7"/>
+    <circle cx="26.94" cy="30.32" r="1.7"/>
+    <circle cx="23.23" cy="33.7" r="1.7"/>
+    <circle cx="21.78" cy="38.46" r="1.7"/>
+    <circle cx="20.23" cy="43.1" r="1.7"/>
+  </g>
+</svg>

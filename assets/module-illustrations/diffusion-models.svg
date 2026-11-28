@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 96 64" width="96" height="64">
+  <defs>
+    <g id="photo">
+      <rect x="0" y="0" width="24" height="24" fill="#ffffff"/>
+      <polygon points="1.5,24 9,11 13,16.5 16.5,12.5 22.5,24" fill="#a9adb2"/>
+      <circle cx="18" cy="6.5" r="2.8" fill="#b84e30"/>
+    </g>
+    <!-- an irregular tile of gaussian-looking noise -->
+    <pattern id="noise" width="8" height="8" patternUnits="userSpaceOnUse">
+      <rect x="0" y="0" width="2" height="2" fill="#6f747a"/>
+      <rect x="4" y="0" width="2" height="2" fill="#c9cdd2"/>
+      <rect x="2" y="2" width="2" height="2" fill="#a9adb2"/>
+      <rect x="6" y="2" width="2" height="2" fill="#50555b"/>
+      <rect x="0" y="4" width="2" height="2" fill="#b4b8bd"/>
+      <rect x="4" y="4" width="2" height="2" fill="#8b9096"/>
+      <rect x="2" y="6" width="2" height="2" fill="#e3e5e8"/>
+      <rect x="6" y="6" width="2" height="2" fill="#9a9ea4"/>
+      <rect x="2" y="0" width="2" height="2" fill="#dfe2e6"/>
+      <rect x="6" y="4" width="2" height="2" fill="#d0d4d8"/>
+      <rect x="0" y="2" width="2" height="2" fill="#e9ebee"/>
+      <rect x="4" y="6" width="2" height="2" fill="#7c8187"/>
+    </pattern>
+  </defs>
+  <!-- forward: add a little noise at each step until only noise is left -->
+  <line x1="10" y1="14" x2="82.4" y2="14" stroke="#9a9ea4" stroke-width="1.1"/>
+  <polygon points="86,14 82.2,12.1 82.2,15.9" fill="#9a9ea4"/>
+  <use xlink:href="#photo" transform="translate(8 24) scale(0.6667)"/>
+  <use xlink:href="#photo" transform="translate(30 24) scale(0.6667)"/>
+  <rect x="30" y="24" width="16" height="16" fill="url(#noise)" opacity="0.35"/>
+  <use xlink:href="#photo" transform="translate(52 24) scale(0.6667)" opacity="0.45"/>
+  <rect x="52" y="24" width="16" height="16" fill="url(#noise)" opacity="0.75"/>
+  <rect x="74" y="24" width="16" height="16" fill="url(#noise)"/>
+  <g fill="none" stroke="#3a3f45" stroke-width="1">
+    <rect x="8" y="24" width="16" height="16"/>
+    <rect x="30" y="24" width="16" height="16"/>
+    <rect x="52" y="24" width="16" height="16"/>
+    <rect x="74" y="24" width="16" height="16"/>
+  </g>
+  <!-- reverse: a network learns to remove it, one step at a time -->
+  <line x1="86" y1="50" x2="13.6" y2="50" stroke="#b84e30" stroke-width="1.5"/>
+  <polygon points="10,50 13.8,48.1 13.8,51.9" fill="#b84e30"/>
+</svg>

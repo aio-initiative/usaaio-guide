@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 64" width="96" height="64">
+  <!-- points on a rolled-up sheet; colour runs along the sheet -->
+  <polyline points="24.5,25.02 20.67,24.73 16.79,26.61 14.1,30.59 13.7,35.86 16.16,41.08 21.27,44.71 27.97,45.43 34.63,42.58 39.36,36.47 40.73,28.35 37.57,20.17" fill="none" stroke="#e3e5e8" stroke-width="1.2" stroke-linejoin="round"/>
+  <circle cx="24.5" cy="25.02" r="1.8" fill="#a9adb2"/>
+  <circle cx="20.67" cy="24.73" r="1.8" fill="#aaa4a6"/>
+  <circle cx="16.79" cy="26.61" r="1.8" fill="#ac9c9a"/>
+  <circle cx="14.1" cy="30.59" r="1.8" fill="#ad938f"/>
+  <circle cx="13.7" cy="35.86" r="1.8" fill="#ae8a83"/>
+  <circle cx="16.16" cy="41.08" r="1.8" fill="#b08277"/>
+  <circle cx="21.27" cy="44.71" r="1.8" fill="#b1796b"/>
+  <circle cx="27.97" cy="45.43" r="1.8" fill="#b3705f"/>
+  <circle cx="34.63" cy="42.58" r="1.8" fill="#b46854"/>
+  <circle cx="39.36" cy="36.47" r="1.8" fill="#b55f48"/>
+  <circle cx="40.73" cy="28.35" r="1.8" fill="#b7573c"/>
+  <circle cx="37.57" cy="20.17" r="1.8" fill="#b84e30"/>
+  <line x1="45" y1="32" x2="49.2" y2="32" stroke="#9a9ea4" stroke-width="1.1"/>
+  <polygon points="52.8,32 49,30.1 49,33.9" fill="#9a9ea4"/>
+  <!-- laid flat in two dimensions, neighbours along the sheet stay neighbours -->
+  <line x1="56" y1="32" x2="90" y2="32" stroke="#e3e5e8" stroke-width="1.2"/>
+  <circle cx="56.0" cy="32" r="1.5" fill="#a9adb2"/>
+  <circle cx="59.1" cy="32" r="1.5" fill="#aaa4a6"/>
+  <circle cx="62.2" cy="32" r="1.5" fill="#ac9c9a"/>
+  <circle cx="65.3" cy="32" r="1.5" fill="#ad938f"/>
+  <circle cx="68.4" cy="32" r="1.5" fill="#ae8a83"/>
+  <circle cx="71.5" cy="32" r="1.5" fill="#b08277"/>
+  <circle cx="74.5" cy="32" r="1.5" fill="#b1796b"/>
+  <circle cx="77.6" cy="32" r="1.5" fill="#b3705f"/>
+  <circle cx="80.7" cy="32" r="1.5" fill="#b46854"/>
+  <circle cx="83.8" cy="32" r="1.5" fill="#b55f48"/>
+  <circle cx="86.9" cy="32" r="1.5" fill="#b7573c"/>
+  <circle cx="90.0" cy="32" r="1.5" fill="#b84e30"/>
+</svg>

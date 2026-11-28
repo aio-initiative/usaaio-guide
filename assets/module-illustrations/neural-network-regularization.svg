@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 64" width="96" height="64">
+  <!-- one training step: the dropped units take no input and send no output -->
+  <g stroke="#d4d8dd" stroke-width="0.7">
+    <path d="M12 20 L36 10 M12 20 L36 32 M12 20 L36 43 M12 32 L36 10 M12 32 L36 32 M12 32 L36 43 M12 44 L36 10 M12 44 L36 32 M12 44 L36 43"/>
+    <path d="M36 10 L60 21 M36 10 L60 32 M36 10 L60 54 M36 32 L60 21 M36 32 L60 32 M36 32 L60 54 M36 43 L60 21 M36 43 L60 32 M36 43 L60 54"/>
+    <path d="M60 21 L84 26 M60 21 L84 38 M60 32 L84 26 M60 32 L84 38 M60 54 L84 26 M60 54 L84 38"/>
+  </g>
+  <g fill="#ffffff" stroke="#3a3f45" stroke-width="1.1">
+    <circle cx="12" cy="20" r="3.4"/>
+    <circle cx="12" cy="32" r="3.4"/>
+    <circle cx="12" cy="44" r="3.4"/>
+    <circle cx="36" cy="10" r="3.4"/>
+    <circle cx="36" cy="32" r="3.4"/>
+    <circle cx="36" cy="43" r="3.4"/>
+    <circle cx="60" cy="21" r="3.4"/>
+    <circle cx="60" cy="32" r="3.4"/>
+    <circle cx="60" cy="54" r="3.4"/>
+    <circle cx="84" cy="26" r="3.4"/>
+    <circle cx="84" cy="38" r="3.4"/>
+  </g>
+  <!-- dropped -->
+  <g fill="#ffffff" stroke="#b84e30" stroke-width="0.9">
+    <circle cx="36" cy="21" r="3.4" stroke-dasharray="1.5 1.1"/>
+    <circle cx="36" cy="54" r="3.4" stroke-dasharray="1.5 1.1"/>
+    <circle cx="60" cy="10" r="3.4" stroke-dasharray="1.5 1.1"/>
+    <circle cx="60" cy="43" r="3.4" stroke-dasharray="1.5 1.1"/>
+  </g>
+  <path d="M34.4 19.4 L37.6 22.6 M34.4 22.6 L37.6 19.4 M34.4 52.4 L37.6 55.6 M34.4 55.6 L37.6 52.4 M58.4 8.4 L61.6 11.6 M58.4 11.6 L61.6 8.4 M58.4 41.4 L61.6 44.6 M58.4 44.6 L61.6 41.4" stroke="#b84e30" stroke-width="1" stroke-linecap="round"/>
+</svg>

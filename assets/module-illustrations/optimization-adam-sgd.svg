@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 64" width="96" height="64">
+  <!-- a long, narrow valley -->
+  <g fill="none" stroke="#b4b8bd" stroke-width="1" transform="rotate(-6 52 32)">
+    <ellipse cx="52" cy="32" rx="6" ry="2.2"/>
+    <ellipse cx="52" cy="32" rx="15" ry="5.2"/>
+    <ellipse cx="52" cy="32" rx="26" ry="9"/>
+    <ellipse cx="52" cy="32" rx="38" ry="13"/>
+  </g>
+  <!-- plain gradient descent bounces between the walls -->
+  <polyline points="20.26,27.83 25.33,41.33 28,28.49 33.13,39.01 36.15,29.44 40.92,36.58 43.77,30.25 47.22,34.31 49.41,31.27 52,32" fill="none" stroke="#6f747a" stroke-width="1.1" stroke-linejoin="round"/>
+  <g fill="#6f747a">
+    <circle cx="25.33" cy="41.33" r="1.4"/>
+    <circle cx="28" cy="28.49" r="1.4"/>
+    <circle cx="33.13" cy="39.01" r="1.4"/>
+    <circle cx="36.15" cy="29.44" r="1.4"/>
+    <circle cx="40.92" cy="36.58" r="1.4"/>
+    <circle cx="43.77" cy="30.25" r="1.4"/>
+    <circle cx="47.22" cy="34.31" r="1.4"/>
+    <circle cx="49.41" cy="31.27" r="1.4"/>
+  </g>
+  <!-- momentum averages the bounces away and runs down the valley floor -->
+  <path d="M20.26 27.83 C25 33.5 35 34.6 52 32" fill="none" stroke="#b84e30" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="20.26" cy="27.83" r="1.8" fill="#3a3f45"/>
+  <circle cx="52" cy="32" r="1.8" fill="#3a3f45"/>
+</svg>

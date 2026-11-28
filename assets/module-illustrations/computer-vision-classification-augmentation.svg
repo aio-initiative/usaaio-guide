@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 96 64" width="96" height="64">
+  <defs>
+    <!-- a 24 x 24 photo: two hills and a sun -->
+    <g id="photo">
+      <rect x="0" y="0" width="24" height="24" fill="#ffffff"/>
+      <polygon points="1.5,24 9,11 13,16.5 16.5,12.5 22.5,24" fill="#c9cdd2"/>
+      <circle cx="18" cy="6.5" r="2.6" fill="#b84e30"/>
+    </g>
+    <g id="photo-dim">
+      <rect x="0" y="0" width="24" height="24" fill="#e9ebee"/>
+      <polygon points="1.5,24 9,11 13,16.5 16.5,12.5 22.5,24" fill="#8b9096"/>
+      <circle cx="18" cy="6.5" r="2.6" fill="#8f3c25"/>
+    </g>
+    <clipPath id="crop"><rect x="46" y="34" width="18" height="18"/></clipPath>
+  </defs>
+  <!-- the training image -->
+  <use xlink:href="#photo" transform="translate(8 20)"/>
+  <rect x="8" y="20" width="24" height="24" fill="none" stroke="#3a3f45" stroke-width="1.1"/>
+  <line x1="35" y1="32" x2="39.4" y2="32" stroke="#9a9ea4" stroke-width="1.1"/>
+  <polygon points="43,32 39.2,30.1 39.2,33.9" fill="#9a9ea4"/>
+  <!-- four random augmentations of it: flip, rotate, crop, colour jitter -->
+  <use xlink:href="#photo" transform="translate(64 10) scale(-0.75 0.75)"/>
+  <rect x="46" y="10" width="18" height="18" fill="none" stroke="#3a3f45" stroke-width="1.1"/>
+  <g transform="rotate(14 77 19)">
+    <use xlink:href="#photo" transform="translate(68 10) scale(0.75)"/>
+    <rect x="68" y="10" width="18" height="18" fill="none" stroke="#3a3f45" stroke-width="1.1"/>
+  </g>
+  <g clip-path="url(#crop)">
+    <use xlink:href="#photo" transform="translate(38.5 30.25) scale(1.25)"/>
+  </g>
+  <rect x="46" y="34" width="18" height="18" fill="none" stroke="#3a3f45" stroke-width="1.1"/>
+  <use xlink:href="#photo-dim" transform="translate(68 34) scale(0.75)"/>
+  <rect x="68" y="34" width="18" height="18" fill="none" stroke="#3a3f45" stroke-width="1.1"/>
+</svg>

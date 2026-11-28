@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 96 64" width="96" height="64">
+  <defs>
+    <g id="photo">
+      <rect x="0" y="0" width="24" height="24" fill="#ffffff"/>
+      <polygon points="1.5,24 9,11 13,16.5 16.5,12.5 22.5,24" fill="#a9adb2"/>
+      <circle cx="18" cy="6.5" r="2.8" fill="#b84e30"/>
+    </g>
+  </defs>
+  <!-- masked autoencoder: hide most of the patches -->
+  <use xlink:href="#photo" transform="translate(8 17) scale(1.25)"/>
+  <g fill="#e3e5e8">
+    <rect x="15.5" y="17" width="7.5" height="7.5"/><rect x="23" y="17" width="7.5" height="7.5"/><rect x="30.5" y="17" width="7.5" height="7.5"/>
+    <rect x="8" y="24.5" width="7.5" height="7.5"/><rect x="15.5" y="24.5" width="7.5" height="7.5"/><rect x="23" y="24.5" width="7.5" height="7.5"/>
+    <rect x="8" y="32" width="7.5" height="7.5"/><rect x="23" y="32" width="7.5" height="7.5"/><rect x="30.5" y="32" width="7.5" height="7.5"/>
+    <rect x="8" y="39.5" width="7.5" height="7.5"/><rect x="15.5" y="39.5" width="7.5" height="7.5"/><rect x="30.5" y="39.5" width="7.5" height="7.5"/>
+  </g>
+  <path d="M15.5 17 V47 M23 17 V47 M30.5 17 V47 M8 24.5 H38 M8 32 H38 M8 39.5 H38" stroke="#ffffff" stroke-width="1"/>
+  <rect x="8" y="17" width="30" height="30" fill="none" stroke="#3a3f45" stroke-width="1.1"/>
+  <line x1="42" y1="32" x2="48.4" y2="32" stroke="#9a9ea4" stroke-width="1.1"/>
+  <polygon points="52,32 48.2,30.1 48.2,33.9" fill="#9a9ea4"/>
+  <!-- and train the network to paint them back in -->
+  <use xlink:href="#photo" transform="translate(56 17) scale(1.25)"/>
+  <rect x="56" y="17" width="30" height="30" fill="none" stroke="#3a3f45" stroke-width="1.1"/>
+</svg>

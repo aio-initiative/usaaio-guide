@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 64" width="96" height="64">
+  <path d="M10 8 V56 H88" fill="none" stroke="#a9adb2" stroke-width="1"/>
+  <!-- training error keeps falling as the model grows -->
+  <path d="M14 18 C30 38 52 48 86 51" fill="none" stroke="#a9adb2" stroke-width="1.5" stroke-linecap="round"/>
+  <!-- validation error falls, then rises -->
+  <path d="M14 14 C24 30 34 34 46 34 C60 34 72 28 86 16" fill="none" stroke="#3a3f45" stroke-width="1.6" stroke-linecap="round"/>
+  <!-- the model to pick -->
+  <line x1="46" y1="36.6" x2="46" y2="56" stroke="#b84e30" stroke-width="1" stroke-dasharray="2 1.6"/>
+  <circle cx="46" cy="34" r="2.5" fill="#b84e30"/>
+</svg>

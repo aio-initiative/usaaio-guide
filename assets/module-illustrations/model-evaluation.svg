@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 64" width="96" height="64">
+  <!-- the unit square of false-positive rate against true-positive rate -->
+  <rect x="22" y="6" width="52" height="52" fill="none" stroke="#e3e5e8" stroke-width="0.8"/>
+  <!-- area under the ROC curve -->
+  <path d="M22 58 C22 14 30 6 74 6 L74 58 Z" fill="#f8e9e3"/>
+  <!-- a classifier that guesses -->
+  <line x1="22" y1="58" x2="74" y2="6" stroke="#b4b8bd" stroke-width="1" stroke-dasharray="2 2"/>
+  <path d="M22 6 V58 H74" fill="none" stroke="#a9adb2" stroke-width="1"/>
+  <!-- ROC curve, one point per threshold -->
+  <path d="M22 58 C22 14 30 6 74 6" fill="none" stroke="#b84e30" stroke-width="1.8" stroke-linecap="round"/>
+  <circle cx="26.1" cy="23.8" r="2.2" fill="#3a3f45"/>
+</svg>

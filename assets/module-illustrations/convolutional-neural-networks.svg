@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 64" width="96" height="64">
+  <!-- input image -->
+  <g fill="#c9cdd2">
+    <rect x="18.6" y="18.4" width="6.8" height="3.4"/>
+    <rect x="15.2" y="21.8" width="13.6" height="6.8"/>
+    <rect x="11.8" y="28.6" width="20.4" height="6.8"/>
+    <rect x="8.4" y="35.4" width="27.2" height="6.8"/>
+    <rect x="5" y="42.2" width="34" height="6.8"/>
+  </g>
+  <g stroke="#dfe2e6" stroke-width="0.5">
+    <path d="M8.4 15 V49 M11.8 15 V49 M15.2 15 V49 M18.6 15 V49 M22 15 V49 M25.4 15 V49 M28.8 15 V49 M32.2 15 V49 M35.6 15 V49"/>
+    <path d="M5 18.4 H39 M5 21.8 H39 M5 25.2 H39 M5 28.6 H39 M5 32 H39 M5 35.4 H39 M5 38.8 H39 M5 42.2 H39 M5 45.6 H39"/>
+  </g>
+  <rect x="5" y="15" width="34" height="34" fill="none" stroke="#2b2f34" stroke-width="1.1"/>
+  <!-- feature map: a 3x3 filter responds where the edge of the shape is -->
+  <g fill="#e3e5e8">
+    <rect x="50" y="20" width="3" height="3"/><rect x="65" y="20" width="3" height="3"/>
+    <rect x="56" y="23" width="3" height="3"/><rect x="59" y="23" width="3" height="3"/>
+    <rect x="47" y="26" width="3" height="3"/><rect x="68" y="26" width="3" height="3"/>
+    <rect x="53" y="29" width="3" height="3"/><rect x="62" y="29" width="3" height="3"/>
+    <rect x="50" y="35" width="3" height="3"/><rect x="65" y="35" width="3" height="3"/>
+    <rect x="47" y="41" width="3" height="3"/><rect x="68" y="41" width="3" height="3"/>
+  </g>
+  <g fill="#b9bdc2">
+    <rect x="53" y="26" width="3" height="3"/><rect x="62" y="26" width="3" height="3"/>
+    <rect x="47" y="29" width="3" height="3"/><rect x="68" y="29" width="3" height="3"/>
+    <rect x="50" y="32" width="3" height="3"/><rect x="65" y="32" width="3" height="3"/>
+    <rect x="47" y="38" width="3" height="3"/><rect x="68" y="38" width="3" height="3"/>
+    <rect x="65" y="23" width="3" height="3"/><rect x="50" y="23" width="3" height="3"/>
+  </g>
+  <g fill="#8b9096">
+    <rect x="53" y="20" width="3" height="3"/><rect x="62" y="20" width="3" height="3"/>
+  </g>
+  <g fill="#50555b">
+    <rect x="56" y="20" width="3" height="3"/><rect x="59" y="20" width="3" height="3"/>
+    <rect x="62" y="23" width="3" height="3"/>
+    <rect x="50" y="26" width="3" height="3"/><rect x="65" y="26" width="3" height="3"/>
+    <rect x="50" y="29" width="3" height="3"/><rect x="65" y="29" width="3" height="3"/>
+    <rect x="47" y="32" width="3" height="3"/><rect x="68" y="32" width="3" height="3"/>
+    <rect x="47" y="35" width="3" height="3"/><rect x="68" y="35" width="3" height="3"/>
+  </g>
+  <rect x="53" y="23" width="3" height="3" fill="#b84e30"/>
+  <g stroke="#dfe2e6" stroke-width="0.5">
+    <path d="M50 20 V44 M53 20 V44 M56 20 V44 M59 20 V44 M62 20 V44 M65 20 V44 M68 20 V44"/>
+    <path d="M47 23 H71 M47 26 H71 M47 29 H71 M47 32 H71 M47 35 H71 M47 38 H71 M47 41 H71"/>
+  </g>
+  <rect x="47" y="20" width="24" height="24" fill="none" stroke="#2b2f34" stroke-width="1.1"/>
+  <!-- 2x2 max pooling -->
+  <g fill="#b9bdc2">
+    <rect x="79" y="26" width="3" height="3"/><rect x="88" y="26" width="3" height="3"/>
+    <rect x="82" y="29" width="3" height="3"/><rect x="85" y="29" width="3" height="3"/>
+    <rect x="79" y="35" width="3" height="3"/><rect x="88" y="35" width="3" height="3"/>
+  </g>
+  <g fill="#50555b">
+    <rect x="85" y="26" width="3" height="3"/>
+    <rect x="79" y="29" width="3" height="3"/><rect x="88" y="29" width="3" height="3"/>
+    <rect x="79" y="32" width="3" height="3"/><rect x="88" y="32" width="3" height="3"/>
+  </g>
+  <rect x="82" y="26" width="3" height="3" fill="#b84e30"/>
+  <g stroke="#dfe2e6" stroke-width="0.5">
+    <path d="M82 26 V38 M85 26 V38 M88 26 V38 M79 29 H91 M79 32 H91 M79 35 H91"/>
+  </g>
+  <rect x="79" y="26" width="12" height="12" fill="none" stroke="#2b2f34" stroke-width="1.1"/>
+  <!-- each output cell sees one window of the layer before -->
+  <rect x="11.8" y="18.4" width="10.2" height="10.2" fill="none" stroke="#b84e30" stroke-width="1.4"/>
+  <rect x="53" y="20" width="6" height="6" fill="none" stroke="#b84e30" stroke-width="1.2"/>
+  <g stroke="#b84e30" stroke-width="0.8" stroke-dasharray="1.8 1.4">
+    <line x1="22" y1="18.4" x2="53" y2="23"/>
+    <line x1="22" y1="28.6" x2="53" y2="26"/>
+    <line x1="59" y1="20" x2="82" y2="26"/>
+    <line x1="59" y1="26" x2="82" y2="29"/>
+  </g>
+</svg>

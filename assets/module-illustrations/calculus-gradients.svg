@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 64" width="96" height="64">
+  <!-- level curves of f -->
+  <g fill="none" transform="rotate(-20 53 33)">
+    <ellipse cx="53" cy="33" rx="10" ry="5.85" stroke="#a9adb2" stroke-width="1"/>
+    <ellipse cx="53" cy="33" rx="20" ry="11.7" stroke="#3a3f45" stroke-width="1.2"/>
+    <ellipse cx="53" cy="33" rx="30" ry="17.55" stroke="#a9adb2" stroke-width="1"/>
+  </g>
+  <circle cx="53" cy="33" r="1.4" fill="#3a3f45"/>
+  <!-- tangent to the level curve at P -->
+  <line x1="31.41" y1="43.09" x2="37.13" y2="26.03" stroke="#9a9ea4" stroke-width="1" stroke-dasharray="2 1.6"/>
+  <!-- the gradient at P is perpendicular to it -->
+  <line x1="34.27" y1="34.56" x2="19.67" y2="29.67" stroke="#b84e30" stroke-width="1.8"/>
+  <polygon points="15.31,28.21 20.4,27.49 18.94,31.85" fill="#b84e30"/>
+  <circle cx="34.27" cy="34.56" r="2" fill="#b84e30"/>
+</svg>

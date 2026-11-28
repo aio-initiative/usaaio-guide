@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 64" width="96" height="64">
+  <!-- indentation guides -->
+  <g stroke="#dde0e4" stroke-width="0.8">
+    <line x1="18.6" y1="16.4" x2="18.6" y2="55.6"/>
+    <line x1="28.2" y1="33.2" x2="28.2" y2="47.4"/>
+    <line x1="37.8" y1="41.6" x2="37.8" y2="47.4"/>
+  </g>
+  <!-- def clean(rows): -->
+  <rect x="18" y="9.3" width="6.6" height="3.4" rx="1.2" fill="#b84e30"/>
+  <rect x="27.6" y="9.3" width="11.4" height="3.4" rx="1.2" fill="#4a4e54"/>
+  <rect x="39.6" y="9.3" width="1.8" height="3.4" rx="0.9" fill="#b9bdc2"/>
+  <rect x="42" y="9.3" width="9" height="3.4" rx="1.2" fill="#4a4e54"/>
+  <rect x="51.6" y="9.3" width="4.2" height="3.4" rx="1.2" fill="#b9bdc2"/>
+  <!--     out = [] -->
+  <rect x="27.6" y="17.7" width="6.6" height="3.4" rx="1.2" fill="#4a4e54"/>
+  <rect x="37.2" y="17.7" width="1.8" height="3.4" rx="0.9" fill="#b9bdc2"/>
+  <rect x="42" y="17.7" width="4.2" height="3.4" rx="1.2" fill="#b9bdc2"/>
+  <!--     for r in rows: -->
+  <rect x="27.6" y="26.1" width="6.6" height="3.4" rx="1.2" fill="#b84e30"/>
+  <rect x="37.2" y="26.1" width="1.8" height="3.4" rx="0.9" fill="#4a4e54"/>
+  <rect x="42" y="26.1" width="4.2" height="3.4" rx="1.2" fill="#b84e30"/>
+  <rect x="49.2" y="26.1" width="9" height="3.4" rx="1.2" fill="#4a4e54"/>
+  <rect x="58.8" y="26.1" width="1.8" height="3.4" rx="0.9" fill="#b9bdc2"/>
+  <!--         if r > 0: -->
+  <rect x="37.2" y="34.5" width="4.2" height="3.4" rx="1.2" fill="#b84e30"/>
+  <rect x="44.4" y="34.5" width="1.8" height="3.4" rx="0.9" fill="#4a4e54"/>
+  <rect x="49.2" y="34.5" width="1.8" height="3.4" rx="0.9" fill="#b9bdc2"/>
+  <rect x="54" y="34.5" width="4.2" height="3.4" rx="1.2" fill="#b9bdc2"/>
+  <!--             out.append(r) -->
+  <rect x="46.8" y="42.9" width="6.6" height="3.4" rx="1.2" fill="#4a4e54"/>
+  <rect x="54" y="42.9" width="1.8" height="3.4" rx="0.9" fill="#b9bdc2"/>
+  <rect x="56.4" y="42.9" width="13.8" height="3.4" rx="1.2" fill="#4a4e54"/>
+  <rect x="70.8" y="42.9" width="1.8" height="3.4" rx="0.9" fill="#b9bdc2"/>
+  <rect x="73.2" y="42.9" width="1.8" height="3.4" rx="0.9" fill="#4a4e54"/>
+  <rect x="75.6" y="42.9" width="1.8" height="3.4" rx="0.9" fill="#b9bdc2"/>
+  <!--     return out -->
+  <rect x="27.6" y="51.3" width="13.8" height="3.4" rx="1.2" fill="#b84e30"/>
+  <rect x="44.4" y="51.3" width="6.6" height="3.4" rx="1.2" fill="#4a4e54"/>
+</svg>

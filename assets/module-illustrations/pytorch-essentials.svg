@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 64" width="96" height="64">
+  <!-- forward: x and w feed a multiply, which feeds the loss -->
+  <g stroke="#3a3f45" stroke-width="1.2">
+    <line x1="18.34" y1="18.48" x2="33.49" y2="27.14"/>
+    <line x1="18.34" y1="45.52" x2="33.49" y2="36.86"/>
+    <line x1="48" y1="32" x2="68.2" y2="32"/>
+  </g>
+  <g fill="#3a3f45">
+    <polygon points="36.79,29.02 32.55,28.79 34.43,25.49"/>
+    <polygon points="36.79,34.98 34.43,38.51 32.55,35.21"/>
+    <polygon points="72,32 68.2,30.1 68.2,33.9"/>
+  </g>
+  <!-- backward: the gradient returns along the same edges, to w only -->
+  <g fill="none" stroke="#b84e30" stroke-width="1.2" stroke-dasharray="2.2 1.6">
+    <path d="M73.5 36.8 Q60.5 44.5 49.9 38.8"/>
+    <path d="M37.4 37.6 Q30.5 47.5 22.75 49.2"/>
+  </g>
+  <g fill="#b84e30">
+    <polygon points="46.8,37 50.82,37.22 49.04,40.34"/>
+    <polygon points="19.2,49.8 22.45,47.43 23.05,50.97"/>
+  </g>
+  <!-- nodes -->
+  <circle cx="14" cy="16" r="5" fill="#ffffff" stroke="#3a3f45" stroke-width="1.2"/>
+  <circle cx="14" cy="48" r="5" fill="#f4dfd7" stroke="#b84e30" stroke-width="1.3"/>
+  <circle cx="42" cy="32" r="6" fill="#ffffff" stroke="#3a3f45" stroke-width="1.2"/>
+  <path d="M39.6 29.6 L44.4 34.4 M39.6 34.4 L44.4 29.6" stroke="#3a3f45" stroke-width="1.2" stroke-linecap="round"/>
+  <circle cx="78" cy="32" r="6" fill="#3a3f45"/>
+</svg>

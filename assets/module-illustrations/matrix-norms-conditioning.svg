@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 64" width="96" height="64">
+  <!-- a 2x2 system whose two lines are nearly parallel -->
+  <line x1="8" y1="40" x2="88" y2="24" stroke="#3a3f45" stroke-width="1.6"/>
+  <line x1="8" y1="34" x2="88" y2="28" stroke="#3a3f45" stroke-width="1.6"/>
+  <!-- nudge the second line slightly -->
+  <line x1="8" y1="31" x2="88" y2="25" stroke="#8b9096" stroke-width="1.4" stroke-dasharray="2.4 1.8"/>
+  <!-- and the solution moves a long way -->
+  <line x1="58.55" y1="29.89" x2="73.34" y2="26.93" stroke="#b84e30" stroke-width="1.8"/>
+  <polygon points="77.06,26.19 73.71,28.79 72.97,25.07" fill="#b84e30"/>
+  <circle cx="56" cy="30.4" r="2.8" fill="#3a3f45"/>
+  <circle cx="80" cy="25.6" r="2.8" fill="#ffffff" stroke="#b84e30" stroke-width="1.5"/>
+</svg>

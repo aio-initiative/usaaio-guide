@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 64" width="96" height="64">
+  <!-- the image, cut into a 3 x 3 grid of patches -->
+  <g transform="translate(5 18.5) scale(1.125)">
+    <rect x="0" y="0" width="24" height="24" fill="#ffffff"/>
+    <polygon points="1.5,24 9,11 13,16.5 16.5,12.5 22.5,24" fill="#a9adb2"/>
+    <circle cx="18" cy="6.5" r="2.6" fill="#b84e30"/>
+  </g>
+  <g fill="none" stroke="#ffffff" stroke-width="1.8">
+    <path d="M14 18.5 V45.5 M23 18.5 V45.5 M5 27.5 H32 M5 36.5 H32"/>
+    <rect x="5" y="18.5" width="27" height="27"/>
+  </g>
+  <g fill="none" stroke="#8b9096" stroke-width="0.8">
+    <rect x="5.9" y="19.4" width="7.2" height="7.2"/><rect x="14.9" y="19.4" width="7.2" height="7.2"/><rect x="23.9" y="19.4" width="7.2" height="7.2"/>
+    <rect x="5.9" y="28.4" width="7.2" height="7.2"/><rect x="14.9" y="28.4" width="7.2" height="7.2"/><rect x="23.9" y="28.4" width="7.2" height="7.2"/>
+    <rect x="5.9" y="37.4" width="7.2" height="7.2"/><rect x="14.9" y="37.4" width="7.2" height="7.2"/><rect x="23.9" y="37.4" width="7.2" height="7.2"/>
+  </g>
+  <line x1="35" y1="32" x2="38.6" y2="32" stroke="#9a9ea4" stroke-width="1.1"/>
+  <polygon points="42,32 38.4,30.2 38.4,33.8" fill="#9a9ea4"/>
+  <!-- one token per patch, plus a class token in front -->
+  <rect x="44" y="21" width="3.6" height="22" rx="1" fill="#b84e30"/>
+  <rect x="48.5" y="21" width="3.6" height="22" rx="1" fill="#c9cdd2"/>
+  <rect x="53" y="21" width="3.6" height="22" rx="1" fill="#d6d9dd"/>
+  <rect x="57.5" y="21" width="3.6" height="22" rx="1" fill="#e3c3b8"/>
+  <rect x="62" y="21" width="3.6" height="22" rx="1" fill="#b4b8bd"/>
+  <rect x="66.5" y="21" width="3.6" height="22" rx="1" fill="#c9cdd2"/>
+  <rect x="71" y="21" width="3.6" height="22" rx="1" fill="#d0d4d8"/>
+  <rect x="75.5" y="21" width="3.6" height="22" rx="1" fill="#a9adb2"/>
+  <rect x="80" y="21" width="3.6" height="22" rx="1" fill="#b4b8bd"/>
+  <rect x="84.5" y="21" width="3.6" height="22" rx="1" fill="#a9adb2"/>
+</svg>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 64" width="96" height="64">
+  <!-- the band where measured error lands with high probability; it narrows like 1/sqrt(n) -->
+  <path d="M14 14 L16 16.68 L18 18.51 L21 20.41 L24 21.75 L28 23.05 L32 24 L36 24.74 L42 25.6 L48 26.25 L54 26.78 L60 27.21 L68 27.68 L76 28.06 L86 28.45 L86 39.55 L76 39.94 L68 40.32 L60 40.79 L54 41.22 L48 41.75 L42 42.4 L36 43.26 L32 44 L28 44.95 L24 46.25 L21 47.59 L18 49.49 L16 51.32 L14 54 Z" fill="#f6e4dd"/>
+  <g fill="none" stroke="#b84e30" stroke-width="1.1" stroke-linejoin="round">
+    <polyline points="14,14 16,16.68 18,18.51 21,20.41 24,21.75 28,23.05 32,24 36,24.74 42,25.6 48,26.25 54,26.78 60,27.21 68,27.68 76,28.06 86,28.45"/>
+    <polyline points="14,54 16,51.32 18,49.49 21,47.59 24,46.25 28,44.95 32,44 36,43.26 42,42.4 48,41.75 54,41.22 60,40.79 68,40.32 76,39.94 86,39.55"/>
+  </g>
+  <!-- the true error -->
+  <line x1="12" y1="34" x2="88" y2="34" stroke="#3a3f45" stroke-width="1" stroke-dasharray="3 2"/>
+  <!-- measured error on test sets of growing size -->
+  <g fill="#3a3f45">
+    <circle cx="18" cy="24" r="1.7"/>
+    <circle cx="26" cy="42" r="1.7"/>
+    <circle cx="34" cy="29" r="1.7"/>
+    <circle cx="42" cy="40" r="1.7"/>
+    <circle cx="50" cy="31" r="1.7"/>
+    <circle cx="58" cy="37.5" r="1.7"/>
+    <circle cx="66" cy="31.5" r="1.7"/>
+    <circle cx="74" cy="36" r="1.7"/>
+    <circle cx="82" cy="33" r="1.7"/>
+  </g>
+  <path d="M10 8 V58 H88" fill="none" stroke="#9a9ea4" stroke-width="1"/>
+</svg>

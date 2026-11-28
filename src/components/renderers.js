@@ -283,6 +283,19 @@
     `;
   }
 
+  // Each row of a section listing ends with a small drawing of the module's main
+  // idea, from assets/module-illustrations/<module id>.svg. It is decorative (the
+  // title stays the link's accessible name), and it removes itself if the module
+  // has no drawing yet.
+  function renderModuleIllustration(moduleId, root) {
+    const src = `${root || ""}assets/module-illustrations/${encodeURIComponent(moduleId)}.svg`;
+    return `
+      <span class="topic-illustration" aria-hidden="true">
+        <img src="${escapeHtml(src)}" alt="" width="96" height="64" loading="lazy" decoding="async" onerror="this.parentNode.remove()" />
+      </span>
+    `;
+  }
+
   function renderSectionTimeline(sectionId, ordering, moduleLookup, appState, root = "") {
     const section = ordering.sectionOrdering[sectionId];
     if (!section) return "";
@@ -305,6 +318,7 @@
                     <strong>${escapeHtml(title)}</strong>
                     <em>${escapeHtml(summary)}</em>
                   </span>
+                  ${renderModuleIllustration(moduleId, root)}
                 </a>
               </li>
             `;

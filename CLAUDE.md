@@ -66,6 +66,7 @@ Hand-maintained alongside them:
 - **`content/problemBank/*.problems.json`** — optional structured practice metadata per module (`MODULE_ID` + `practice[]`), validated against `problemBank/problems.schema.json`.
 - **`content/resources.json`**: the resources table at the top of each module, keyed by module id. Each entry is `{ source, title, url, note?, starred? }`. The build copies each module's list into `lessons.js` and gives every entry a `key` (its URL, or URL plus title when several entries share a URL), which is what a reader's resource status is stored under.
 - **`content/glossary.js`**: the terms on `/glossary/` (`window.AIO_GLOSSARY_TERMS`), each linked to a module by `moduleId`. Rendered by `src/glossary.js`, which only `glossary/index.html` loads.
+- **`assets/module-illustrations/<module id>.svg`**: the small drawing at the end of each module's row on the section pages (`renderModuleIllustration` in `renderers.js`; a module without one simply shows none). Each is hand-written SVG, `viewBox="0 0 96 64"`, showing the module's one main idea the way its own lesson figures do. Keep new ones in the same style: no text, structure in `#3a3f45` and greys, and `#b84e30` only for the one thing the drawing is about.
 
 ### Two kinds of problems: Coding and Theory
 

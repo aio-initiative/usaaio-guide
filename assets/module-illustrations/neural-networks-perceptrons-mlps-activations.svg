@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 64" width="96" height="64">
+  <!-- every unit connects to every unit in the next layer -->
+  <g stroke="#d4d8dd" stroke-width="0.7">
+    <path d="M12 20 L36 14 M12 20 L36 26 M12 20 L36 38 M12 20 L36 50 M12 32 L36 14 M12 32 L36 26 M12 32 L36 38 M12 32 L36 50 M12 44 L36 14 M12 44 L36 26 M12 44 L36 38 M12 44 L36 50"/>
+    <path d="M36 14 L60 14 M36 26 L60 14 M36 38 L60 14 M36 50 L60 14 M36 14 L60 38 M36 26 L60 38 M36 38 L60 38 M36 50 L60 38 M36 14 L60 50 M36 26 L60 50 M36 38 L60 50 M36 50 L60 50"/>
+    <path d="M60 14 L84 26 M60 14 L84 38 M60 26 L84 26 M60 26 L84 38 M60 38 L84 26 M60 38 L84 38 M60 50 L84 26 M60 50 L84 38"/>
+  </g>
+  <!-- one unit: a weighted sum of the layer below, then an activation -->
+  <path d="M36 14 L60 26 M36 26 L60 26 M36 38 L60 26 M36 50 L60 26" stroke="#b84e30" stroke-width="1.1"/>
+  <g fill="#ffffff" stroke="#3a3f45" stroke-width="1.1">
+    <circle cx="12" cy="20" r="3.6"/>
+    <circle cx="12" cy="32" r="3.6"/>
+    <circle cx="12" cy="44" r="3.6"/>
+    <circle cx="36" cy="14" r="3.6"/>
+    <circle cx="36" cy="26" r="3.6"/>
+    <circle cx="36" cy="38" r="3.6"/>
+    <circle cx="36" cy="50" r="3.6"/>
+    <circle cx="60" cy="14" r="3.6"/>
+    <circle cx="60" cy="38" r="3.6"/>
+    <circle cx="60" cy="50" r="3.6"/>
+    <circle cx="84" cy="26" r="3.6"/>
+    <circle cx="84" cy="38" r="3.6"/>
+  </g>
+  <circle cx="60" cy="26" r="3.6" fill="#b84e30" stroke="#b84e30" stroke-width="1.1"/>
+  <polyline points="57.9,27.4 60,27.4 62.1,24.6" fill="none" stroke="#ffffff" stroke-width="0.9" stroke-linejoin="round"/>
+</svg>

@@ -8,7 +8,6 @@
     "dev": "python3 -m http.server 4173",
     "serve": "python3 -m http.server 4173",
     "build:content": "node scripts/build-content.mjs",
-    "build:illustrations": ".venv/bin/python scripts/module-illustrations/build.py",
     "validate": "node scripts/validate-content.mjs && node scripts/validate-definitions.mjs",
     "check": "node scripts/validate-content.mjs",
     "build:slides": "sh scripts/slides/run.sh scripts/slides/build_slides.py",

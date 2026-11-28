@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 64" width="96" height="64">
+  <line x1="8" y1="58" x2="88" y2="58" stroke="#a9adb2" stroke-width="1"/>
+  <!-- three trees, each fit to a different bootstrap sample -->
+  <g fill="none" stroke="#bfc3c8" stroke-width="1.1" stroke-linejoin="round">
+    <path d="M10 21.5 H22 V13.25 H40 V32 H58 V50.75 H74 V41 H86"/>
+    <path d="M10 26 H18 V13.25 H34 V21.5 H50 V46.25 H66 V50 H80 V37.4 H86"/>
+    <path d="M10 18.5 H26 V14.75 H44 V39.5 H62 V50 H78 V38 H86"/>
+  </g>
+  <!-- their average is smoother than any one of them -->
+  <path d="M10 21.95 H18 V17.75 H22 V15.05 H26 V13.7 H34 V16.55 H40 V22.7 H44 V30.95 H50 V39.2 H58 V45.5 H62 V48.95 H66 V50.3 H74 V47 H78 V42.95 H80 V38.75 H86" fill="none" stroke="#b84e30" stroke-width="1.8" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 64" width="96" height="64">
+  <!-- two views of the same image are pulled together -->
+  <g stroke="#b84e30" stroke-width="1.4">
+    <line x1="36.64" y1="34.58" x2="42.51" y2="31.42"/>
+    <line x1="57.36" y1="23.42" x2="51.49" y2="26.58"/>
+  </g>
+  <g fill="#b84e30">
+    <polygon points="45.68,29.71 43.36,33 41.66,29.84"/>
+    <polygon points="48.32,28.29 52.34,28.16 50.64,25"/>
+  </g>
+  <circle cx="34" cy="36" r="2.6" fill="#3a3f45"/>
+  <circle cx="60" cy="22" r="2.6" fill="#b84e30"/>
+  <!-- views of other images are pushed away -->
+  <g stroke="#9a9ea4" stroke-width="1.1">
+    <line x1="13.6" y1="15.6" x2="11.05" y2="13.05"/>
+    <line x1="15.44" y1="52.24" x2="12.73" y2="54.61"/>
+    <line x1="69.04" y1="53.52" x2="72.26" y2="55.13"/>
+    <line x1="79.38" y1="40.32" x2="82.97" y2="40.67"/>
+  </g>
+  <g fill="#9a9ea4">
+    <polygon points="8.65,10.65 12.32,11.78 9.78,14.32"/>
+    <polygon points="10.17,56.85 11.54,53.25 13.92,55.97"/>
+    <polygon points="75.3,56.65 71.46,56.74 73.06,53.52"/>
+    <polygon points="86.35,40.99 82.8,42.46 83.14,38.88"/>
+  </g>
+  <g fill="#ffffff" stroke="#8b9096" stroke-width="1.2">
+    <circle cx="16" cy="18" r="2.4"/>
+    <circle cx="18" cy="50" r="2.4"/>
+    <circle cx="66" cy="52" r="2.4"/>
+    <circle cx="76" cy="40" r="2.4"/>
+  </g>
+</svg>

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 64" width="96" height="64">
+  <!-- the residual stream runs straight through -->
+  <line x1="4" y1="46" x2="87.4" y2="46" stroke="#3a3f45" stroke-width="1.3"/>
+  <polygon points="91,46 87.2,44.1 87.2,47.9" fill="#3a3f45"/>
+  <!-- each sublayer reads a normalized copy and adds its output back -->
+  <g fill="none" stroke="#8b9096" stroke-width="1.1">
+    <path d="M10 46 V22 H16"/>
+    <path d="M34 22 H42 V38.6"/>
+    <path d="M50 46 V22 H54"/>
+    <path d="M72 22 H78 V38.6"/>
+  </g>
+  <g fill="#8b9096">
+    <polygon points="42,42 40.1,38.4 43.9,38.4"/>
+    <polygon points="78,42 76.1,38.4 79.9,38.4"/>
+  </g>
+  <!-- pre-norm -->
+  <rect x="7.5" y="30" width="5" height="7" rx="1.5" fill="#3a3f45"/>
+  <rect x="47.5" y="30" width="5" height="7" rx="1.5" fill="#3a3f45"/>
+  <!-- attention -->
+  <rect x="16" y="13" width="18" height="18" rx="2.5" fill="#fbefea" stroke="#b84e30" stroke-width="1.3"/>
+  <g>
+    <rect x="20.5" y="17.5" width="3" height="3" fill="#b84e30"/>
+    <rect x="23.5" y="17.5" width="3" height="3" fill="#efcfc3"/>
+    <rect x="26.5" y="17.5" width="3" height="3" fill="#f7e5de"/>
+    <rect x="20.5" y="20.5" width="3" height="3" fill="#efcfc3"/>
+    <rect x="23.5" y="20.5" width="3" height="3" fill="#b84e30"/>
+    <rect x="26.5" y="20.5" width="3" height="3" fill="#dca08c"/>
+    <rect x="20.5" y="23.5" width="3" height="3" fill="#f7e5de"/>
+    <rect x="23.5" y="23.5" width="3" height="3" fill="#dca08c"/>
+    <rect x="26.5" y="23.5" width="3" height="3" fill="#b84e30"/>
+  </g>
+  <!-- feed-forward: widen, then narrow -->
+  <rect x="54" y="13" width="18" height="18" rx="2.5" fill="#ffffff" stroke="#3a3f45" stroke-width="1.2"/>
+  <polygon points="57.5,19.5 63,16 63,28 57.5,24.5" fill="#c9cdd2"/>
+  <polygon points="63,16 68.5,19.5 68.5,24.5 63,28" fill="#a9adb2"/>
+  <!-- adds -->
+  <g fill="#ffffff" stroke="#3a3f45" stroke-width="1.2">
+    <circle cx="42" cy="46" r="4"/>
+    <circle cx="78" cy="46" r="4"/>
+  </g>
+  <path d="M39.7 46 H44.3 M42 43.7 V48.3 M75.7 46 H80.3 M78 43.7 V48.3" stroke="#3a3f45" stroke-width="1.1"/>
+</svg>

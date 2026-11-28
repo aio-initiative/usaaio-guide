@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 64" width="96" height="64">
+  <!-- two weighted gaussian components -->
+  <path d="M10 51.67 C22.8 51.67 27.6 22 34 22 C40.4 22 45.2 51.67 58 51.67 Z" fill="#e3e5e8"/>
+  <path d="M29 51.84 C46.6 51.84 53.2 37.5 62 37.5 C70.8 37.5 77.4 51.84 95 51.84 Z" fill="#d0d4d8" fill-opacity="0.85"/>
+  <line x1="6" y1="52" x2="92" y2="52" stroke="#a9adb2" stroke-width="1"/>
+  <!-- the mixture density is their sum -->
+  <polyline points="8,51.8 10,51.67 14,50.8 18,47.94 22,42.24 26,33.73 28,29.4 30,25.29 32,22.57 34,21.43 36,22.03 38,24.16 40,27.4 42,31.02 44,34.4 46,37.23 48,39.1 50,39.94 52,39.9 54,39.55 56,38.9 58,38.1 60,37.6 62,37.43 64,37.6 66,38.43 68,39.5 70,40.87 74,44 78,46.97 82,49.22 86,50.6 90,51.35" fill="none" stroke="#b84e30" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 64" width="96" height="64">
+  <!-- index column -->
+  <rect x="16" y="17" width="10" height="38" fill="#f1f2f4"/>
+  <!-- header row -->
+  <rect x="16" y="9" width="64" height="8" fill="#3a3f45"/>
+  <!-- the missing value -->
+  <rect x="44.6" y="32.8" width="16.8" height="6.4" fill="#f4dfd7" stroke="#b84e30" stroke-width="1.2"/>
+  <!-- rules -->
+  <g stroke="#e1e4e7" stroke-width="0.6">
+    <line x1="16" y1="24.6" x2="80" y2="24.6"/>
+    <line x1="16" y1="32.2" x2="80" y2="32.2"/>
+    <line x1="16" y1="39.8" x2="80" y2="39.8"/>
+    <line x1="16" y1="47.4" x2="80" y2="47.4"/>
+    <line x1="44" y1="17" x2="44" y2="55"/>
+    <line x1="62" y1="17" x2="62" y2="55"/>
+  </g>
+  <line x1="26" y1="17" x2="26" y2="55" stroke="#c9cdd2" stroke-width="0.8"/>
+  <rect x="16" y="9" width="64" height="46" rx="1.5" fill="none" stroke="#3a3f45" stroke-width="1.1"/>
+  <!-- column names -->
+  <g fill="#ffffff">
+    <rect x="30.5" y="11.9" width="9" height="2.2" rx="1"/>
+    <rect x="48" y="11.9" width="10" height="2.2" rx="1"/>
+    <rect x="67" y="11.9" width="8" height="2.2" rx="1"/>
+  </g>
+  <!-- index labels -->
+  <g fill="#a3a7ad">
+    <rect x="19.3" y="19.7" width="3.4" height="2.2" rx="1"/>
+    <rect x="19.3" y="27.3" width="3.4" height="2.2" rx="1"/>
+    <rect x="19.3" y="34.9" width="3.4" height="2.2" rx="1"/>
+    <rect x="19.3" y="42.5" width="3.4" height="2.2" rx="1"/>
+    <rect x="19.3" y="50.1" width="3.4" height="2.2" rx="1"/>
+  </g>
+  <!-- values, right-aligned like numbers -->
+  <g fill="#8b9096">
+    <rect x="32" y="19.7" width="9" height="2.2" rx="1"/>
+    <rect x="52" y="19.7" width="7" height="2.2" rx="1"/>
+    <rect x="66" y="19.7" width="11" height="2.2" rx="1"/>
+    <rect x="35" y="27.3" width="6" height="2.2" rx="1"/>
+    <rect x="49" y="27.3" width="10" height="2.2" rx="1"/>
+    <rect x="69" y="27.3" width="8" height="2.2" rx="1"/>
+    <rect x="33" y="34.9" width="8" height="2.2" rx="1"/>
+    <rect x="67" y="34.9" width="10" height="2.2" rx="1"/>
+    <rect x="31" y="42.5" width="10" height="2.2" rx="1"/>
+    <rect x="51" y="42.5" width="8" height="2.2" rx="1"/>
+    <rect x="71" y="42.5" width="6" height="2.2" rx="1"/>
+    <rect x="34" y="50.1" width="7" height="2.2" rx="1"/>
+    <rect x="50" y="50.1" width="9" height="2.2" rx="1"/>
+    <rect x="68" y="50.1" width="9" height="2.2" rx="1"/>
+  </g>
+</svg>

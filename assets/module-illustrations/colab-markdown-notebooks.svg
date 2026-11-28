@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 64" width="96" height="64">
+  <!-- text cell: a heading and a paragraph -->
+  <rect x="26" y="8" width="32" height="4.2" rx="1.2" fill="#2b2f34"/>
+  <rect x="26" y="15.6" width="56" height="2.2" rx="1" fill="#b4b8bd"/>
+  <rect x="26" y="19.8" width="44" height="2.2" rx="1" fill="#b4b8bd"/>
+  <!-- code cell with its run button -->
+  <rect x="22" y="27" width="64" height="15" rx="3" fill="#f3f4f6" stroke="#d4d8dd" stroke-width="0.8"/>
+  <circle cx="13" cy="34.5" r="5.2" fill="#b84e30"/>
+  <polygon points="11.3,31.7 11.3,37.3 15.9,34.5" fill="#ffffff"/>
+  <rect x="26" y="30.6" width="8" height="2.6" rx="1" fill="#b84e30"/>
+  <rect x="36.4" y="30.6" width="16" height="2.6" rx="1" fill="#4a4e54"/>
+  <rect x="26" y="35.8" width="11" height="2.6" rx="1" fill="#4a4e54"/>
+  <rect x="39.4" y="35.8" width="2.4" height="2.6" rx="1" fill="#b4b8bd"/>
+  <rect x="44.2" y="35.8" width="18" height="2.6" rx="1" fill="#4a4e54"/>
+  <!-- its output, shown right under the cell -->
+  <g fill="#c9cdd2">
+    <rect x="26" y="52" width="4.2" height="5"/>
+    <rect x="31.6" y="48.5" width="4.2" height="8.5"/>
+    <rect x="37.2" y="46" width="4.2" height="11"/>
+    <rect x="42.8" y="49" width="4.2" height="8"/>
+    <rect x="48.4" y="51.5" width="4.2" height="5.5"/>
+    <rect x="54" y="53.5" width="4.2" height="3.5"/>
+  </g>
+  <line x1="25" y1="57" x2="60" y2="57" stroke="#9a9ea4" stroke-width="0.8"/>
+</svg>

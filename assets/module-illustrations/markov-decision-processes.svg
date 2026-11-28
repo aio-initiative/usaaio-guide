@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 64" width="96" height="64">
+  <!-- a grid world: shade is the value of each state, arrows are the optimal policy -->
+  <rect x="64.5" y="10" width="11" height="11" fill="#b84e30"/>
+  <g fill="#efc9bb">
+    <rect x="53.5" y="10" width="11" height="11"/><rect x="64.5" y="21" width="11" height="11"/>
+  </g>
+  <g fill="#f3d8ce">
+    <rect x="42.5" y="10" width="11" height="11"/><rect x="53.5" y="21" width="11" height="11"/><rect x="64.5" y="32" width="11" height="11"/>
+  </g>
+  <g fill="#f7e6df">
+    <rect x="31.5" y="10" width="11" height="11"/><rect x="53.5" y="32" width="11" height="11"/><rect x="64.5" y="43" width="11" height="11"/>
+  </g>
+  <g fill="#faf0ec">
+    <rect x="20.5" y="10" width="11" height="11"/><rect x="31.5" y="21" width="11" height="11"/><rect x="42.5" y="32" width="11" height="11"/><rect x="53.5" y="43" width="11" height="11"/>
+  </g>
+  <!-- a wall -->
+  <rect x="42.5" y="21" width="11" height="11" fill="#3a3f45"/>
+  <g stroke="#d4d8dd" stroke-width="0.8">
+    <path d="M31.5 10 V54 M42.5 10 V54 M53.5 10 V54 M64.5 10 V54 M20.5 21 H75.5 M20.5 32 H75.5 M20.5 43 H75.5"/>
+  </g>
+  <rect x="20.5" y="10" width="55" height="44" fill="none" stroke="#3a3f45" stroke-width="1.1"/>
+  <!-- policy -->
+  <g stroke="#3a3f45" stroke-width="1">
+    <path d="M23.3 15.5 H27.2 M34.3 15.5 H38.2 M45.3 15.5 H49.2 M56.3 15.5 H60.2"/>
+    <path d="M26 29.3 V25.4 M37 29.3 V25.4 M59 29.3 V25.4 M70 29.3 V25.4"/>
+    <path d="M26 40.3 V36.4 M34.3 37.5 H38.2 M45.3 37.5 H49.2 M59 40.3 V36.4 M70 40.3 V36.4"/>
+    <path d="M23.3 48.5 H27.2 M34.3 48.5 H38.2 M45.3 48.5 H49.2 M59 51.3 V47.4 M70 51.3 V47.4"/>
+  </g>
+  <g fill="#3a3f45">
+    <polygon points="28.8,15.5 26.8,14 26.8,17"/><polygon points="39.8,15.5 37.8,14 37.8,17"/><polygon points="50.8,15.5 48.8,14 48.8,17"/><polygon points="61.8,15.5 59.8,14 59.8,17"/>
+    <polygon points="26,23.8 24.5,25.8 27.5,25.8"/><polygon points="37,23.8 35.5,25.8 38.5,25.8"/><polygon points="59,23.8 57.5,25.8 60.5,25.8"/><polygon points="70,23.8 68.5,25.8 71.5,25.8"/>
+    <polygon points="26,34.8 24.5,36.8 27.5,36.8"/><polygon points="39.8,37.5 37.8,36 37.8,39"/><polygon points="50.8,37.5 48.8,36 48.8,39"/><polygon points="59,34.8 57.5,36.8 60.5,36.8"/><polygon points="70,34.8 68.5,36.8 71.5,36.8"/>
+    <polygon points="28.8,48.5 26.8,47 26.8,50"/><polygon points="39.8,48.5 37.8,47 37.8,50"/><polygon points="50.8,48.5 48.8,47 48.8,50"/><polygon points="59,45.8 57.5,47.8 60.5,47.8"/><polygon points="70,45.8 68.5,47.8 71.5,47.8"/>
+  </g>
+</svg>

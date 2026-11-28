@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 64" width="96" height="64">
+  <!-- marginal of x, along the top -->
+  <path d="M21 16 C31 16 34 6 41 6 C48 6 51 16 61 16 Z" fill="#eceef1" stroke="#3a3f45" stroke-width="1.1" stroke-linejoin="round"/>
+  <line x1="17" y1="16" x2="65" y2="16" stroke="#b4b8bd" stroke-width="0.8"/>
+  <!-- marginal of y, along the right -->
+  <path d="M73 23 C73 32 83 33 83 39 C83 45 73 46 73 55 Z" fill="#eceef1" stroke="#3a3f45" stroke-width="1.1" stroke-linejoin="round"/>
+  <line x1="73" y1="20" x2="73" y2="58" stroke="#b4b8bd" stroke-width="0.8"/>
+  <!-- the joint density, positively correlated -->
+  <path d="M13 20 V58 H69" fill="none" stroke="#b4b8bd" stroke-width="1"/>
+  <g fill="none" transform="rotate(-35 41 39)">
+    <ellipse cx="41" cy="39" rx="21" ry="9.6" stroke="#a9adb2" stroke-width="1"/>
+    <ellipse cx="41" cy="39" rx="14" ry="6.4" stroke="#787b7e" stroke-width="1"/>
+    <ellipse cx="41" cy="39" rx="7" ry="3.2" stroke="#3a3f45" stroke-width="1"/>
+  </g>
+  <!-- the mean sits under both marginal peaks -->
+  <g stroke="#b84e30" stroke-width="0.9" stroke-dasharray="1.6 1.6">
+    <line x1="41" y1="36.6" x2="41" y2="16.6"/>
+    <line x1="43.4" y1="39" x2="72.4" y2="39"/>
+  </g>
+  <circle cx="41" cy="39" r="2.4" fill="#b84e30"/>
+</svg>

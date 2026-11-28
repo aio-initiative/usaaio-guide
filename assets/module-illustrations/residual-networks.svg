@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 64" width="96" height="64">
+  <!-- the shortcut: the block only has to learn a correction to x -->
+  <path d="M11 40 V18 Q11 14 15 14 H70 Q74 14 74 18 V30.2" fill="none" stroke="#b84e30" stroke-width="1.6"/>
+  <polygon points="74,33.6 72.1,29.8 75.9,29.8" fill="#b84e30"/>
+  <!-- main path: two weight layers -->
+  <g stroke="#3a3f45" stroke-width="1.2">
+    <line x1="4" y1="40" x2="13.4" y2="40"/>
+    <line x1="35" y1="40" x2="40.4" y2="40"/>
+    <line x1="62" y1="40" x2="65.8" y2="40"/>
+    <line x1="78.5" y1="40" x2="86.4" y2="40"/>
+  </g>
+  <g fill="#3a3f45">
+    <polygon points="17,40 13.2,38.1 13.2,41.9"/>
+    <polygon points="44,40 40.2,38.1 40.2,41.9"/>
+    <polygon points="69.4,40 65.6,38.1 65.6,41.9"/>
+    <polygon points="90,40 86.2,38.1 86.2,41.9"/>
+  </g>
+  <g fill="#ffffff" stroke="#3a3f45" stroke-width="1.2">
+    <rect x="17" y="31" width="18" height="18" rx="2.5"/>
+    <rect x="44" y="31" width="18" height="18" rx="2.5"/>
+  </g>
+  <g stroke="#c9cdd2" stroke-width="0.7" fill="none">
+    <rect x="22" y="36" width="8" height="8"/>
+    <path d="M24.67 36 V44 M27.33 36 V44 M22 38.67 H30 M22 41.33 H30"/>
+    <rect x="49" y="36" width="8" height="8"/>
+    <path d="M51.67 36 V44 M54.33 36 V44 M49 38.67 H57 M49 41.33 H57"/>
+  </g>
+  <!-- add -->
+  <circle cx="74" cy="40" r="4.5" fill="#ffffff" stroke="#3a3f45" stroke-width="1.2"/>
+  <path d="M71.4 40 H76.6 M74 37.4 V42.6" stroke="#3a3f45" stroke-width="1.2"/>
+</svg>
