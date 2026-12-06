@@ -2,622 +2,622 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://usaaio.guide/</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://usaaio.guide/round1/</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://usaaio.guide/round2/</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://usaaio.guide/camp/</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://usaaio.guide/advanced/</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://usaaio.guide/problems/</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://usaaio.guide/resources/</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://usaaio.guide/official/</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://usaaio.guide/glossary/</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://usaaio.guide/about/</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://usaaio.guide/contact/</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.4</priority>
   </url>
   <url>
     <loc>https://usaaio.guide/module/?id=programming-essentials</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://usaaio.guide/module/?id=pandas-data-cleaning-storing</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://usaaio.guide/module/?id=plotting-matplotlib-seaborn</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://usaaio.guide/module/?id=colab-markdown-notebooks</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://usaaio.guide/module/?id=scikit-learn-api-ml-pipelines</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://usaaio.guide/module/?id=pytorch-essentials</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://usaaio.guide/module/?id=linear-algebra-i-vectors-matrices-systems-transformations</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://usaaio.guide/module/?id=linear-algebra-ii-eigenvalues-eigenvectors-spectral-theory</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://usaaio.guide/module/?id=calculus-gradients</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://usaaio.guide/module/?id=probability-foundations</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://usaaio.guide/module/?id=expectations-multivariate-distributions</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://usaaio.guide/module/?id=generalization-bounds</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://usaaio.guide/module/?id=data-processing-features</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://usaaio.guide/module/?id=linear-regression</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://usaaio.guide/module/?id=logistic-regression</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://usaaio.guide/module/?id=k-nearest-neighbours</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://usaaio.guide/module/?id=bias-variance-model-selection</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://usaaio.guide/module/?id=model-evaluation</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://usaaio.guide/module/?id=decision-trees</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://usaaio.guide/module/?id=ensembles-bagging-boosting</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://usaaio.guide/module/?id=neural-networks-perceptrons-mlps-activations</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://usaaio.guide/module/?id=neural-network-regularization</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://usaaio.guide/module/?id=normalization</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://usaaio.guide/module/?id=model-training</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://usaaio.guide/module/?id=optimization-adam-sgd</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://usaaio.guide/module/?id=convolutional-neural-networks</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://usaaio.guide/module/?id=python-basics</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://usaaio.guide/module/?id=backpropagation-mechanics</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://usaaio.guide/module/?id=singular-value-decomposition</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://usaaio.guide/module/?id=matrix-norms-conditioning</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://usaaio.guide/module/?id=convex-optimization</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://usaaio.guide/module/?id=support-vector-machines</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://usaaio.guide/module/?id=k-means-clustering</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://usaaio.guide/module/?id=principal-component-analysis</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://usaaio.guide/module/?id=computer-vision-classification-augmentation</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://usaaio.guide/module/?id=residual-networks</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://usaaio.guide/module/?id=semantic-segmentation-unet-masks</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://usaaio.guide/module/?id=object-detection-fpn-yolo</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://usaaio.guide/module/?id=transformer-fundamentals</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://usaaio.guide/module/?id=transformer-block</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://usaaio.guide/module/?id=transformer-architectures-bert-mlm</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://usaaio.guide/module/?id=pretraining-objectives</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://usaaio.guide/module/?id=transformer-architectures-gpt-autoregressive</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://usaaio.guide/module/?id=transformer-architectures-t5-encoder-decoder</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://usaaio.guide/module/?id=positional-encoding-rope</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://usaaio.guide/module/?id=vision-transformers-vit-attention</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://usaaio.guide/module/?id=kv-caching</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://usaaio.guide/module/?id=gqa-mla-attention-complexity</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://usaaio.guide/module/?id=tokenization</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://usaaio.guide/module/?id=word-embeddings</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://usaaio.guide/module/?id=recurrent-neural-networks</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://usaaio.guide/module/?id=representation-learning-autoencoders-vaes-latent-spaces</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://usaaio.guide/module/?id=generative-model-families</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://usaaio.guide/module/?id=vae-encoder-decoder-generation</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://usaaio.guide/module/?id=generative-adversarial-networks</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://usaaio.guide/module/?id=diffusion-models</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://usaaio.guide/module/?id=physics-informed-neural-networks</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://usaaio.guide/module/?id=semi-supervised-learning</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://usaaio.guide/module/?id=statistics-hypothesis-testing</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://usaaio.guide/module/?id=entropy-kl-divergence</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://usaaio.guide/module/?id=kernel-methods-svms</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://usaaio.guide/module/?id=hierarchical-clustering</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://usaaio.guide/module/?id=gaussian-mixture-models</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://usaaio.guide/module/?id=density-based-clustering</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://usaaio.guide/module/?id=kernel-pca</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://usaaio.guide/module/?id=manifold-learning-tsne</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://usaaio.guide/module/?id=stochastic-nonconvex-optimization</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://usaaio.guide/module/?id=transfer-learning</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://usaaio.guide/module/?id=linear-attention</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://usaaio.guide/module/?id=lstm-gru</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://usaaio.guide/module/?id=fine-tuning-adaptation</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://usaaio.guide/module/?id=diffusion-sampling-guidance</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://usaaio.guide/module/?id=contrastive-learning</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://usaaio.guide/module/?id=non-contrastive-methods</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://usaaio.guide/module/?id=self-supervised-learning</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://usaaio.guide/module/?id=self-supervised-vision</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://usaaio.guide/module/?id=cross-attention-multimodal-attention</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://usaaio.guide/module/?id=mutual-information</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://usaaio.guide/module/?id=flash-attention</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://usaaio.guide/module/?id=sparse-long-context-attention</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://usaaio.guide/module/?id=low-rank-hashing-attention</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://usaaio.guide/module/?id=state-space-models</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://usaaio.guide/module/?id=rag-retrieval-embeddings</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://usaaio.guide/module/?id=vision-language-models</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://usaaio.guide/module/?id=markov-decision-processes</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://usaaio.guide/module/?id=temporal-difference-learning</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://usaaio.guide/module/?id=deep-q-networks</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://usaaio.guide/module/?id=policy-gradient-methods</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://usaaio.guide/module/?id=rlhf-preference-optimization</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://usaaio.guide/module/?id=neural-operators</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://usaaio.guide/module/?id=graph-neural-networks</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://usaaio.guide/module/?id=spectral-graph-networks</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://usaaio.guide/module/?id=hierarchical-vision-architectures</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://usaaio.guide/theory/?id=theory-vectors-norms-projections</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://usaaio.guide/theory/?id=theory-matrix-linear-maps</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://usaaio.guide/theory/?id=theory-eigen-spectral</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://usaaio.guide/theory/?id=theory-svd-lowrank</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://usaaio.guide/theory/?id=theory-matrix-calculus-gradients</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://usaaio.guide/theory/?id=theory-chain-rule-activations</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://usaaio.guide/theory/?id=theory-probability-bayes</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://usaaio.guide/theory/?id=theory-expectation-mle</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://usaaio.guide/theory/?id=theory-hoeffding-generalization</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://usaaio.guide/theory/?id=theory-convexity-gradient-descent</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://usaaio.guide/theory/?id=theory-linear-regression-ols</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://usaaio.guide/theory/?id=theory-regularization-ridge-lasso</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://usaaio.guide/theory/?id=theory-logistic-regression-crossentropy</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://usaaio.guide/theory/?id=theory-bias-variance-cv</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://usaaio.guide/theory/?id=theory-classification-metrics</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://usaaio.guide/theory/?id=theory-knn-curse</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://usaaio.guide/theory/?id=theory-decision-trees-entropy</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://usaaio.guide/theory/?id=theory-kmeans-lloyd</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://usaaio.guide/theory/?id=theory-pca-variance</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://usaaio.guide/theory/?id=theory-mlp-backprop-init</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.5</priority>
   </url>
 </urlset>

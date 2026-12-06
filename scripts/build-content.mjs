@@ -466,7 +466,18 @@ function parseBlocks(rawLines, context) {
       continue;
     }
 
-    // HTML comments are authoring markers (the figure pipeline writes one
+    // "<!-- problem:<id> -->" on a line of its own places that problem from
+    // problems.js at this point as a focus-problem card.
+    const problemMatch = trimmed.match(/^<!--\s*problem:\s*([\w.-]+)\s*-->$/);
+    if (problemMatch) {
+      flushParagraph(paragraph);
+      paragraph = [];
+      blocks.push({ problem: problemMatch[1] });
+      index += 1;
+      continue;
+    }
+
+    // Other HTML comments are authoring markers (the figure pipeline writes one
     // before each generated image) and never reach the reader.
     if (trimmed.startsWith("<!--")) {
       flushParagraph(paragraph);

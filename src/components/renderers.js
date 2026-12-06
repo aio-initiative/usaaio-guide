@@ -177,6 +177,15 @@
           return `<blockquote class="reader-quote">${block.quote.map((line) => `<p>${inline(line, root)}</p>`).join("")}</blockquote>`;
         }
         if (block.code) return renderCodeBlock(block.code);
+        if (block.problem) {
+          const problem = options.problemLookup && options.problemLookup.get(block.problem);
+          if (!problem) return "";
+          return renderProblemBanner(
+            problem,
+            root,
+            "Focus Problem - try your best to solve it before looking at the solution.",
+          );
+        }
         if (block.details) {
           return `
             <details class="reader-answer">
@@ -609,16 +618,11 @@
   }
 
   /**
-   * The example problem for a module, rendered as a banner in the reader body
-   * rather than as a card in the problem grid: an orange rule, the title with
-   * an open icon, source and difficulty beneath, and one italic line saying
-   * what it is. Modules without an Example-difficulty problem render nothing.
+   * A problem rendered as a banner in the reader body rather than as a card in
+   * the problem grid: an orange rule, the title with an open icon, source and
+   * difficulty beneath, and one italic line saying what it is.
    */
-  function renderExampleProblem(moduleId, problems, root) {
-    const problem = problems.find(
-      (entry) => entry.moduleId === moduleId && entry.difficulty === "Example",
-    );
-    if (!problem) return "";
+  function renderProblemBanner(problem, root, note) {
     const isInternalLink = Boolean(problem.url) && problem.url.startsWith("/");
     const href = isInternalLink ? `${root || ""}${problem.url.slice(1)}` : problem.url || "#";
     const external = Boolean(problem.url) && !isInternalLink;
@@ -637,12 +641,23 @@
           </strong>
           <small>${escapeHtml(problem.source)} - ${escapeHtml(problem.difficulty)}</small>
         </span>
-        <span class="reader-example-foot">
-          Example Problem - the ideas in this module, implemented and run, with
-          the output of every line.
-        </span>
+        <span class="reader-example-foot">${escapeHtml(note)}</span>
       </a>
     `;
+  }
+
+  // The module's Example problem (its Tour). Modules without an
+  // Example-difficulty problem render nothing.
+  function renderExampleProblem(moduleId, problems, root) {
+    const problem = problems.find(
+      (entry) => entry.moduleId === moduleId && entry.difficulty === "Example",
+    );
+    if (!problem) return "";
+    return renderProblemBanner(
+      problem,
+      root,
+      "Example Problem - the ideas in this module, implemented and run, with the output of every line.",
+    );
   }
 
   function renderSectionLinks(links, root) {
@@ -871,7 +886,7 @@
     return `
       <section class="reader-section reader-notebook-cell" id="${anchor}">
         ${label}
-        ${renderBlocks(section.blocks, root, { headingPrefix })}
+        ${renderBlocks(section.blocks, root, { headingPrefix, problemLookup })}
         ${renderSectionBody(section.body)}
         ${renderSectionList(section.keyIdeas, "reader-key-list", false, "Key ideas")}
         ${renderSectionList(section.steps, "reader-steps", true, "Steps")}

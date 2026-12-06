@@ -12380,6 +12380,7 @@
         "implementation",
         "libraries",
         "example",
+        "reading-handwritten-digits",
         "practice"
       ],
       "sections": [
@@ -13029,6 +13030,47 @@
                   }
                 ]
               }
+            }
+          ]
+        },
+        {
+          "id": "reading-handwritten-digits",
+          "title": "Reading handwritten digits",
+          "blocks": [
+            {
+              "problem": "mlp-mnist"
+            },
+            {
+              "p": "This problem applies the whole module to real data. You build an MLP that reads handwritten digits, train it on MNIST, and measure how many test images it gets right. It needs PyTorch, which the in-browser editor does not have, so download the notebook and run it in Colab or Jupyter."
+            },
+            {
+              "p": "MNIST is a set of 70,000 handwritten digits. Each is a $28 \\times 28$ grayscale image labeled with the digit it shows, 0 through 9. Of these, 60,000 are for training and 10,000 are held back for testing."
+            },
+            {
+              "image": {
+                "alt": "The first two training examples of each digit",
+                "src": "assets/module-media/mnist-digits.png"
+              }
+            },
+            {
+              "p": "Dividing each pixel by 255 turns it into a number from 0 (blank) to 1 (full ink), so one image is a row of 784 numbers. Nobody can write a function by hand that turns those 784 numbers into the right digit. Try listing rules that separate every 4 from every 9 above. An MLP learns that function from the 60,000 labeled examples instead."
+            },
+            {
+              "p": "The network has 784 inputs, two hidden layers of 16 sigmoid neurons, and 10 outputs, one score per digit. With the parameter count from earlier, that is $784(16)+16 + 16(16)+16 + 16(10)+10 = 13{,}002$ weights and biases."
+            },
+            {
+              "p": "The notebook has seven parts, and each one ends with a check that tells you whether your code is right:"
+            },
+            {
+              "olist": [
+                "Load MNIST and flatten every image into a row of 784 numbers between 0 and 1.",
+                "Compute one neuron by hand, then reproduce a 16-neuron layer on a real image with one matrix product.",
+                "Build the 784–16–16–10 network as an `nn.Module`, count its parameters, and measure its accuracy before any training.",
+                "Train it with cross-entropy loss and gradient descent for 10 epochs, to about 95% test accuracy.",
+                "Take the trained weights out and redo the forward pass by hand. Your 10 scores must match the model's.",
+                "Find every test image it still gets wrong and look at the first ten.",
+                "Train fresh networks at learning rates 0.001, 0.5 and 20 and compare their accuracy."
+              ]
             }
           ]
         },

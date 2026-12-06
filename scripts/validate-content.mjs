@@ -43,7 +43,7 @@ const RETIRED_MODULE_SECTIONS = new Set([
   "Practice Problems",
 ]);
 
-const LESSON_BLOCK_KEYS = ["p", "tex", "heading", "list", "olist", "table", "quote", "code", "details", "image"];
+const LESSON_BLOCK_KEYS = ["p", "tex", "heading", "list", "olist", "table", "quote", "code", "details", "image", "problem"];
 
 function validateBlocks(blocks, where) {
   if (!Array.isArray(blocks) || !blocks.length) {
@@ -61,6 +61,9 @@ function validateBlocks(blocks, where) {
     }
     if (block.code && !Array.isArray(block.code.lines)) {
       errors.push(`${where} block ${index}: code is missing its lines`);
+    }
+    if (block.problem && !problemData.problems.some((problem) => problem.id === block.problem)) {
+      errors.push(`${where} block ${index}: no problem with id ${block.problem} in problems.js`);
     }
     if (block.details) validateBlocks(block.details.blocks, `${where} block ${index} (details)`);
   });
