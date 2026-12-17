@@ -906,9 +906,13 @@
     const stageModules = section.chapters.flatMap((chapter) => chapter.items);
     const moduleIndex = stageModules.indexOf(module.id);
     const currentStatus = context.appState.moduleStatus[module.id] || "not-started";
+    // The button shows its status with the resource table's icons, the way
+    // usaco.guide's does.
+    const statusIcon = { "in-progress": "reading", complete: "complete", skipped: "skipped" }[currentStatus];
     const moduleStatusControl = `
         <label class="reader-head-status">
           <span class="sr-only">Module Status</span>
+          ${statusIcon ? `<span class="ures-option-icon is-${statusIcon}">${resourceStatusIcon(statusIcon, "")}</span>` : ""}
           <select class="reader-status-select" data-module-status="${escapeHtml(module.id)}" aria-label="Module status for ${escapeHtml(module.title)}">
             ${statusOptions(currentStatus)}
           </select>

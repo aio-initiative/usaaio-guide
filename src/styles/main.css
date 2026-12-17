@@ -7563,8 +7563,13 @@ body.mock-fs-active .site-header {
 }
 
 .reader-article .reader-head-status {
+  position: relative;
   flex-shrink: 0;
   margin-left: 1rem;
+}
+
+.reader-head-status .ures-option-icon {
+  pointer-events: none;
 }
 
 .reader-article .reader-status-select {
@@ -7584,6 +7589,10 @@ body.mock-fs-active .site-header {
   font-weight: 500;
   color: var(--reader-ink);
   cursor: pointer;
+}
+
+.reader-article .ures-option-icon + .reader-status-select {
+  padding-left: 2.375rem;
 }
 
 .reader-article .reader-status-select:hover {
@@ -7753,7 +7762,7 @@ body.mock-fs-active .site-header {
 
 .reader-sidenav .reader-chapter ol a.active {
   font-weight: 500;
-  color: var(--reader-link);
+  color: var(--status-ink);
 }
 
 .reader-sidenav .reader-nav-footer a {
@@ -7763,26 +7772,35 @@ body.mock-fs-active .site-header {
   font-weight: 400;
 }
 
-/* The dot sits on the rail to the left of the pl-12 text column, and turns
-   blue with the active link the way the reference does. */
-.reader-sidenav .reader-nav-dot {
-  left: 1.75rem;
+/* A module's dot and stretch of rail take the color of its status, and so does
+   the open module's title, with usaco.guide's colors. A module that hasn't been
+   started is gray, or blue while it is open. */
+.reader-sidenav .reader-chapter li {
+  --status-color: var(--line);
+  --status-ink: var(--reader-link);
 }
 
-.reader-sidenav .reader-chapter a.active .reader-nav-dot {
-  background: var(--reader-link);
+.reader-sidenav .reader-chapter li.active {
+  --status-color: var(--reader-link);
 }
 
-/* Rail follows the sidebar's pl-12 text column and keeps the reference's
-   neutral tone; only the dot marks the active module. */
-.reader-sidenav .reader-chapter li::before {
-  left: 1.75rem;
+.reader-sidenav .reader-chapter li[data-status="in-progress"] {
+  --status-color: oklch(0.905 0.182 98.111);
+  --status-ink: oklch(0.554 0.135 66.442);
 }
 
-.reader-sidenav .reader-chapter li.active::before {
-  left: 1.7rem;
-  width: 3px;
-  background: var(--reader-link);
+.reader-sidenav .reader-chapter li[data-status="complete"] {
+  --status-color: oklch(0.792 0.209 151.711);
+  --status-ink: oklch(0.527 0.154 150.069);
+}
+
+.reader-sidenav .reader-chapter li[data-status="skipped"] {
+  --status-color: oklch(0.809 0.105 251.813);
+}
+
+.reader-sidenav .reader-chapter li::before,
+.reader-sidenav .reader-chapter li .reader-nav-dot {
+  background: var(--status-color);
 }
 
 /* --- top-of-page rhythm, matched to usaco.guide ---------------------------
@@ -7861,7 +7879,6 @@ body.mock-fs-active .site-header {
   left: var(--nav-rail-x);
   width: 3px;
   transform: translateX(-50%);
-  background: var(--reader-link);
 }
 
 /* --- signed-out notice ------------------------------------------------------

@@ -891,6 +891,14 @@
     ]);
   }
 
+  // Colors the sidebar by status. Done in place, so a status that arrives from
+  // another tab or device doesn't rebuild the article.
+  function markSidebarStatuses() {
+    els.moduleReader.querySelectorAll(".reader-chapter a[data-open-module]").forEach((link) => {
+      link.parentElement.dataset.status = state.appState.moduleStatus[link.dataset.openModule] || "not-started";
+    });
+  }
+
   function renderReader() {
     if (!els.moduleReader) return;
     const module = moduleLookup.get(state.selectedModuleId) || moduleOrder[0];
@@ -906,7 +914,10 @@
     // Rebuilding the article closes open answers, so only do it when the
     // progress it shows has changed.
     const progress = readerProgress(module.id);
-    if (progress === renderedReaderProgress) return;
+    if (progress === renderedReaderProgress) {
+      markSidebarStatuses();
+      return;
+    }
     renderedReaderProgress = progress;
     els.moduleReader.classList.toggle("nav-collapsed", readerNavCollapsed());
     els.moduleReader.innerHTML = renderers.renderModuleReader(module, lesson, {
@@ -919,6 +930,7 @@
       next: findNeighbors(module.id).next,
       root,
     });
+    markSidebarStatuses();
     renderReaderMath();
     keepNavScroll(module.section);
     window.AIO_GLOSSARY?.annotate(els.moduleReader.querySelector('.reader-article'));
