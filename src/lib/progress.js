@@ -160,9 +160,9 @@
   // attempt to read it is over. Sooner, and the account would be overwritten
   // with whatever this browser last had.
   let holdSaves = true;
-  // Statuses picked while an account copy is on its way. The copy replaces
-  // this browser's, so they are set again on top of it.
-  let newStatusChanges = [];
+  // Changes made while an account copy is on its way. The copy replaces this
+  // browser's, so they are made again on top of it.
+  let newChanges = [];
 
   function queueRemoteSave(state) {
     const session = window.AIO_AUTH_SESSION;
@@ -212,7 +212,7 @@
       if (!userId) {
         readUserId = "";
         holdSaves = false;
-        newStatusChanges = [];
+        newChanges = [];
         if (remoteUserId()) {
           clearLocalState();
           setRemoteUserId("");
@@ -249,8 +249,9 @@
       const merged = remoteState
         ? normalizeState({ ...localState, ...remoteState })
         : localState;
-      newStatusChanges.forEach((change) => change(merged));
-      const needsSave = !remoteState || newStatusChanges.length > 0;
+      const copy = JSON.stringify(merged);
+      newChanges.forEach((change) => change(merged));
+      const needsSave = !remoteState || JSON.stringify(merged) !== copy;
       readUserId = userId;
       holdSaves = false;
       saveLocalState(merged);
@@ -263,7 +264,7 @@
       return loadState();
     } finally {
       readsInFlight -= 1;
-      if (!readsInFlight && readUserId !== null) newStatusChanges = [];
+      if (!readsInFlight && readUserId !== null) newChanges = [];
     }
   }
 
@@ -274,8 +275,8 @@
     return state;
   }
 
-  function updateStatus(change) {
-    if (readUserId === null || readsInFlight) newStatusChanges.push(change);
+  function updateProgress(change) {
+    if (readUserId === null || readsInFlight) newChanges.push(change);
     return updateState(change);
   }
 
@@ -325,9 +326,15 @@
     return completed;
   }
 
-  function setModuleStatus(moduleId, status, { onlyIfUnset = false } = {}) {
-    return updateStatus((state) => {
-      if (onlyIfUnset && state.moduleStatus[moduleId]) return;
+  // The dashboard's "last opened module".
+  function setLastModule(moduleId) {
+    return updateProgress((state) => {
+      state.lastModuleId = moduleId;
+    });
+  }
+
+  function setModuleStatus(moduleId, status) {
+    return updateProgress((state) => {
       const previous = state.moduleStatus[moduleId] || "not-started";
       state.moduleStatus[moduleId] = status;
       state.lastModuleId = moduleId;
@@ -338,7 +345,7 @@
   }
 
   function setProblemStatus(problemId, status) {
-    return updateStatus((state) => {
+    return updateProgress((state) => {
       const previous = state.problemStatus[problemId] || "not-started";
       state.problemStatus[problemId] = status;
       if (previous !== status) {
@@ -350,7 +357,7 @@
   // Resources are reading, not solving, so they stay out of the activity log
   // that feeds the streak and the heatmap.
   function setResourceStatus(url, status) {
-    return updateStatus((state) => {
+    return updateProgress((state) => {
       if (!status || status === "not-started") delete state.resourceStatus[url];
       else state.resourceStatus[url] = status;
     });
@@ -375,6 +382,7 @@
     loadCompleted,
     saveCompleted,
     toggle,
+    setLastModule,
     setModuleStatus,
     setProblemStatus,
     setResourceStatus,

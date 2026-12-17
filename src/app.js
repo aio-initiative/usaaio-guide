@@ -903,11 +903,6 @@
     if (!els.moduleReader) return;
     const module = moduleLookup.get(state.selectedModuleId) || moduleOrder[0];
     state.selectedModuleId = module.id;
-    // Opening a module starts it, unless the reader has already given it a
-    // status. "Not Started" counts as one: they picked it.
-    if (page === "module" && !state.appState.moduleStatus[module.id]) {
-      state.appState = storage.setModuleStatus(module.id, "in-progress", { onlyIfUnset: true });
-    }
     const sectionLabel = ordering.sectionOrdering[module.section].label;
     const lesson = lessons[module.id] || defaultLessonFor(module);
     // Sign-in events re-render the page, again each time the tab regains focus.
@@ -1881,4 +1876,10 @@
   initAuth();
   initHeroCanvas();
   initScrollReveal();
+
+  // Opening a module only makes it the last one opened, as on usaco.guide. Its
+  // status changes when the reader sets it.
+  if (page === "module" && moduleLookup.has(state.selectedModuleId)) {
+    state.appState = storage.setLastModule(state.selectedModuleId);
+  }
 })();
