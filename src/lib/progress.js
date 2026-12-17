@@ -152,12 +152,23 @@
   }
 
   let remoteWriteQueue = Promise.resolve();
+  // Whose account copy this page has read: "" once it knows the reader is
+  // signed out, null until it knows either way.
+  let readUserId = null;
+  let readsInFlight = 0;
+  // A save replaces the whole account copy, so saves are held until the first
+  // attempt to read it is over. Sooner, and the account would be overwritten
+  // with whatever this browser last had.
+  let holdSaves = true;
+  // Statuses picked while an account copy is on its way. The copy replaces
+  // this browser's, so they are set again on top of it.
+  let newStatusChanges = [];
 
   function queueRemoteSave(state) {
     const session = window.AIO_AUTH_SESSION;
     const client = window.AIO_AUTH;
     const userId = session && session.user && session.user.id;
-    if (!client || !userId) return;
+    if (!client || !userId || holdSaves) return;
     const payload = normalizeState(state);
     remoteWriteQueue = remoteWriteQueue
       .then(() => client.from(REMOTE_TABLE).upsert({
@@ -199,6 +210,9 @@
     const userId = session && session.user && session.user.id;
     if (!userId || !window.AIO_AUTH) {
       if (!userId) {
+        readUserId = "";
+        holdSaves = false;
+        newStatusChanges = [];
         if (remoteUserId()) {
           clearLocalState();
           setRemoteUserId("");
@@ -211,8 +225,14 @@
     const previousUserId = remoteUserId();
     if (previousUserId && previousUserId !== userId) clearLocalState();
     setRemoteUserId(userId);
+    if (readUserId !== userId) {
+      readUserId = null;
+      holdSaves = true;
+    }
+    readsInFlight += 1;
 
     try {
+      await remoteWriteQueue;
       const { data, error } = await window.AIO_AUTH
         .from(REMOTE_TABLE)
         .select("progress")
@@ -229,13 +249,21 @@
       const merged = remoteState
         ? normalizeState({ ...localState, ...remoteState })
         : localState;
+      newStatusChanges.forEach((change) => change(merged));
+      const needsSave = !remoteState || newStatusChanges.length > 0;
+      readUserId = userId;
+      holdSaves = false;
       saveLocalState(merged);
-      if (!remoteState) queueRemoteSave(merged);
+      if (needsSave) queueRemoteSave(merged);
       document.dispatchEvent(new CustomEvent("aio-progress-sync", { detail: { state: merged } }));
       return merged;
     } catch (error) {
       console.warn("Could not load USAAIO Guide progress.", error);
+      holdSaves = false;
       return loadState();
+    } finally {
+      readsInFlight -= 1;
+      if (!readsInFlight && readUserId !== null) newStatusChanges = [];
     }
   }
 
@@ -244,6 +272,11 @@
     updater(state);
     saveState(state);
     return state;
+  }
+
+  function updateStatus(change) {
+    if (readUserId === null || readsInFlight) newStatusChanges.push(change);
+    return updateState(change);
   }
 
   function recordActivity(state, entry) {
@@ -292,8 +325,9 @@
     return completed;
   }
 
-  function setModuleStatus(moduleId, status) {
-    return updateState((state) => {
+  function setModuleStatus(moduleId, status, { onlyIfUnset = false } = {}) {
+    return updateStatus((state) => {
+      if (onlyIfUnset && state.moduleStatus[moduleId]) return;
       const previous = state.moduleStatus[moduleId] || "not-started";
       state.moduleStatus[moduleId] = status;
       state.lastModuleId = moduleId;
@@ -304,7 +338,7 @@
   }
 
   function setProblemStatus(problemId, status) {
-    return updateState((state) => {
+    return updateStatus((state) => {
       const previous = state.problemStatus[problemId] || "not-started";
       state.problemStatus[problemId] = status;
       if (previous !== status) {
@@ -316,7 +350,7 @@
   // Resources are reading, not solving, so they stay out of the activity log
   // that feeds the streak and the heatmap.
   function setResourceStatus(url, status) {
-    return updateState((state) => {
+    return updateStatus((state) => {
       if (!status || status === "not-started") delete state.resourceStatus[url];
       else state.resourceStatus[url] = status;
     });

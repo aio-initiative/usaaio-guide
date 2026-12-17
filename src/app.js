@@ -405,7 +405,9 @@
   }
 
   async function initAuth() {
-    if (!document.querySelector(AUTH_CONTROL_SELECTOR)) return;
+    // The module page has no login button, but progress set there has to reach
+    // the reader's account, or the next page's sync overwrites it.
+    if (page !== "module" && !document.querySelector(AUTH_CONTROL_SELECTOR)) return;
     ensureAuthModal();
     updateAuthUi(null, "Checking sign-in status...");
     try {
@@ -874,16 +876,38 @@
     });
   }
 
+  // The progress a module's page shows, and what it showed when last drawn.
+  let renderedReaderProgress = "";
+
+  function readerProgress(moduleId) {
+    const { moduleStatus, problemStatus, resourceStatus } = state.appState;
+    return JSON.stringify([
+      moduleId,
+      moduleStatus[moduleId],
+      problemData.problems
+        .filter((problem) => problem.moduleId === moduleId)
+        .map((problem) => problemStatus[problem.id]),
+      (lessons[moduleId]?.resources || []).map((resource) => resourceStatus[resource.key || resource.url]),
+    ]);
+  }
+
   function renderReader() {
     if (!els.moduleReader) return;
     const module = moduleLookup.get(state.selectedModuleId) || moduleOrder[0];
     state.selectedModuleId = module.id;
-    const currentStatus = state.appState.moduleStatus[module.id] || "not-started";
-    if (page === "module" && currentStatus === "not-started") {
-      state.appState = storage.setModuleStatus(module.id, "in-progress");
+    // Opening a module starts it, unless the reader has already given it a
+    // status. "Not Started" counts as one: they picked it.
+    if (page === "module" && !state.appState.moduleStatus[module.id]) {
+      state.appState = storage.setModuleStatus(module.id, "in-progress", { onlyIfUnset: true });
     }
     const sectionLabel = ordering.sectionOrdering[module.section].label;
     const lesson = lessons[module.id] || defaultLessonFor(module);
+    // Sign-in events re-render the page, again each time the tab regains focus.
+    // Rebuilding the article closes open answers, so only do it when the
+    // progress it shows has changed.
+    const progress = readerProgress(module.id);
+    if (progress === renderedReaderProgress) return;
+    renderedReaderProgress = progress;
     els.moduleReader.classList.toggle("nav-collapsed", readerNavCollapsed());
     els.moduleReader.innerHTML = renderers.renderModuleReader(module, lesson, {
       sectionLabel,
@@ -1451,6 +1475,7 @@
     button.dataset.current = status;
     const title = button.closest("tr")?.querySelector(".ures-title a")?.textContent || "";
     button.setAttribute("aria-label", `${title}: ${labels[status]}`);
+    renderedReaderProgress = readerProgress(state.selectedModuleId);
     closeResourcePops();
     button.focus({ preventScroll: true });
   }
